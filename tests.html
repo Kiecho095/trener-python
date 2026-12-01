@@ -15,6 +15,7 @@
 <p id="status">Ładowanie Pythona…</p>
 <pre id="log"></pre>
 <script src="compare.js"></script>
+<script src="powtorki.js"></script>
 <script src="storage.js"></script>
 <script src="runner.js"></script>
 <script src="ai.js"></script>
@@ -142,6 +143,73 @@ async function main() {
     sprawdz(!m.eksportujTekst().includes("sk-tajny"), "klucz w eksporcie!");
     sprawdz(new Ustawienia("trener.test.ust").kluczApi === "sk-tajny", "klucz nie zapisany");
     localStorage.removeItem("trener.test.ust"); m.wyczysc();
+  });
+
+  // --- powtórki (harmonogram na stałych datach) ---
+  await test("dzisiaj() liczy datę lokalnie, także tuż przed północą", () => {
+    sprawdz(dzisiaj(new Date(2026, 11, 1, 23, 59)) === "2026-12-01", dzisiaj(new Date(2026, 11, 1, 23, 59)));
+    sprawdz(dzisiaj(new Date(2026, 11, 2, 0, 1)) === "2026-12-02", "po północy");
+  });
+  await test("dodajDni przez koniec miesiąca, roku i luty", () => {
+    sprawdz(dodajDni("2026-12-31", 1) === "2027-01-01", "rok");
+    sprawdz(dodajDni("2027-02-28", 1) === "2027-03-01", "luty");
+    sprawdz(dodajDni("2026-03-28", 3) === "2026-03-31", "zmiana czasu");
+  });
+  await test("czySlaba", () => {
+    sprawdz(czySlaba({ poprawnie: false, podejscie: 1 }), "zła");
+    sprawdz(czySlaba({ poprawnie: true, podejscie: 2 }), "za drugim");
+    sprawdz(czySlaba({ poprawnie: false, podejscie: 1, ocena: "czesciowo" }), "częściowo");
+    sprawdz(!czySlaba({ poprawnie: true, podejscie: 1 }), "dobra");
+  });
+  await test("pudełka: 1 → 2 → … → 5 → opanowane", () => {
+    let w = poOdpowiedzi(undefined, true, "2026-12-01");
+    sprawdz(w.pudelko === 1 && w.termin === "2026-12-02", "start: " + JSON.stringify(w));
+    const oczekiwane = [[2, "2026-12-05"], [3, "2026-12-12"], [4, "2026-12-26"], [5, "2027-01-25"]];
+    let dzis = "2026-12-02";
+    for (const [pud, termin] of oczekiwane) {
+      w = poOdpowiedzi(w, false, dzis);
+      sprawdz(w.pudelko === pud && w.termin === termin, `pudełko ${pud}: ` + JSON.stringify(w));
+      dzis = w.termin;
+    }
+    w = poOdpowiedzi(w, false, dzis);
+    sprawdz(w.opanowane === true, "nie opanowane: " + JSON.stringify(w));
+  });
+  await test("zła odpowiedź cofa do pudełka 1, przed terminem bez przyspieszania", () => {
+    const w = { pudelko: 3, termin: "2026-12-10" };
+    sprawdz(JSON.stringify(poOdpowiedzi(w, false, "2026-12-05")) === JSON.stringify(w), "przyspieszyło");
+    const z = poOdpowiedzi(w, true, "2026-12-05");
+    sprawdz(z.pudelko === 1 && z.termin === "2026-12-06", JSON.stringify(z));
+    sprawdz(poOdpowiedzi(undefined, false, "2026-12-05") === undefined, "dobra spoza powtórek dodała wpis");
+  });
+  await test("naDzis: kolejność od najstarszych, bez przyszłych i opanowanych", () => {
+    const p = { a: { pudelko: 2, termin: "2026-12-01" }, b: { pudelko: 1, termin: "2026-11-28" },
+                c: { pudelko: 1, termin: "2026-12-02" }, d: { pudelko: 5, termin: "2026-11-01", opanowane: true } };
+    sprawdz(JSON.stringify(naDzis(p, "2026-12-01")) === '["b","a"]', JSON.stringify(naDzis(p, "2026-12-01")));
+    const n = najblizszyTermin(p, "2026-12-01");
+    sprawdz(n.termin === "2026-12-02" && n.ile === 1, JSON.stringify(n));
+    sprawdz(kiedySlownie("2026-12-02", "2026-12-01") === "jutro" && kiedySlownie("2026-12-04", "2026-12-01") === "za 3 dni", "słownie");
+  });
+  await test("stara historia trafia do powtórek na dziś (jednorazowo)", () => {
+    const stare = { wersja: 1, wyniki: [
+      { cwiczenie: "a", poprawnie: false, podejscie: 2 }, { cwiczenie: "a", poprawnie: true, podejscie: 1 },
+      { cwiczenie: "b", poprawnie: true, podejscie: 2 }, { cwiczenie: "c", poprawnie: false, podejscie: 2 } ], widziane_sciagawki: [] };
+    localStorage.setItem("trener.test", JSON.stringify(stare));
+    const m = new Magazyn("trener.test");
+    sprawdz(JSON.stringify(Object.keys(m.dane.powtorki).sort()) === '["b","c"]', JSON.stringify(m.dane.powtorki));
+    sprawdz(m.dane.powtorki.b.termin === dzisiaj(), "nie na dziś");
+    sprawdz(JSON.parse(localStorage.getItem("trener.test")).powtorki, "migracja nie zapisana");
+    sprawdz(m.eksportujTekst().includes('"powtorki"'), "powtórki poza eksportem");
+    m.wyczysc();
+  });
+  await test("Magazyn: aktualizacja i ręczne dodanie", () => {
+    const m = new Magazyn("trener.test"); m.wyczysc();
+    m.aktualizujPowtorke("x", true, "2026-12-01");
+    sprawdz(m.dane.powtorki.x.termin === "2026-12-02", "słaba nie dodana");
+    m.dodajDoPowtorek("y", "2026-12-01");
+    sprawdz(m.dane.powtorki.y.pudelko === 1, "ręczne nie dodane");
+    m.aktualizujPowtorke("x", false, "2026-12-02");
+    sprawdz(new Magazyn("trener.test").dane.powtorki.x.pudelko === 2, "nie zapisane");
+    m.wyczysc();
   });
 
   // --- zapis postępu ---

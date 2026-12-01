@@ -23,6 +23,8 @@
 <main>
   <!-- EKRAN: lista tematów -->
   <section id="ekran-tematy" class="ekran">
+    <button id="kafel-powtorki" class="kafel" hidden></button>
+    <p id="info-powtorki" class="opis maly" hidden></p>
     <div class="tryby" role="tablist">
       <button class="tryb" data-tryb="przewidz" role="tab">🔮 Wynik</button>
       <button class="tryb" data-tryb="znajdz_blad" role="tab">🔍 Błąd</button>
@@ -111,7 +113,7 @@
 
   <!-- EKRAN: koniec tematu -->
   <section id="ekran-koniec" class="ekran" hidden>
-    <h1>Temat ukończony 🎉</h1>
+    <h1 id="koniec-tytul">Temat ukończony 🎉</h1>
     <p id="koniec-podsumowanie" class="opis"></p>
     <button id="koniec-nastepny" class="glowny">Następny temat</button>
     <button data-idz="tematy" class="poboczny pelny">Wróć do tematów</button>
@@ -121,6 +123,8 @@
   <section id="ekran-statystyki" class="ekran" hidden>
     <h1>Twój postęp</h1>
     <div id="stat-tematy"></div>
+    <h2>Powtórki</h2>
+    <div id="stat-powtorki"></div>
     <h2>Najczęściej mylone</h2>
     <div id="stat-mylone"></div>
     <h2>Kopia postępu</h2>
@@ -161,6 +165,7 @@
 </div>
 
 <script src="compare.js"></script>
+<script src="powtorki.js"></script>
 <script src="storage.js"></script>
 <script src="runner.js"></script>
 <script src="ai.js"></script>

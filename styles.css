@@ -168,3 +168,14 @@ textarea.zwykly { font-family: -apple-system, system-ui, sans-serif; }
 .lista-punktow input { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 1px; }
 .werdykt.czesciowo { background: #3a2f0b; color: #e3a008; }
 @media (prefers-color-scheme: light) { .werdykt.czesciowo { background: #fff4d6; color: #8a5a00; } }
+
+/* Etap 4: powtórki */
+.kafel {
+  display: block; width: 100%; text-align: left; margin: 4px 0 12px; padding: 14px 16px; border: 0; border-radius: 12px;
+  background: linear-gradient(135deg, #1f6feb, #0b3d91); color: #fff; font-size: 17px; font-weight: 600;
+}
+.kafel .maly { display: block; font-weight: 400; opacity: .85; margin-top: 2px; }
+.pudelka { display: flex; gap: 6px; margin: 8px 0; }
+.pudelko { flex: 1; text-align: center; padding: 8px 4px; border-radius: 10px; background: var(--karta); border: 1px solid var(--ramka); font-size: 13px; color: var(--szary); }
+.pudelko b { display: block; font-size: 18px; color: var(--tekst); }
+.gwiazdka { margin-top: 10px; }

@@ -27,7 +27,10 @@ const stan = {
   lista: [],          // ćwiczenia bieżącego tematu w bieżącym trybie
   indeks: 0,          // które ćwiczenie z listy
   sesja: null,        // dane bieżącego podejścia (podpowiedzi, czas, próby…)
+  sesjaPowtorek: null, // { poprawne, wszystkie } podczas sesji powtórek
 };
+
+const POWTORKI = "powtorki"; // specjalna wartość stan.temat w trakcie sesji powtórek
 
 // ---------- Pomocnicze ----------
 
@@ -140,7 +143,8 @@ function podepnijZdarzenia() {
     $("ust-wynik").textContent = "Klucz usunięty.";
   });
 
-  $("koniec-nastepny").addEventListener("click", nastepnyTemat);
+  $("koniec-nastepny").addEventListener("click", () => (stan.temat === POWTORKI ? startPowtorek() : nastepnyTemat()));
+  $("kafel-powtorki").addEventListener("click", startPowtorek);
 
   $("stat-eksport").addEventListener("click", eksportuj);
   $("stat-import").addEventListener("change", importuj);
@@ -178,6 +182,7 @@ function tematyTrybu(tryb = stan.tryb) {
 }
 
 function pokazTematy() {
+  odswiezKafelPowtorek();
   document.querySelectorAll(".tryb").forEach((b) => b.classList.toggle("aktywny", b.dataset.tryb === stan.tryb));
   $("tryb-opis").textContent = TRYBY[stan.tryb].opis;
 
@@ -198,6 +203,7 @@ function pokazTematy() {
 
 function wejdzWTemat(id) {
   stan.temat = id;
+  stan.sesjaPowtorek = null; // ewentualnie przerwana sesja powtórek już się nie liczy
   stan.lista = cwiczeniaTematu(id);
   // Zaczynamy od pierwszego ćwiczenia, którego jeszcze nie zrobiono poprawnie.
   const ostatnie = stan.magazyn.ostatnieWyniki();
@@ -242,7 +248,9 @@ function pokazCwiczenie() {
     wynikKodu: null, wybranaLinia: null, uruchomil: false,
   };
 
-  $("cw-licznik").textContent = `${nazwaTematu(c.temat)} · ${stan.indeks + 1} z ${stan.lista.length}`;
+  $("cw-licznik").textContent = stan.temat === POWTORKI
+    ? `🔁 Powtórka · ${stan.indeks + 1} z ${stan.lista.length} · ${TRYBY[c.typ].nazwa}`
+    : `${nazwaTematu(c.temat)} · ${stan.indeks + 1} z ${stan.lista.length}`;
   $("cw-poziom").textContent = "●".repeat(c.poziom) + "○".repeat(3 - c.poziom);
   $("cw-tytul").textContent = wyj ? "Co robi ten kod?" : c.tytul; // w „Wyjaśnij" tytuł zdradzałby odpowiedź
   $("cw-polecenie").innerHTML = blad
@@ -311,6 +319,14 @@ function zapiszIPokaz(poprawnie, html, dodatkowe = {}) {
     czas_s: Math.round((Date.now() - s.start) / 1000), ...dodatkowe,
   });
 
+  // Powtórki: słaba odpowiedź → pudełko 1 (jutro), dobra w terminie → kolejne pudełko.
+  const slaba = czySlaba({ poprawnie, podejscie: s.proba, ocena: dodatkowe.ocena });
+  const wpis = stan.magazyn.aktualizujPowtorke(s.cw.id, slaba);
+  if (stan.sesjaPowtorek) {
+    stan.sesjaPowtorek.wszystkie++;
+    if (!slaba) stan.sesjaPowtorek.poprawne++;
+  }
+
   // Podświetl linię, w której Python zgłosił błąd (przewidz) albo linię z błędem (znajdz_blad).
   const nrBledu = s.cw.typ === "znajdz_blad" ? s.cw.linia_bledu
     : s.cw.typ === "przewidz" && s.wynikKodu && s.wynikKodu.blad ? s.wynikKodu.blad.linia : null;
@@ -322,6 +338,7 @@ function zapiszIPokaz(poprawnie, html, dodatkowe = {}) {
   const etykieta = s.cw.typ === "wyjasnij" ? `Wzorcowe wyjaśnienie — „${esc(s.cw.tytul)}”` : "Wyjaśnienie";
   html += `<div class="wyjasnienie"><b>${etykieta}</b><br>${zPojeciami(s.cw.wyjasnienie)}</div>`;
   if (s.cw.pulapka) html += `<div class="pulapka">⚠️ <b>Pułapka:</b> ${zPojeciami(s.cw.pulapka)}</div>`;
+  html += infoOPowtorce(slaba, wpis);
   html += `<button id="cw-dalej" class="glowny">Dalej</button>`;
 
   $("cw-odpowiedz-blok").hidden = true;
@@ -330,6 +347,12 @@ function zapiszIPokaz(poprawnie, html, dodatkowe = {}) {
   $("cw-wynik").innerHTML = html;
   $("cw-wynik").hidden = false;
   $("cw-dalej").addEventListener("click", dalej);
+  const gwiazdka = $("cw-do-powtorek");
+  if (gwiazdka) gwiazdka.addEventListener("click", () => {
+    stan.magazyn.dodajDoPowtorek(s.cw.id);
+    gwiazdka.textContent = "⭐ Dodane — wróci jutro";
+    gwiazdka.disabled = true;
+  });
   $("cw-wynik").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -696,12 +719,66 @@ function dalej() {
   if (stan.indeks + 1 < stan.lista.length) {
     stan.indeks++;
     pokazCwiczenie();
+  } else if (stan.temat === POWTORKI) {
+    pokazKoniecPowtorek();
   } else {
     pokazKoniecTematu();
   }
 }
 
+// ---------- Powtórki ----------
+
+// Id ćwiczeń na dziś (tylko te, które nadal istnieją w pliku ćwiczeń).
+function powtorkiNaDzis() {
+  return naDzis(stan.magazyn.dane.powtorki, dzisiaj()).filter((id) => stan.cwiczenia.some((c) => c.id === id));
+}
+
+function odswiezKafelPowtorek() {
+  const ile = powtorkiNaDzis().length;
+  $("kafel-powtorki").hidden = ile === 0;
+  $("kafel-powtorki").innerHTML = `🔁 Powtórki na dziś: ${ile}
+    <span class="maly">${ile > MAKS_W_SESJI ? `Sesja po ${MAKS_W_SESJI} ćwiczeń · ` : ""}dotknij, żeby zacząć</span>`;
+  const nast = najblizszyTermin(stan.magazyn.dane.powtorki, dzisiaj());
+  $("info-powtorki").hidden = ile > 0 || !nast;
+  if (nast) $("info-powtorki").textContent = `🔁 Następne powtórki: ${kiedySlownie(nast.termin, dzisiaj())} (${nast.ile}).`;
+}
+
+function startPowtorek() {
+  const ids = powtorkiNaDzis().slice(0, MAKS_W_SESJI);
+  if (!ids.length) return pokazTematy();
+  stan.temat = POWTORKI;
+  stan.lista = ids.map((id) => stan.cwiczenia.find((c) => c.id === id));
+  stan.indeks = 0;
+  stan.sesjaPowtorek = { poprawne: 0, wszystkie: 0 };
+  pokazCwiczenie();
+}
+
+// Krótka informacja pod wynikiem: kiedy ćwiczenie wróci albo przycisk ⭐.
+function infoOPowtorce(slaba, wpis) {
+  if (slaba) return `<p class="opis maly gwiazdka">🔁 To ćwiczenie wróci w powtórkach jutro.</p>`;
+  if (wpis && wpis.opanowane) return `<p class="opis maly gwiazdka">✅ Opanowane — znika z powtórek.</p>`;
+  if (wpis && stan.temat === POWTORKI) return `<p class="opis maly gwiazdka">🔁 Następna powtórka: ${kiedySlownie(wpis.termin, dzisiaj())}.</p>`;
+  if (wpis) return "";
+  return `<button id="cw-do-powtorek" class="poboczny pelny gwiazdka">⭐ Do powtórek (było trudne)</button>`;
+}
+
+function pokazKoniecPowtorek() {
+  const sp = stan.sesjaPowtorek || { poprawne: 0, wszystkie: 0 };
+  stan.sesjaPowtorek = null;
+  const zostalo = powtorkiNaDzis().length;
+  const nast = najblizszyTermin(stan.magazyn.dane.powtorki, dzisiaj());
+  $("koniec-tytul").textContent = "Powtórki zrobione 🎉";
+  $("koniec-podsumowanie").textContent = `Poprawnie za pierwszym razem: ${sp.poprawne} z ${sp.wszystkie}. ` +
+    (zostalo ? `Na dziś zostało jeszcze ${zostalo}.` :
+      nast ? `Następne powtórki: ${kiedySlownie(nast.termin, dzisiaj())} (${nast.ile}).` : "Brak kolejnych powtórek.");
+  $("koniec-nastepny").hidden = zostalo === 0;
+  $("koniec-nastepny").textContent = "Kolejne powtórki";
+  pokazEkran("koniec");
+}
+
 function pokazKoniecTematu() {
+  $("koniec-tytul").textContent = "Temat ukończony 🎉";
+  $("koniec-nastepny").textContent = "Następny temat";
   const ostatnie = stan.magazyn.ostatnieWyniki();
   const dobre = stan.lista.filter((c) => ostatnie[c.id] && ostatnie[c.id].poprawnie).length;
   $("koniec-podsumowanie").textContent = `${nazwaTematu(stan.temat)}: poprawnie ${dobre} z ${stan.lista.length}.` +
@@ -730,6 +807,16 @@ function pokazStatystyki() {
       return `<div class="stat-wiersz"><span>${esc(t.nazwa)}</span><span>${dobre}/${lista.length}</span></div>`;
     }).join("")
   ).join("");
+
+  // Powtórki: ile w każdym pudełku, ile opanowanych.
+  const pw = Object.values(stan.magazyn.dane.powtorki);
+  const wPudelku = (n) => pw.filter((w) => !w.opanowane && w.pudelko === n).length;
+  $("stat-powtorki").innerHTML = pw.length
+    ? `<div class="pudelka">${ODSTEPY_DNI.map((dni, i) =>
+        `<div class="pudelko"><b>${wPudelku(i + 1)}</b>${i + 1}. · ${dni} d</div>`).join("")}</div>
+       <div class="stat-wiersz"><span>Na dziś</span><span>${powtorkiNaDzis().length}</span></div>
+       <div class="stat-wiersz"><span>✅ Opanowane</span><span>${pw.filter((w) => w.opanowane).length}</span></div>`
+    : `<p class="opis">Pusto — ćwiczenia z błędami trafią tu same.</p>`;
 
   // Ile razy każde ćwiczenie było źle — top 5.
   const bledy = {};

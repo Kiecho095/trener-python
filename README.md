@@ -1,6 +1,6 @@
 # Trener Python
 
-Etap 1: „Przewidź wynik” · Etap 2: „Znajdź błąd” · Etap 3: „Wyjaśnij”
+Etap 1: „Przewidź wynik” · Etap 2: „Znajdź błąd” · Etap 3: „Wyjaśnij” · Etap 4: „Powtórki”
 
 Aplikacja w przeglądarce do nauki czytania kodu Python. Python działa w przeglądarce (Pyodide),
 postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa offline.
@@ -16,6 +16,7 @@ postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa off
 | `worker.js` | Ładuje Pythona (Pyodide) i wykonuje kod ćwiczenia |
 | `compare.js` | Ocena odpowiedzi: porównanie wyniku (tryb 1), linia i rodzaj błędu (tryb 2) |
 | `storage.js` | Zapis postępu + eksport/import do pliku |
+| `powtorki.js` | Harmonogram powtórek (5 pudełek: 1, 3, 7, 14, 30 dni), daty w czasie lokalnym |
 | `ai.js` | Ocena wyjaśnień przez OpenRouter, tekst do darmowego czatu, ustawienia (klucz, model) |
 | `data/exercises.json` | 24 „Przewidź wynik” + 20 „Znajdź błąd” + 16 „Wyjaśnij” (pole `typ`) |
 | `data/lessons.json` | Ściągawki do 9 tematów, „Jak szukać błędów”, rodzaje błędów, słowniczek |
@@ -38,7 +39,7 @@ Potem w przeglądarce: <http://localhost:8765>. Zatrzymanie serwera: `Ctrl+C`.
 python3 tests/test_exercises.py      # treść ćwiczeń
 ```
 Testy w przeglądarce: przy działającym serwerze otwórz <http://localhost:8765/tests.html>
-i poczekaj ~30 s — na górze ma się pojawić „KONIEC: zaliczone 31, oblane 0” (AI testowane na udawanym serwerze — bez kosztów).
+i poczekaj ~30 s — na górze ma się pojawić „KONIEC: zaliczone 39, oblane 0” (AI testowane na udawanym serwerze — bez kosztów).
 
 ## Publikacja na GitHub Pages
 Adres: <https://kiecho095.github.io/trener-python/>. Po każdej zmianie:
@@ -96,6 +97,16 @@ Klucz zostaje tylko w przeglądarce, na której go wpisałeś (telefon i Mac oso
 - [ ] „Oceń z AI”: ocena, punkty ✔/✘, wskazówka; przy „Częściowo” można poprawić i ocenić ponownie.
 - [ ] Na końcu widać wzorcowe wyjaśnienie z tytułem ćwiczenia.
 - [ ] „Zapisz do pliku” w Postępie — plik NIE zawiera klucza.
+
+## Lista kontrolna — etap 4 („Powtórki”)
+- [ ] Po aktualizacji na ekranie głównym jest niebieski kafel „🔁 Powtórki na dziś: N” (ćwiczenia, które wcześniej poszły źle).
+- [ ] Sesja miesza tryby; u góry „🔁 Powtórka · 1 z N · <tryb>”.
+- [ ] Pod wynikiem: „wróci jutro” (źle) albo „następna powtórka: za 3 dni” (dobrze).
+- [ ] Koniec sesji: „Poprawnie za pierwszym razem: x z y” + kiedy następne.
+- [ ] Bez powtórek na dziś kafla nie ma, jest linijka „Następne powtórki: jutro (N)”.
+- [ ] Dobra odpowiedź w zwykłym temacie → przycisk „⭐ Do powtórek”.
+- [ ] Postęp → sekcja „Powtórki” z 5 pudełkami.
+- [ ] Następnego dnia kafel pokazuje ćwiczenia zaplanowane „na jutro”.
 
 ## 3 ćwiczenia do ręcznego sprawdzenia
 - **if-03 „Kolejność elif”** — wynik `średnie`, mimo że 120 > 100.

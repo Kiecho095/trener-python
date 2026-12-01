@@ -1,5 +1,5 @@
 // storage.js — zapis postępu w pamięci przeglądarki (localStorage) + eksport/import do pliku JSON.
-// Wszystko trzymamy pod jednym kluczem jako jeden obiekt JSON.
+// Wszystko trzymamy pod jednym kluczem jako jeden obiekt JSON. Wymaga powtorki.js (harmonogram).
 
 const WERSJA_DANYCH = 1;
 
@@ -10,14 +10,18 @@ class Magazyn {
   }
 
   pusteDane() {
-    return { wersja: WERSJA_DANYCH, wyniki: [], widziane_sciagawki: [], tryb: "przewidz" };
+    return { wersja: WERSJA_DANYCH, wyniki: [], widziane_sciagawki: [], tryb: "przewidz", powtorki: {} };
   }
 
   wczytaj() {
     try {
       const tekst = localStorage.getItem(this.klucz);
       if (!tekst) return this.pusteDane();
-      return this.sprawdzDane(JSON.parse(tekst));
+      const obj = JSON.parse(tekst);
+      const dane = this.sprawdzDane(obj);
+      // Pierwsze uruchomienie po dodaniu powtórek: od razu zapisujemy to, co zbudowaliśmy z historii.
+      if (!obj.powtorki) localStorage.setItem(this.klucz, JSON.stringify(dane));
+      return dane;
     } catch (e) {
       console.warn("Nie udało się wczytać postępu:", e);
       return this.pusteDane();
@@ -32,6 +36,8 @@ class Magazyn {
       wyniki: obj.wyniki,
       widziane_sciagawki: Array.isArray(obj.widziane_sciagawki) ? obj.widziane_sciagawki : [],
       tryb: obj.tryb || "przewidz",
+      // Dane sprzed etapu 4 nie mają powtórek — budujemy je z historii wyników.
+      powtorki: obj.powtorki && typeof obj.powtorki === "object" ? obj.powtorki : powtorkiZHistorii(obj.wyniki, dzisiaj()),
     };
   }
 
@@ -42,6 +48,21 @@ class Magazyn {
   // wynik = { cwiczenie, typ, poprawnie, podejscie, podpowiedzi, objasnienia_linii, czas_s }
   dodajWynik(wynik) {
     this.dane.wyniki.push({ ...wynik, data: new Date().toISOString() });
+    this.zapisz();
+  }
+
+  // Po każdej odpowiedzi: słaba → pudełko 1, dobra w terminie → następne pudełko.
+  aktualizujPowtorke(id, slaba, dzis = dzisiaj()) {
+    const nowy = poOdpowiedzi(this.dane.powtorki[id], slaba, dzis);
+    if (nowy) this.dane.powtorki[id] = nowy;
+    this.zapisz();
+    return nowy;
+  }
+
+  // „⭐ Do powtórek" — ręczne dodanie (powtórka jutro).
+  dodajDoPowtorek(id, dzis = dzisiaj()) {
+    const w = this.dane.powtorki[id];
+    if (!w || w.opanowane) this.dane.powtorki[id] = { pudelko: 1, termin: dodajDni(dzis, 1) };
     this.zapisz();
   }
 
