@@ -11,6 +11,8 @@ const RODZAJE_BLEDOW = [
   { typ: "ZeroDivisionError", opis: "dzielenie przez zero" },
   { typ: "AttributeError", opis: "brak takiej metody/atrybutu" },
   { typ: "SyntaxError", opis: "błąd składni" },
+  { typ: "JSONDecodeError", opis: "zły tekst JSON" },
+  { typ: "HTTPError", opis: "błąd odpowiedzi API (4xx/5xx)" },
 ];
 
 // Zamienia tekst na listę linii: bez \r, bez spacji na końcu linii, bez pustych linii na końcu.

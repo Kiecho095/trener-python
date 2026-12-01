@@ -104,6 +104,94 @@
       "wynik": "to nie liczba"
     },
     {
+      "id": "fstringi",
+      "nazwa": "f-stringi",
+      "punkty": [
+        "[[fstring|f-string]] to tekst z literą f przed cudzysłowem: f\"Lokal {nr}\".",
+        "W nawiasach klamrowych {…} wstawia się wartość zmiennej albo wyrażenia: f\"{a + b}\".",
+        "Bez litery f nawiasy klamrowe zostają dosłownie jako tekst.",
+        "{kwota:.2f} — liczba z dokładnie 2 miejscami po kropce (do kwot)."
+      ],
+      "przyklad": "nr = 12\nprint(f\"Lokal {nr}, kwota {99.5:.2f}\")",
+      "wynik": "Lokal 12, kwota 99.50"
+    },
+    {
+      "id": "skladane",
+      "nazwa": "Listy składane",
+      "punkty": [
+        "[[skladana|Lista składana]] to pętla w jednej linii: [x * 2 for x in lista].",
+        "Czytaj od środka: for x in lista — dla każdego elementu weź x * 2.",
+        "Z warunkiem: [x for x in lista if x > 0] — filtr.",
+        "Wynik to NOWA lista; stara się nie zmienia."
+      ],
+      "przyklad": "a = [1, 2, 3]\nprint([x * 10 for x in a if x > 1])",
+      "wynik": "[20, 30]"
+    },
+    {
+      "id": "klasy",
+      "nazwa": "Klasy i obiekty",
+      "punkty": [
+        "[[klasa|Klasa]] to przepis na [[obiekt|obiekty]]: class Lokal: …",
+        "[[init|__init__]] uruchamia się przy tworzeniu obiektu: Lokal(12, -50).",
+        "[[self]] to „ten obiekt”. self.saldo = saldo zapisuje [[atrybut]] w obiekcie.",
+        "[[metoda|Metoda]] to funkcja w klasie; wywołujemy ją przez obiekt: l.wplata(100).",
+        "Bez self. zmienna jest zwykłą zmienną lokalną i znika po wyjściu z metody."
+      ],
+      "przyklad": "class Lokal:\n    def __init__(self, nr):\n        self.nr = nr\n\nprint(Lokal(12).nr)",
+      "wynik": "12"
+    },
+    {
+      "id": "json",
+      "nazwa": "JSON",
+      "punkty": [
+        "[[json]] to format tekstowy, w którym API wysyłają dane.",
+        "[[import]] json dołącza [[modul|moduł]] do pracy z JSON-em.",
+        "json.[[loads]](tekst) → słownik/lista Pythona. json.[[dumps]](dane) → tekst JSON.",
+        "W JSON: true/false/null zamiast True/False/None i zawsze cudzysłowy \"…\".",
+        "Tekst JSON to wciąż TEKST — trzeba go najpierw zamienić przez loads."
+      ],
+      "przyklad": "import json\nd = json.loads('{\"a\": 1}')\nprint(d[\"a\"] + 1)",
+      "wynik": "2"
+    },
+    {
+      "id": "daty",
+      "nazwa": "Daty (datetime)",
+      "punkty": [
+        "from [[datetime]] import date — data: date(2026, 3, 15) (rok, miesiąc, dzień).",
+        "[[timedelta]](days=14) to odstęp czasu; data + timedelta = nowa data.",
+        "data2 − data1 daje odstęp; .days zamienia go na liczbę dni.",
+        "Daty można porównywać: późniejsza jest „większa”.",
+        "Python sam przechodzi przez koniec miesiąca, roku i lata przestępne."
+      ],
+      "przyklad": "from datetime import date, timedelta\nprint(date(2026, 1, 30) + timedelta(days=3))",
+      "wynik": "2026-02-02"
+    },
+    {
+      "id": "csv",
+      "nazwa": "CSV",
+      "punkty": [
+        "[[csv]] to plik tabeli: wiersze w liniach, kolumny rozdzielone przecinkiem albo średnikiem.",
+        "csv.DictReader(plik, delimiter=\";\") daje wiersze jako słowniki; pierwsza linia to nagłówek (klucze).",
+        "Wartości z CSV to ZAWSZE tekst — do liczenia trzeba int() albo float().",
+        "W ćwiczeniach plik udaje io.StringIO(\"…\"); w prawdziwym kodzie jest open(\"plik.csv\")."
+      ],
+      "przyklad": "import csv, io\nf = io.StringIO(\"a;b\\n1;2\")\nfor w in csv.DictReader(f, delimiter=\";\"):\n    print(w[\"b\"])",
+      "wynik": "2"
+    },
+    {
+      "id": "api",
+      "nazwa": "API (requests)",
+      "punkty": [
+        "[[requests]].get(adres) wysyła zapytanie i zwraca odpowiedź.",
+        "odp.[[status|status_code]]: 200 = OK, 404 = nie znaleziono, 500 = błąd serwera.",
+        "odp.json() zamienia treść odpowiedzi na słownik/listę.",
+        "odp.raise_for_status() rzuca błąd, jeśli status to 400 lub więcej.",
+        "W aplikacji requests jest symulowany (bez internetu) — adresy api.test dają przykładowe dane."
+      ],
+      "przyklad": "import requests\nodp = requests.get(\"https://api.test/kurs/EUR\")\nprint(odp.status_code, odp.json()[\"kurs\"])",
+      "wynik": "200 4.31"
+    },
+    {
       "id": "zycie",
       "nazwa": "Z życia: dłuższy kod",
       "punkty": [
@@ -115,6 +203,19 @@
       ],
       "przyklad": "wiersz = {\"kwota\": \"80.50\"}\nprint(float(wiersz[\"kwota\"]) + 1)",
       "wynik": "81.5"
+    },
+    {
+      "id": "skrypty",
+      "nazwa": "Dłuższe skrypty",
+      "punkty": [
+        "Najpierw przeczytaj dół skryptu — tam zwykle jest główna pętla, która wszystko uruchamia.",
+        "Potem funkcje: każda robi jedną rzecz; nazwa podpowiada co.",
+        "Stałe (WIELKIE_LITERY) na górze to ustawienia: stawki, adresy, daty.",
+        ".items() na słowniku daje pary (klucz, wartość) w pętli.",
+        "Przy błędzie śledź dane: skąd przychodzą, jak się zmieniają, gdzie są wypisywane."
+      ],
+      "przyklad": "STAWKA = 2\ndef koszt(x):\n    return x * STAWKA\n\nprint(koszt(5))",
+      "wynik": "10"
     }
   ],
   "slowniczek": {
@@ -146,7 +247,24 @@
     "zasieg": "Gdzie zmienna jest widoczna. Zmienna z funkcji nie istnieje poza nią.",
     "wyjatek": "Błąd w trakcie działania programu, np. IndexError. Niezłapany zatrzymuje program.",
     "try": "Blok „spróbuj” — jeśli w nim wystąpi błąd, Python skacze do except.",
-    "except": "Blok łapiący wskazany rodzaj błędu."
+    "except": "Blok łapiący wskazany rodzaj błędu.",
+    "fstring": "Tekst z literą f przed cudzysłowem, w którym {nazwa} zamienia się na wartość: f\"Lokal {nr}\".",
+    "skladana": "Lista składana — pętla w jednej linii tworząca nową listę: [x * 2 for x in lista].",
+    "import": "Dołącza moduł (gotowy zestaw funkcji), np. import json.",
+    "modul": "Plik z gotowymi funkcjami do użycia, np. json, csv, datetime.",
+    "klasa": "Przepis na obiekty: jakie mają dane (atrybuty) i co potrafią (metody).",
+    "obiekt": "Konkretna rzecz utworzona z klasy, np. Lokal(12, -50).",
+    "metoda": "Funkcja należąca do klasy, wywoływana przez obiekt: konto.wplata(100).",
+    "self": "„Ten obiekt” — pierwszy argument metod; self.saldo to atrybut obiektu.",
+    "init": "__init__ — specjalna metoda uruchamiana przy tworzeniu obiektu; ustawia jego atrybuty.",
+    "atrybut": "Wartość zapisana w obiekcie, np. lokal.saldo.",
+    "loads": "json.loads(tekst) — zamienia tekst JSON na słownik/listę Pythona.",
+    "dumps": "json.dumps(dane) — zamienia słownik/listę na tekst JSON.",
+    "datetime": "Moduł do dat i czasu; date(rok, miesiąc, dzień) to data.",
+    "timedelta": "Odstęp czasu, np. timedelta(days=14). Data + timedelta = nowa data.",
+    "csv": "Format tabeli w pliku tekstowym; moduł csv czyta go wiersz po wierszu.",
+    "requests": "Biblioteka do zapytań HTTP (API): requests.get(adres).",
+    "status": "status_code — kod odpowiedzi HTTP: 200 OK, 404 nie znaleziono, 500 błąd serwera."
   },
   "recenzent": {
     "id": "recenzent",
@@ -210,6 +328,21 @@
       "id": "wyjatek",
       "nazwa": "Łapany zły wyjątek",
       "opis": "except łapie inny rodzaj błędu niż występuje"
+    },
+    {
+      "id": "fstring",
+      "nazwa": "Brak f / zły format tekstu",
+      "opis": "\"{x}\" bez litery f, zły format liczby"
+    },
+    {
+      "id": "obiekt",
+      "nazwa": "Brak self. / zły atrybut / zły obiekt",
+      "opis": "saldo zamiast self.saldo, odp zamiast odp.json()"
+    },
+    {
+      "id": "argumenty",
+      "nazwa": "Złe argumenty funkcji",
+      "opis": "zła kolejność, brak argumentu (np. delimiter)"
     }
   ],
   "sledzenie": {

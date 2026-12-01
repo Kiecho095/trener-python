@@ -2722,5 +2722,1912 @@
         "s2": "0"
       }
     ]
+  },
+  {
+    "id": "fstr-01",
+    "typ": "przewidz",
+    "temat": "fstringi",
+    "poziom": 1,
+    "tytul": "Litera f robi różnicę",
+    "kod": "lokal = {{l}}\nkwota = {{k}}\nprint(f\"Lokal {lokal}: {kwota} zł\")\nprint(\"Lokal {lokal}\")",
+    "podpowiedzi": [
+      "Porównaj początek tekstu w linii 3 i 4.",
+      "Bez f Python nie wstawia wartości — wypisze {lokal} dosłownie."
+    ],
+    "linie": {
+      "1": "Numer lokalu.",
+      "2": "Kwota.",
+      "3": "[[fstring|f-string]]: litera f przed cudzysłowem — {nazwa} zamienia się na wartość zmiennej.",
+      "4": "Zwykły tekst BEZ litery f — nawiasy klamrowe zostają dosłownie."
+    },
+    "wyjasnienie": "Linia 3 to f-string, więc {lokal} i {kwota} zamieniają się na wartości: „Lokal {{l}}: {{k}} zł”. Linia 4 nie ma f, więc wypisuje dosłownie „Lokal {lokal}”.",
+    "pulapka": "Bez litery f nawiasy klamrowe nie działają.",
+    "warianty": [
+      {
+        "l": "12",
+        "k": "150"
+      },
+      {
+        "l": "7",
+        "k": "80.5"
+      },
+      {
+        "l": "21",
+        "k": "1200"
+      }
+    ]
+  },
+  {
+    "id": "fstr-02",
+    "typ": "przewidz",
+    "temat": "fstringi",
+    "poziom": 2,
+    "tytul": "Miejsca po przecinku",
+    "kod": "kwota = {{k}}\nprint(f\"{kwota:.2f} zł\")\nprint(f\"{kwota / 3:.1f}\")",
+    "podpowiedzi": [
+      "Co dopisze :.2f do liczby bez części ułamkowej?",
+      "{{k}} / 3 = {{= k / 3}} — zaokrąglij do 1 miejsca."
+    ],
+    "linie": {
+      "1": "Kwota.",
+      "2": ":.2f oznacza: liczba z dokładnie 2 miejscami po kropce.",
+      "3": "Najpierw dzielenie przez 3, potem zaokrąglenie do 1 miejsca."
+    },
+    "wyjasnienie": "Linia 2: :.2f zawsze pokazuje 2 miejsca po kropce → „{{= '%.2f' % k}} zł”. Linia 3: {{k}} / 3 = {{= k / 3}}, a :.1f zaokrągla do jednego miejsca → {{= '%.1f' % (k / 3)}}.",
+    "pulapka": ":.2f dopisuje zera i zaokrągla — wynik to tekst do wyświetlenia, nie nowa liczba.",
+    "warianty": [
+      {
+        "k": "100"
+      },
+      {
+        "k": "45.5"
+      },
+      {
+        "k": "7"
+      }
+    ]
+  },
+  {
+    "id": "blad-fstr-01",
+    "typ": "znajdz_blad",
+    "temat": "fstringi",
+    "poziom": 1,
+    "tytul": "Wartości się nie wstawiają",
+    "kod": "imie = \"{{imie}}\"\nsaldo = {{s}}\nprint(\"Najemca {imie}, saldo: {saldo}\")",
+    "podpowiedzi": [
+      "Uruchom — co pojawia się zamiast imienia?",
+      "Czego brakuje przed cudzysłowem?"
+    ],
+    "linie": {
+      "1": "Imię najemcy.",
+      "2": "Saldo.",
+      "3": "Wypisuje tekst z nawiasami klamrowymi."
+    },
+    "wyjasnienie": "Bez litery f nawiasy klamrowe zostają dosłownie: „Najemca {imie}, saldo: {saldo}”. Poprawka: f przed cudzysłowem.",
+    "pulapka": null,
+    "cel": "Wypisać: Najemca {{imie}}, saldo: {{s}}",
+    "linia_bledu": 3,
+    "poprawka": "print(f\"Najemca {imie}, saldo: {saldo}\")",
+    "rodzaj": "fstring",
+    "warianty": [
+      {
+        "imie": "Anna",
+        "s": "-50"
+      },
+      {
+        "imie": "Jan",
+        "s": "0"
+      },
+      {
+        "imie": "Ola",
+        "s": "120"
+      }
+    ]
+  },
+  {
+    "id": "blad-fstr-02",
+    "typ": "znajdz_blad",
+    "temat": "fstringi",
+    "poziom": 2,
+    "tytul": "Nie ta kwota",
+    "kod": "netto = {{n}}\nbrutto = netto * 1.23\nprint(f\"Do zapłaty: {netto:.2f} zł\")",
+    "podpowiedzi": [
+      "Obliczenie w linii 2 jest dobre — sprawdź, co jest wypisywane.",
+      "W nawiasach klamrowych jest nazwa zmiennej."
+    ],
+    "linie": {
+      "1": "Kwota netto.",
+      "2": "Liczy brutto.",
+      "3": "Wypisuje kwotę w f-stringu — sprawdź, którą zmienną."
+    },
+    "wyjasnienie": "Linia 2 liczy brutto ({{= '%.2f' % (n * 1.23)}}), ale f-string wypisuje netto ({{= '%.2f' % n}}). Poprawka: {brutto:.2f}.",
+    "pulapka": null,
+    "cel": "Wypisać kwotę BRUTTO z dwoma miejscami po przecinku.",
+    "linia_bledu": 3,
+    "poprawka": "print(f\"Do zapłaty: {brutto:.2f} zł\")",
+    "rodzaj": "zmienna",
+    "warianty": [
+      {
+        "n": "100"
+      },
+      {
+        "n": "250"
+      },
+      {
+        "n": "80"
+      }
+    ]
+  },
+  {
+    "id": "wyj-fstr-01",
+    "typ": "wyjasnij",
+    "temat": "fstringi",
+    "poziom": 1,
+    "tytul": "Przypomnienie",
+    "kod": "imie = \"{{imie}}\"\nlokal = {{l}}\ndni = {{d}}\nprint(f\"{imie}, czynsz za lokal {lokal}\")\nprint(f\"zapłać w ciągu {dni} dni.\")",
+    "podpowiedzi": [
+      "Co to za komunikat — do kogo i w jakiej sprawie?",
+      "Wartości w {…} biorą się ze zmiennych z linii 1–3."
+    ],
+    "linie": {
+      "1": "Imię najemcy.",
+      "2": "Numer lokalu.",
+      "3": "Liczba dni na zapłatę.",
+      "4": "f-string wstawia imię i numer lokalu.",
+      "5": "f-string wstawia liczbę dni."
+    },
+    "wyjasnienie": "Buduje przypomnienie o czynszu dla najemcy: wstawia do tekstu imię, numer lokalu i termin. Wypisuje: „{{imie}}, czynsz za lokal {{l}}” i „zapłać w ciągu {{d}} dni.”",
+    "pulapka": null,
+    "punkty": [
+      "tworzy komunikat/przypomnienie o zapłacie czynszu",
+      "wstawia do tekstu dane ze zmiennych (f-string)",
+      "wypisuje komunikat w dwóch liniach"
+    ],
+    "warianty": [
+      {
+        "imie": "Anna",
+        "l": "12",
+        "d": "7"
+      },
+      {
+        "imie": "Jan",
+        "l": "3",
+        "d": "14"
+      },
+      {
+        "imie": "Ola",
+        "l": "21",
+        "d": "3"
+      }
+    ]
+  },
+  {
+    "id": "sl-fstr-01",
+    "typ": "sledz",
+    "temat": "fstringi",
+    "poziom": 2,
+    "tytul": "Sklejanie etykiety",
+    "kod": "tekst = \"\"\nfor nr in [{{lista}}]:\n    tekst = tekst + f\"[{nr}]\"",
+    "podpowiedzi": [
+      "Tekst rośnie o jeden kawałek w każdym obrocie.",
+      "Tekst wpisuj w cudzysłowach, np. '[1]'."
+    ],
+    "linie": {
+      "1": "Pusty tekst.",
+      "2": "nr przyjmuje kolejne numery.",
+      "3": "Dokleja do tekstu numer w nawiasach kwadratowych."
+    },
+    "wyjasnienie": "Po każdym obrocie tekst dostaje kolejny kawałek. Na końcu: {{= repr(''.join('[' + str(x) + ']' for x in lista))}}.",
+    "pulapka": null,
+    "sledz": [
+      "nr",
+      "tekst"
+    ],
+    "warianty": [
+      {
+        "lista": "12, 14, 15"
+      },
+      {
+        "lista": "3, 7"
+      },
+      {
+        "lista": "1, 2, 3"
+      }
+    ]
+  },
+  {
+    "id": "skl-01",
+    "typ": "przewidz",
+    "temat": "skladane",
+    "poziom": 2,
+    "tytul": "Lista w jednej linii",
+    "kod": "kwoty = [{{lista}}]\nwyniki = [k * {{m}} for k in kwoty]\nprint(wyniki)",
+    "podpowiedzi": [
+      "Czytaj od środka: „for k in kwoty” — a potem co się dzieje z każdym k?",
+      "Każdy element razy {{m}}."
+    ],
+    "linie": {
+      "1": "Lista kwot.",
+      "2": "[[skladana|Lista składana]]: dla każdego k z kwoty weź k × {{m}} i zbierz w nową listę.",
+      "3": "Wypisuje nową listę."
+    },
+    "wyjasnienie": "Lista składana to skrócona pętla: każdą kwotę mnoży przez {{m}} i zbiera wyniki w nowej liście → {{= [k * m for k in lista]}}.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "lista": "10, 20, 30",
+        "m": "2"
+      },
+      {
+        "lista": "5, 1",
+        "m": "10"
+      },
+      {
+        "lista": "3, 4, 5, 6",
+        "m": "3"
+      }
+    ]
+  },
+  {
+    "id": "skl-02",
+    "typ": "przewidz",
+    "temat": "skladane",
+    "poziom": 3,
+    "tytul": "Lista z warunkiem",
+    "kod": "odczyty = [{{lista}}]\ndobre = [o for o in odczyty if o > 0]\nprint(len(dobre), dobre)",
+    "podpowiedzi": [
+      "„if o > 0” na końcu działa jak filtr.",
+      "Zero NIE jest większe od zera."
+    ],
+    "linie": {
+      "1": "Lista odczytów — niektóre są zerowe albo ujemne (błędne).",
+      "2": "Bierze tylko te o, które są większe od zera.",
+      "3": "Wypisuje liczbę dobrych odczytów i samą listę."
+    },
+    "wyjasnienie": "Do listy dobre trafiają tylko odczyty większe od zera: {{= [o for o in lista if o > 0]}}. Linia 3 wypisuje ich liczbę i listę.",
+    "pulapka": "Warunek na końcu listy składanej filtruje elementy — 0 nie przechodzi przez > 0.",
+    "warianty": [
+      {
+        "lista": "120, 0, 135, -5"
+      },
+      {
+        "lista": "0, 0, 7"
+      },
+      {
+        "lista": "40, 41, -1, 42"
+      }
+    ]
+  },
+  {
+    "id": "blad-skl-01",
+    "typ": "znajdz_blad",
+    "temat": "skladane",
+    "poziom": 2,
+    "tytul": "Odwrotny filtr",
+    "kod": "salda = [{{lista}}]\nzalegle = [s for s in salda if s > 0]\nprint(zalegle)",
+    "podpowiedzi": [
+      "Uruchom i porównaj z oczekiwanym — jakie salda zostały wybrane?",
+      "Zaległość to saldo UJEMNE."
+    ],
+    "linie": {
+      "1": "Lista sald lokali.",
+      "2": "Wybiera salda spełniające warunek.",
+      "3": "Wypisuje wybrane salda."
+    },
+    "wyjasnienie": "Warunek s > 0 wybiera nadpłaty, a zaległości to salda poniżej zera. Poprawka: if s < 0 → {{= [s for s in lista if s < 0]}}.",
+    "pulapka": null,
+    "cel": "Wybrać salda z zaległością (poniżej zera).",
+    "linia_bledu": 2,
+    "poprawka": "zalegle = [s for s in salda if s < 0]",
+    "rodzaj": "warunek",
+    "warianty": [
+      {
+        "lista": "-50, 0, 30, -20"
+      },
+      {
+        "lista": "10, -5"
+      },
+      {
+        "lista": "-1, -2, 3"
+      }
+    ]
+  },
+  {
+    "id": "blad-skl-02",
+    "typ": "znajdz_blad",
+    "temat": "skladane",
+    "poziom": 3,
+    "tytul": "Brutto bez VAT",
+    "kod": "netto = [{{lista}}]\nbrutto = [round(n, 2) for n in netto]\nprint(brutto)",
+    "podpowiedzi": [
+      "Porównaj listę z wynikiem — czy kwoty się zmieniły?",
+      "Gdzie jest mnożenie przez 1.23?"
+    ],
+    "linie": {
+      "1": "Kwoty netto.",
+      "2": "Dla każdej kwoty bierze round(n, 2).",
+      "3": "Wypisuje listę."
+    },
+    "wyjasnienie": "Lista składana zaokrągla kwoty, ale ich nie przelicza — brakuje × 1.23. Poprawnie: {{= [round(n * 1.23, 2) for n in lista]}}.",
+    "pulapka": null,
+    "cel": "Policzyć listę kwot brutto (netto × 1.23, zaokrąglone do 2 miejsc).",
+    "linia_bledu": 2,
+    "poprawka": "brutto = [round(n * 1.23, 2) for n in netto]",
+    "rodzaj": "zmienna",
+    "warianty": [
+      {
+        "lista": "100, 50"
+      },
+      {
+        "lista": "200, 10, 1"
+      },
+      {
+        "lista": "80, 40"
+      }
+    ]
+  },
+  {
+    "id": "wyj-skl-01",
+    "typ": "wyjasnij",
+    "temat": "skladane",
+    "poziom": 2,
+    "tytul": "Adresy e-mail",
+    "kod": "najemcy = [{{lista}}]\nmaile = [n.lower() + \"@firma.pl\" for n in najemcy]\nprint(maile)",
+    "podpowiedzi": [
+      "Co robi .lower()?",
+      "Każde imię daje jeden adres."
+    ],
+    "linie": {
+      "1": "Lista imion najemców.",
+      "2": "Dla każdego imienia: małe litery (lower) + domena.",
+      "3": "Wypisuje listę adresów."
+    },
+    "wyjasnienie": "Z listy imion tworzy listę adresów e-mail: imię małymi literami + „@firma.pl”. Wypisuje {{= [n.lower() + '@firma.pl' for n in lista]}}.",
+    "pulapka": null,
+    "punkty": [
+      "tworzy listę adresów e-mail na podstawie imion",
+      "zamienia imiona na małe litery",
+      "dokleja domenę do każdego imienia"
+    ],
+    "warianty": [
+      {
+        "lista": "\"Anna\", \"Jan\""
+      },
+      {
+        "lista": "\"Ola\", \"Ewa\", \"Piotr\""
+      },
+      {
+        "lista": "\"Marek\", \"Zofia\""
+      }
+    ]
+  },
+  {
+    "id": "sl-skl-01",
+    "typ": "sledz",
+    "temat": "skladane",
+    "poziom": 2,
+    "tytul": "Jeden krok",
+    "kod": "kwoty = [{{lista}}]\nduze = [k for k in kwoty if k > {{p}}]\nile = len(duze)",
+    "podpowiedzi": [
+      "Cała lista składana to jeden krok.",
+      "Listę wpisz w nawiasach kwadratowych, np. [5, 8]."
+    ],
+    "linie": {
+      "1": "Lista kwot.",
+      "2": "Lista składana — cała powstaje w JEDNYM kroku.",
+      "3": "Liczba elementów listy duze."
+    },
+    "wyjasnienie": "Lista składana od razu daje {{= [k for k in lista if k > p]}}, a len → {{= len([k for k in lista if k > p])}}.",
+    "pulapka": null,
+    "sledz": [
+      "duze",
+      "ile"
+    ],
+    "warianty": [
+      {
+        "lista": "3, 8, 1, 9",
+        "p": "5"
+      },
+      {
+        "lista": "10, 20, 30",
+        "p": "15"
+      },
+      {
+        "lista": "7, 2, 6",
+        "p": "1"
+      }
+    ]
+  },
+  {
+    "id": "kl-01",
+    "typ": "przewidz",
+    "temat": "klasy",
+    "poziom": 2,
+    "tytul": "Obiekt z danymi",
+    "kod": "class Lokal:\n    def __init__(self, nr, saldo):\n        self.nr = nr\n        self.saldo = saldo\n\nl = Lokal({{nr}}, {{s}})\nprint(l.nr, l.saldo)",
+    "podpowiedzi": [
+      "Lokal(…) wywołuje __init__ z podanymi wartościami.",
+      "l.nr to atrybut nr obiektu l."
+    ],
+    "linie": {
+      "1": "[[klasa|Klasa]] to przepis na [[obiekt|obiekty]] — tu „Lokal”.",
+      "2": "[[init|__init__]] uruchamia się przy tworzeniu obiektu; [[self]] to tworzony obiekt.",
+      "3": "Zapisuje nr w obiekcie jako [[atrybut]].",
+      "4": "Zapisuje saldo w obiekcie.",
+      "5": "Pusta linia.",
+      "6": "Tworzy obiekt: nr = {{nr}}, saldo = {{s}}.",
+      "7": "Wypisuje oba atrybuty."
+    },
+    "wyjasnienie": "Linia 6 tworzy obiekt Lokal — __init__ zapisuje w nim nr = {{nr}} i saldo = {{s}}. Linia 7 wypisuje „{{nr}} {{s}}”.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "nr": "12",
+        "s": "-50"
+      },
+      {
+        "nr": "3",
+        "s": "40"
+      },
+      {
+        "nr": "21",
+        "s": "0"
+      }
+    ]
+  },
+  {
+    "id": "kl-02",
+    "typ": "przewidz",
+    "temat": "klasy",
+    "poziom": 3,
+    "tytul": "Licznik pamięta stan",
+    "kod": "class Licznik:\n    def __init__(self, stan):\n        self.stan = stan\n\n    def odczyt(self, nowy):\n        zuzycie = nowy - self.stan\n        self.stan = nowy\n        return zuzycie\n\nw = Licznik({{a}})\nprint(w.odczyt({{b}}))\nprint(w.odczyt({{c}}))",
+    "podpowiedzi": [
+      "Po pierwszym odczycie self.stan = {{b}}.",
+      "Drugi wynik to {{c}} − {{b}}, nie {{c}} − {{a}}."
+    ],
+    "linie": {
+      "1": "Klasa Licznik.",
+      "2": "__init__ z początkowym stanem licznika.",
+      "3": "Zapisuje stan w obiekcie.",
+      "4": "Pusta linia.",
+      "5": "[[metoda|Metoda]] odczyt — funkcja należąca do obiektu.",
+      "6": "Zużycie = nowy odczyt − zapamiętany stan.",
+      "7": "Zapamiętuje nowy stan (to ważne!).",
+      "8": "Zwraca zużycie.",
+      "9": "Pusta linia.",
+      "10": "Tworzy licznik ze stanem {{a}}.",
+      "11": "Pierwszy odczyt: {{b}}.",
+      "12": "Drugi odczyt: {{c}} — liczy od stanu zapamiętanego w linii 7."
+    },
+    "wyjasnienie": "Pierwszy odczyt: {{b}} − {{a}} = {{= b - a}}, a obiekt zapamiętuje stan {{b}}. Drugi: {{c}} − {{b}} = {{= c - b}}.",
+    "pulapka": "Obiekt pamięta swoje atrybuty między wywołaniami metod.",
+    "warianty": [
+      {
+        "a": "100",
+        "b": "110",
+        "c": "125"
+      },
+      {
+        "a": "50",
+        "b": "58",
+        "c": "70"
+      },
+      {
+        "a": "0",
+        "b": "40",
+        "c": "41"
+      }
+    ]
+  },
+  {
+    "id": "blad-kl-01",
+    "typ": "znajdz_blad",
+    "temat": "klasy",
+    "poziom": 2,
+    "tytul": "Zgubiony atrybut",
+    "kod": "class Najemca:\n    def __init__(self, imie):\n        imie = imie\n\nn = Najemca(\"{{imie}}\")\nprint(n.imie)",
+    "podpowiedzi": [
+      "Uruchom — jaki błąd? Czego obiekt nie ma?",
+      "Atrybuty zapisuje się przez self.nazwa."
+    ],
+    "linie": {
+      "1": "Klasa Najemca.",
+      "2": "__init__ dostaje imię.",
+      "3": "Przypisuje imie do zmiennej imie.",
+      "4": "Pusta linia.",
+      "5": "Tworzy obiekt.",
+      "6": "Wypisuje atrybut imie obiektu."
+    },
+    "wyjasnienie": "Linia 3 zapisuje imię do zwykłej zmiennej lokalnej, która znika po __init__. Obiekt nie ma atrybutu imie → AttributeError. Poprawka: self.imie = imie.",
+    "pulapka": null,
+    "cel": "Wypisać imię najemcy z obiektu.",
+    "linia_bledu": 3,
+    "poprawka": "        self.imie = imie",
+    "rodzaj": "obiekt",
+    "warianty": [
+      {
+        "imie": "Anna"
+      },
+      {
+        "imie": "Jan"
+      },
+      {
+        "imie": "Ola"
+      }
+    ]
+  },
+  {
+    "id": "blad-kl-02",
+    "typ": "znajdz_blad",
+    "temat": "klasy",
+    "poziom": 3,
+    "tytul": "Wpłaty znikają",
+    "kod": "class Konto:\n    def __init__(self):\n        self.saldo = 0\n\n    def wplata(self, kwota):\n        saldo = self.saldo + kwota\n\nk = Konto()\nk.wplata({{a}})\nk.wplata({{b}})\nprint(k.saldo)",
+    "podpowiedzi": [
+      "Uruchom — dlaczego saldo dalej jest 0?",
+      "Zmienna saldo ≠ atrybut self.saldo."
+    ],
+    "linie": {
+      "1": "Klasa Konto.",
+      "2": "__init__ bez argumentów.",
+      "3": "Saldo startuje od 0.",
+      "4": "Pusta linia.",
+      "5": "Metoda wpłaty.",
+      "6": "Liczy nowe saldo i zapisuje w zmiennej saldo.",
+      "7": "Pusta linia.",
+      "8": "Tworzy konto.",
+      "9": "Wpłata {{a}}.",
+      "10": "Wpłata {{b}}.",
+      "11": "Wypisuje saldo konta."
+    },
+    "wyjasnienie": "Metoda liczy nowe saldo, ale zapisuje je w zmiennej lokalnej, nie w obiekcie. self.saldo zostaje 0. Poprawka: self.saldo = self.saldo + kwota → {{= a + b}}.",
+    "pulapka": null,
+    "cel": "Saldo konta ma rosnąć o każdą wpłatę.",
+    "linia_bledu": 6,
+    "poprawka": "        self.saldo = self.saldo + kwota",
+    "rodzaj": "obiekt",
+    "warianty": [
+      {
+        "a": "100",
+        "b": "50"
+      },
+      {
+        "a": "20",
+        "b": "30"
+      },
+      {
+        "a": "7",
+        "b": "8"
+      }
+    ]
+  },
+  {
+    "id": "wyj-kl-01",
+    "typ": "wyjasnij",
+    "temat": "klasy",
+    "poziom": 2,
+    "tytul": "Faktura",
+    "kod": "class Faktura:\n    def __init__(self, netto, vat):\n        self.netto = netto\n        self.vat = vat\n\n    def brutto(self):\n        kwota = self.netto * (1 + self.vat)\n        return round(kwota, 2)\n\nf = Faktura({{n}}, {{v}})\nprint(f.brutto())",
+    "podpowiedzi": [
+      "Co przechowuje obiekt, a co liczy metoda?",
+      "brutto() korzysta z zapisanych atrybutów."
+    ],
+    "linie": {
+      "1": "Klasa Faktura.",
+      "2": "__init__ z kwotą netto i stawką VAT.",
+      "3": "Zapisuje netto.",
+      "4": "Zapisuje VAT.",
+      "5": "Pusta linia.",
+      "6": "Metoda brutto.",
+      "7": "Liczy netto powiększone o VAT (atrybuty obiektu).",
+      "8": "Zwraca kwotę zaokrągloną do 2 miejsc.",
+      "9": "Pusta linia.",
+      "10": "Tworzy fakturę.",
+      "11": "Wypisuje kwotę brutto."
+    },
+    "wyjasnienie": "Definiuje klasę Faktura, która przechowuje netto i stawkę VAT, a metoda brutto() liczy kwotę z podatkiem. Tworzy fakturę {{n}} zł z VAT {{= round(v * 100)}}% i wypisuje brutto ({{= round(n * (1 + v), 2)}}).",
+    "pulapka": null,
+    "punkty": [
+      "definiuje klasę/obiekt faktury z kwotą netto i stawką VAT",
+      "metoda liczy kwotę brutto",
+      "tworzy fakturę i wypisuje kwotę brutto"
+    ],
+    "warianty": [
+      {
+        "n": "100",
+        "v": "0.23"
+      },
+      {
+        "n": "50",
+        "v": "0.08"
+      },
+      {
+        "n": "1000",
+        "v": "0.23"
+      }
+    ]
+  },
+  {
+    "id": "js-01",
+    "typ": "przewidz",
+    "temat": "json",
+    "poziom": 2,
+    "tytul": "Tekst na słownik",
+    "kod": "import json\ntekst = '{\"lokal\": {{l}}, \"saldo\": {{s}}}'\ndane = json.loads(tekst)\nprint(dane[\"saldo\"] + 10)\nprint(type(dane))",
+    "podpowiedzi": [
+      "Po json.loads mamy zwykły słownik.",
+      "dane[\"saldo\"] to liczba, więc można dodawać."
+    ],
+    "linie": {
+      "1": "[[import]] dołącza [[modul|moduł]] json.",
+      "2": "To TEKST w formacie JSON (w apostrofach).",
+      "3": "[[loads]] zamienia tekst JSON na słownik Pythona.",
+      "4": "Liczba z słownika + 10.",
+      "5": "Typ wyniku loads."
+    },
+    "wyjasnienie": "json.loads zamienia tekst na słownik, więc dane[\"saldo\"] to liczba {{s}} → {{= s + 10}}. Linia 5 wypisuje <class 'dict'>.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "l": "12",
+        "s": "-50"
+      },
+      {
+        "l": "3",
+        "s": "40"
+      },
+      {
+        "l": "21",
+        "s": "0"
+      }
+    ]
+  },
+  {
+    "id": "js-02",
+    "typ": "przewidz",
+    "temat": "json",
+    "poziom": 3,
+    "tytul": "True czy true?",
+    "kod": "import json\ndane = {\"lokal\": {{l}}, \"ok\": {{ok}}}\nprint(json.dumps(dane))",
+    "podpowiedzi": [
+      "W JSON wartości logiczne pisze się małymi literami.",
+      "dumps używa cudzysłowów \"…\"."
+    ],
+    "linie": {
+      "1": "Moduł json.",
+      "2": "Słownik Pythona (True/False z wielkiej litery).",
+      "3": "[[dumps]] zamienia słownik na tekst JSON."
+    },
+    "wyjasnienie": "json.dumps zamienia słownik na tekst w formacie JSON. Python-owe {{ok}} w JSON to {{= 'true' if ok else 'false'}} — wynik: {\"lokal\": {{l}}, \"ok\": {{= 'true' if ok else 'false'}}}.",
+    "pulapka": "True/False w Pythonie → true/false w JSON.",
+    "warianty": [
+      {
+        "l": "12",
+        "ok": "True"
+      },
+      {
+        "l": "3",
+        "ok": "False"
+      },
+      {
+        "l": "21",
+        "ok": "True"
+      }
+    ]
+  },
+  {
+    "id": "blad-js-01",
+    "typ": "znajdz_blad",
+    "temat": "json",
+    "poziom": 2,
+    "tytul": "Tekst to nie słownik",
+    "kod": "import json\ntekst = '{\"kurs\": {{k}}}'\nprint(tekst[\"kurs\"])",
+    "podpowiedzi": [
+      "Uruchom — jaki błąd? Czym jest zmienna tekst?",
+      "Tekst trzeba najpierw zamienić na słownik."
+    ],
+    "linie": {
+      "1": "Moduł json.",
+      "2": "Tekst w formacie JSON.",
+      "3": "Pobiera [\"kurs\"] z tekstu."
+    },
+    "wyjasnienie": "tekst to zwykły napis, a nie słownik — nie da się z niego wziąć [\"kurs\"] → TypeError. Najpierw json.loads(tekst), potem [\"kurs\"] → {{k}}.",
+    "pulapka": null,
+    "cel": "Wypisać kurs z tekstu JSON.",
+    "linia_bledu": 3,
+    "poprawka": "print(json.loads(tekst)[\"kurs\"])",
+    "rodzaj": "typ",
+    "warianty": [
+      {
+        "k": "4.31"
+      },
+      {
+        "k": "3.98"
+      },
+      {
+        "k": "5.12"
+      }
+    ]
+  },
+  {
+    "id": "blad-js-02",
+    "typ": "znajdz_blad",
+    "temat": "json",
+    "poziom": 3,
+    "tytul": "Lista, nie słownik",
+    "kod": "import json\ntekst = '[{\"nr\": {{a}}}, {\"nr\": {{b}}}]'\ndane = json.loads(tekst)\nprint(dane[\"nr\"])",
+    "podpowiedzi": [
+      "Uruchom — jaki błąd? Czym jest dane: listą czy słownikiem?",
+      "Najpierw wybierz element listy indeksem."
+    ],
+    "linie": {
+      "1": "Moduł json.",
+      "2": "JSON z LISTĄ dwóch obiektów (nawiasy kwadratowe).",
+      "3": "Zamienia tekst na listę słowników.",
+      "4": "Pobiera [\"nr\"] z całej listy."
+    },
+    "wyjasnienie": "JSON zaczyna się od [ — to lista. Lista nie ma klucza \"nr\" → TypeError. Najpierw dane[0] (pierwszy lokal), potem [\"nr\"] → {{a}}.",
+    "pulapka": null,
+    "cel": "Wypisać numer PIERWSZEGO lokalu z odpowiedzi.",
+    "linia_bledu": 4,
+    "poprawka": "print(dane[0][\"nr\"])",
+    "rodzaj": "zakres",
+    "warianty": [
+      {
+        "a": "12",
+        "b": "14"
+      },
+      {
+        "a": "3",
+        "b": "4"
+      },
+      {
+        "a": "21",
+        "b": "22"
+      }
+    ]
+  },
+  {
+    "id": "wyj-js-01",
+    "typ": "wyjasnij",
+    "temat": "json",
+    "poziom": 2,
+    "tytul": "Suma z JSON",
+    "kod": "import json\ntekst = '{\"odczyty\": [{{a}}, {{b}}, {{c}}]}'\ndane = json.loads(tekst)\nsuma = sum(dane[\"odczyty\"])\nprint(json.dumps({\"suma\": suma}))",
+    "podpowiedzi": [
+      "Prześledź: tekst → słownik → liczba → tekst.",
+      "sum([…]) to suma elementów listy."
+    ],
+    "linie": {
+      "1": "Moduł json.",
+      "2": "Tekst JSON z listą odczytów.",
+      "3": "Zamienia tekst na słownik.",
+      "4": "sum() dodaje wszystkie liczby z listy.",
+      "5": "Zamienia wynik z powrotem na tekst JSON i wypisuje."
+    },
+    "wyjasnienie": "Odczytuje dane w formacie JSON, sumuje listę odczytów i wypisuje wynik znowu jako JSON: {\"suma\": {{= a + b + c}}}.",
+    "pulapka": null,
+    "punkty": [
+      "zamienia tekst JSON na dane Pythona (json.loads)",
+      "sumuje listę odczytów",
+      "zwraca/wypisuje wynik jako JSON (json.dumps)"
+    ],
+    "warianty": [
+      {
+        "a": "10",
+        "b": "20",
+        "c": "30"
+      },
+      {
+        "a": "5",
+        "b": "5",
+        "c": "1"
+      },
+      {
+        "a": "100",
+        "b": "0",
+        "c": "25"
+      }
+    ]
+  },
+  {
+    "id": "sl-js-01",
+    "typ": "sledz",
+    "temat": "json",
+    "poziom": 2,
+    "tytul": "Słownik z JSON",
+    "kod": "import json\ndane = json.loads('{\"woda\": {{w}}}')\ndane[\"gaz\"] = {{g}}\ntekst = json.dumps(dane)",
+    "podpowiedzi": [
+      "dane to słownik: {'woda': …}.",
+      "tekst to napis — wpisz go z cudzysłowami JSON w środku."
+    ],
+    "linie": {
+      "1": "Moduł json.",
+      "2": "Tekst JSON → słownik.",
+      "3": "Dodaje klucz gaz.",
+      "4": "Słownik → tekst JSON."
+    },
+    "wyjasnienie": "dane: {{= {'woda': w} }}, potem {{= {'woda': w, 'gaz': g} }}; tekst to napis {\"woda\": {{w}}, \"gaz\": {{g}}}.",
+    "pulapka": null,
+    "sledz": [
+      "dane",
+      "tekst"
+    ],
+    "warianty": [
+      {
+        "w": "100",
+        "g": "40"
+      },
+      {
+        "w": "7",
+        "g": "3"
+      },
+      {
+        "w": "50",
+        "g": "50"
+      }
+    ]
+  },
+  {
+    "id": "dt-01",
+    "typ": "przewidz",
+    "temat": "daty",
+    "poziom": 2,
+    "tytul": "Termin płatności",
+    "kod": "from datetime import date, timedelta\nodczyt = date({{r}}, {{m}}, {{d}})\ntermin = odczyt + timedelta(days={{n}})\nprint(termin)",
+    "podpowiedzi": [
+      "timedelta(days=…) to „ileś dni”.",
+      "Python sam przechodzi przez koniec miesiąca i roku."
+    ],
+    "linie": {
+      "1": "Z modułu [[datetime]] bierzemy date i [[timedelta]].",
+      "2": "Data: rok, miesiąc, dzień.",
+      "3": "Dodaje {{n}} dni.",
+      "4": "Wypisuje datę w formacie RRRR-MM-DD."
+    },
+    "wyjasnienie": "{{= date(r, m, d)}} + {{n}} dni = {{= date(r, m, d) + timedelta(days=n)}}. Daty wypisują się jako RRRR-MM-DD.",
+    "pulapka": "Dodawanie dni przechodzi przez koniec miesiąca — nie trzeba liczyć ręcznie.",
+    "warianty": [
+      {
+        "r": "2026",
+        "m": "1",
+        "d": "25",
+        "n": "10"
+      },
+      {
+        "r": "2026",
+        "m": "12",
+        "d": "20",
+        "n": "14"
+      },
+      {
+        "r": "2026",
+        "m": "2",
+        "d": "20",
+        "n": "10"
+      }
+    ]
+  },
+  {
+    "id": "dt-02",
+    "typ": "przewidz",
+    "temat": "daty",
+    "poziom": 3,
+    "tytul": "Ile dni?",
+    "kod": "from datetime import date\nstart = date({{r1}}, {{m1}}, {{d1}})\nkoniec = date({{r2}}, {{m2}}, {{d2}})\ndni = (koniec - start).days\nprint(dni)\nprint(koniec > start)",
+    "podpowiedzi": [
+      "Ile dni ma luty w tym roku?",
+      "Odejmowanie dat daje odstęp, a .days zamienia go na liczbę."
+    ],
+    "linie": {
+      "1": "Moduł datetime — tylko date.",
+      "2": "Data początkowa.",
+      "3": "Data końcowa.",
+      "4": "Różnica dat → .days to liczba dni.",
+      "5": "Wypisuje liczbę dni.",
+      "6": "Daty można porównywać."
+    },
+    "wyjasnienie": "Od {{= date(r1, m1, d1)}} do {{= date(r2, m2, d2)}} jest {{= (date(r2, m2, d2) - date(r1, m1, d1)).days}} dni. Późniejsza data jest „większa”, więc koniec > start → {{= date(r2, m2, d2) > date(r1, m1, d1)}}.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "r1": "2026",
+        "m1": "1",
+        "d1": "31",
+        "r2": "2026",
+        "m2": "3",
+        "d2": "1"
+      },
+      {
+        "r1": "2028",
+        "m1": "2",
+        "d1": "1",
+        "r2": "2028",
+        "m2": "3",
+        "d2": "1"
+      },
+      {
+        "r1": "2026",
+        "m1": "12",
+        "d1": "1",
+        "r2": "2027",
+        "m2": "1",
+        "d2": "1"
+      }
+    ]
+  },
+  {
+    "id": "blad-dt-01",
+    "typ": "znajdz_blad",
+    "temat": "daty",
+    "poziom": 2,
+    "tytul": "Za dużo w wyniku",
+    "kod": "from datetime import date\ndzis = date({{r}}, {{m}}, {{d}})\ntermin = date({{r}}, {{m}}, {{d2}})\nprint(termin - dzis)",
+    "podpowiedzi": [
+      "Uruchom — co jeszcze jest w wyniku poza liczbą?",
+      "Różnica dat to timedelta; liczba dni to .days."
+    ],
+    "linie": {
+      "1": "Moduł datetime.",
+      "2": "Dzisiejsza data.",
+      "3": "Termin.",
+      "4": "Wypisuje różnicę dat."
+    },
+    "wyjasnienie": "termin − dzis to timedelta, który wypisuje się jako „{{= date(r, m, d2) - date(r, m, d)}}”. Samą liczbę daje .days → {{= (date(r, m, d2) - date(r, m, d)).days}}.",
+    "pulapka": null,
+    "cel": "Wypisać SAMĄ liczbę dni do terminu.",
+    "linia_bledu": 4,
+    "poprawka": "print((termin - dzis).days)",
+    "rodzaj": "typ",
+    "warianty": [
+      {
+        "r": "2026",
+        "m": "3",
+        "d": "1",
+        "d2": "15"
+      },
+      {
+        "r": "2026",
+        "m": "6",
+        "d": "10",
+        "d2": "30"
+      },
+      {
+        "r": "2027",
+        "m": "1",
+        "d": "2",
+        "d2": "9"
+      }
+    ]
+  },
+  {
+    "id": "blad-dt-02",
+    "typ": "znajdz_blad",
+    "temat": "daty",
+    "poziom": 3,
+    "tytul": "Pomieszana data",
+    "kod": "from datetime import date\ntermin = date({{d}}, {{m}}, {{r}})\nprint(termin)",
+    "podpowiedzi": [
+      "Uruchom — jaki błąd? W jakiej kolejności date() przyjmuje wartości?",
+      "date(rok, miesiąc, dzień)."
+    ],
+    "linie": {
+      "1": "Moduł datetime.",
+      "2": "Tworzy datę z trzech liczb.",
+      "3": "Wypisuje datę."
+    },
+    "wyjasnienie": "date przyjmuje kolejno rok, miesiąc, dzień. Zapis polski (dzień, miesiąc, rok) daje rok {{d}} i dzień {{r}} → ValueError. Poprawnie: date({{r}}, {{m}}, {{d}}).",
+    "pulapka": null,
+    "cel": "Utworzyć datę {{d}}.{{m}}.{{r}} i wypisać ją.",
+    "linia_bledu": 2,
+    "poprawka": "termin = date({{r}}, {{m}}, {{d}})",
+    "rodzaj": "argumenty",
+    "warianty": [
+      {
+        "r": "2026",
+        "m": "3",
+        "d": "15"
+      },
+      {
+        "r": "2027",
+        "m": "11",
+        "d": "30"
+      },
+      {
+        "r": "2026",
+        "m": "1",
+        "d": "31"
+      }
+    ]
+  },
+  {
+    "id": "wyj-dt-01",
+    "typ": "wyjasnij",
+    "temat": "daty",
+    "poziom": 2,
+    "tytul": "Po terminie?",
+    "kod": "from datetime import date\ntermin = date({{r}}, {{m}}, {{d}})\ndzis = date({{r}}, {{m2}}, {{d2}})\nif dzis > termin:\n    dni = (dzis - termin).days\n    print(\"Po terminie o\", dni, \"dni\")\nelse:\n    print(\"W terminie\")",
+    "podpowiedzi": [
+      "Porównanie dat: późniejsza jest większa.",
+      "(dzis − termin).days to liczba dni spóźnienia."
+    ],
+    "linie": {
+      "1": "Moduł datetime.",
+      "2": "Termin płatności.",
+      "3": "Dzisiejsza data.",
+      "4": "Czy dziś jest później niż termin?",
+      "5": "Liczba dni spóźnienia.",
+      "6": "Wypisuje, o ile dni spóźniona jest płatność.",
+      "7": "W przeciwnym razie…",
+      "8": "…„W terminie”."
+    },
+    "wyjasnienie": "Sprawdza, czy termin płatności minął: jeśli tak, liczy dni opóźnienia, inaczej wypisuje „W terminie”. Tu: {{= 'Po terminie o ' + str((date(r, m2, d2) - date(r, m, d)).days) + ' dni' if date(r, m2, d2) > date(r, m, d) else 'W terminie'}}.",
+    "pulapka": null,
+    "punkty": [
+      "porównuje dzisiejszą datę z terminem płatności",
+      "jeśli termin minął — liczy, o ile dni",
+      "w przeciwnym razie wypisuje „W terminie”"
+    ],
+    "warianty": [
+      {
+        "r": "2026",
+        "m": "3",
+        "d": "10",
+        "m2": "3",
+        "d2": "17"
+      },
+      {
+        "r": "2026",
+        "m": "5",
+        "d": "31",
+        "m2": "5",
+        "d2": "20"
+      },
+      {
+        "r": "2026",
+        "m": "1",
+        "d": "31",
+        "m2": "2",
+        "d2": "3"
+      }
+    ]
+  },
+  {
+    "id": "sl-dt-01",
+    "typ": "sledz",
+    "temat": "daty",
+    "poziom": 2,
+    "tytul": "Dni i tygodnie",
+    "kod": "from datetime import date\nstart = date({{r}}, {{m1}}, {{d1}})\nkoniec = date({{r}}, {{m2}}, {{d2}})\ndni = (koniec - start).days\ntygodnie = dni // 7",
+    "podpowiedzi": [
+      "Policz dni w kalendarzu albo odejmij dni miesięcy.",
+      "// to dzielenie całkowite."
+    ],
+    "linie": {
+      "1": "Moduł datetime.",
+      "2": "Data początkowa.",
+      "3": "Data końcowa.",
+      "4": "Liczba dni między datami.",
+      "5": "Pełne tygodnie."
+    },
+    "wyjasnienie": "dni = {{= (date(r, m2, d2) - date(r, m1, d1)).days}}, tygodnie = {{= (date(r, m2, d2) - date(r, m1, d1)).days // 7}}.",
+    "pulapka": null,
+    "sledz": [
+      "dni",
+      "tygodnie"
+    ],
+    "warianty": [
+      {
+        "r": "2026",
+        "m1": "3",
+        "d1": "1",
+        "m2": "3",
+        "d2": "20"
+      },
+      {
+        "r": "2026",
+        "m1": "1",
+        "d1": "25",
+        "m2": "2",
+        "d2": "10"
+      },
+      {
+        "r": "2026",
+        "m1": "6",
+        "d1": "1",
+        "m2": "7",
+        "d2": "1"
+      }
+    ]
+  },
+  {
+    "id": "csv-01",
+    "typ": "przewidz",
+    "temat": "csv",
+    "poziom": 2,
+    "tytul": "Wiersze z CSV",
+    "kod": "import csv, io\nplik = io.StringIO(\"lokal;kwota\\n{{a}};{{x}}\\n{{b}};{{y}}\")\nfor w in csv.DictReader(plik, delimiter=\";\"):\n    print(w[\"lokal\"], w[\"kwota\"])",
+    "podpowiedzi": [
+      "Pierwsza linia to nagłówek — nie jest wypisywana.",
+      "Każdy wiersz to słownik {\"lokal\": …, \"kwota\": …}."
+    ],
+    "linie": {
+      "1": "Moduły [[csv]] i io.",
+      "2": "Udajemy plik CSV (w prawdziwym kodzie: open(\"plik.csv\")). \\n to nowa linia, ; rozdziela kolumny.",
+      "3": "DictReader czyta kolejne wiersze jako słowniki; nagłówek (pierwsza linia) to klucze.",
+      "4": "Wypisuje lokal i kwotę z wiersza."
+    },
+    "wyjasnienie": "Nagłówek „lokal;kwota” daje klucze, a dwa kolejne wiersze są wypisywane: „{{a}} {{x}}” i „{{b}} {{y}}”.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "a": "A",
+        "x": "120",
+        "b": "B",
+        "y": "80"
+      },
+      {
+        "a": "12",
+        "x": "45.5",
+        "b": "14",
+        "y": "0"
+      },
+      {
+        "a": "X",
+        "x": "7",
+        "b": "Y",
+        "y": "9"
+      }
+    ]
+  },
+  {
+    "id": "csv-02",
+    "typ": "przewidz",
+    "temat": "csv",
+    "poziom": 3,
+    "tytul": "Liczby czy teksty?",
+    "kod": "import csv, io\nplik = io.StringIO(\"kwota\\n{{a}}\\n{{b}}\")\nkwoty = [w[\"kwota\"] for w in csv.DictReader(plik)]\nprint(kwoty)\nprint(kwoty[0] + kwoty[1])",
+    "podpowiedzi": [
+      "CSV zawsze daje TEKSTY.",
+      "Tekst + tekst to sklejanie."
+    ],
+    "linie": {
+      "1": "Moduły csv i io.",
+      "2": "Plik z jedną kolumną kwota.",
+      "3": "Lista składana: kwota z każdego wiersza.",
+      "4": "Wypisuje listę.",
+      "5": "Dodaje dwa pierwsze elementy."
+    },
+    "wyjasnienie": "csv czyta wszystko jako tekst, więc lista to {{= [str(a), str(b)]}}, a + skleja: „{{a}}{{b}}”. Żeby dodać, trzeba int() albo float().",
+    "pulapka": "Wartości z CSV to zawsze tekst.",
+    "warianty": [
+      {
+        "a": "120",
+        "b": "80"
+      },
+      {
+        "a": "5",
+        "b": "7"
+      },
+      {
+        "a": "10",
+        "b": "10"
+      }
+    ]
+  },
+  {
+    "id": "blad-csv-01",
+    "typ": "znajdz_blad",
+    "temat": "csv",
+    "poziom": 2,
+    "tytul": "Zły separator",
+    "kod": "import csv, io\nplik = io.StringIO(\"lokal;kwota\\n{{a}};{{x}}\")\nfor w in csv.DictReader(plik):\n    print(w[\"kwota\"])",
+    "podpowiedzi": [
+      "Uruchom — jaki błąd? Jakie klucze ma wiersz?",
+      "Domyślnie csv rozdziela przecinkiem."
+    ],
+    "linie": {
+      "1": "Moduły csv i io.",
+      "2": "Plik CSV ze średnikiem jako separatorem.",
+      "3": "Czyta wiersze — bez podania separatora.",
+      "4": "Wypisuje kwotę."
+    },
+    "wyjasnienie": "Bez delimiter=\";\" csv szuka przecinków, więc cały nagłówek „lokal;kwota” to JEDNA kolumna. Klucza \"kwota\" nie ma → KeyError. Poprawka: delimiter=\";\".",
+    "pulapka": null,
+    "cel": "Wypisać kwotę z każdego wiersza (plik ze średnikami).",
+    "linia_bledu": 3,
+    "poprawka": "for w in csv.DictReader(plik, delimiter=\";\"):",
+    "rodzaj": "argumenty",
+    "warianty": [
+      {
+        "a": "A",
+        "x": "120"
+      },
+      {
+        "a": "12",
+        "x": "45"
+      },
+      {
+        "a": "B",
+        "x": "7"
+      }
+    ]
+  },
+  {
+    "id": "blad-csv-02",
+    "typ": "znajdz_blad",
+    "temat": "csv",
+    "poziom": 2,
+    "tytul": "Wielka litera w nagłówku",
+    "kod": "import csv, io\nplik = io.StringIO(\"Kwota\\n{{a}}\\n{{b}}\")\nsuma = 0\nfor w in csv.DictReader(plik):\n    suma = suma + int(w[\"kwota\"])\nprint(suma)",
+    "podpowiedzi": [
+      "Uruchom — jaki błąd? Porównaj nagłówek z kluczem.",
+      "Klucze rozróżniają wielkość liter."
+    ],
+    "linie": {
+      "1": "Moduły csv i io.",
+      "2": "Plik z kolumną „Kwota” (wielka litera).",
+      "3": "Suma od 0.",
+      "4": "Pętla po wierszach.",
+      "5": "Dodaje kwotę z klucza \"kwota\".",
+      "6": "Wypisuje sumę."
+    },
+    "wyjasnienie": "Nagłówek to „Kwota”, a kod szuka \"kwota\" → KeyError. Poprawka: w[\"Kwota\"] → suma {{= a + b}}.",
+    "pulapka": null,
+    "cel": "Zsumować kolumnę Kwota.",
+    "linia_bledu": 5,
+    "poprawka": "    suma = suma + int(w[\"Kwota\"])",
+    "rodzaj": "klucz",
+    "warianty": [
+      {
+        "a": "120",
+        "b": "80"
+      },
+      {
+        "a": "5",
+        "b": "7"
+      },
+      {
+        "a": "40",
+        "b": "60"
+      }
+    ]
+  },
+  {
+    "id": "wyj-csv-01",
+    "typ": "wyjasnij",
+    "temat": "csv",
+    "poziom": 2,
+    "tytul": "Suma zużycia",
+    "kod": "import csv, io\nplik = io.StringIO(\"lokal;zuzycie\\n{{a}};{{x}}\\n{{b}};{{y}}\")\nsuma = 0\nfor w in csv.DictReader(plik, delimiter=\";\"):\n    suma = suma + float(w[\"zuzycie\"])\nprint(f\"Razem: {suma}\")",
+    "podpowiedzi": [
+      "Co jest w kolumnie zuzycie i po co float()?",
+      "Wynik to suma całej kolumny."
+    ],
+    "linie": {
+      "1": "Moduły csv i io.",
+      "2": "Dane CSV: lokal i zużycie (średnik).",
+      "3": "Suma od 0.",
+      "4": "Pętla po wierszach.",
+      "5": "Dodaje zużycie zamienione z tekstu na liczbę.",
+      "6": "Wypisuje sumę."
+    },
+    "wyjasnienie": "Czyta dane CSV (separator średnik), zamienia zużycie z tekstu na liczbę i sumuje całą kolumnę. Wypisuje „Razem: {{= float(x) + float(y)}}”.",
+    "pulapka": null,
+    "punkty": [
+      "czyta dane w formacie CSV (wiersz po wierszu)",
+      "zamienia tekst na liczby i sumuje kolumnę zużycia",
+      "wypisuje łączne zużycie"
+    ],
+    "warianty": [
+      {
+        "a": "A",
+        "x": "12.5",
+        "b": "B",
+        "y": "7.5"
+      },
+      {
+        "a": "12",
+        "x": "100",
+        "b": "14",
+        "y": "50"
+      },
+      {
+        "a": "X",
+        "x": "3",
+        "b": "Y",
+        "y": "4"
+      }
+    ]
+  },
+  {
+    "id": "sl-csv-01",
+    "typ": "sledz",
+    "temat": "csv",
+    "poziom": 3,
+    "tytul": "Wiersz po wierszu",
+    "kod": "import csv, io\nplik = io.StringIO(\"kwota\\n{{a}}\\n{{b}}\")\nsuma = 0\nfor w in csv.DictReader(plik):\n    suma = suma + int(w[\"kwota\"])",
+    "podpowiedzi": [
+      "w wygląda tak: {'kwota': '120'} — wartość to tekst!",
+      "suma rośnie o liczbę z wiersza."
+    ],
+    "linie": {
+      "1": "Moduły csv i io.",
+      "2": "Plik z kolumną kwota.",
+      "3": "Suma od 0.",
+      "4": "w to kolejny wiersz — słownik.",
+      "5": "Dodaje kwotę zamienioną na liczbę."
+    },
+    "wyjasnienie": "w przyjmuje kolejno {{= {'kwota': str(a)} }} i {{= {'kwota': str(b)} }}; suma: {{a}}, potem {{= a + b}}.",
+    "pulapka": null,
+    "sledz": [
+      "w",
+      "suma"
+    ],
+    "warianty": [
+      {
+        "a": "120",
+        "b": "80"
+      },
+      {
+        "a": "5",
+        "b": "7"
+      },
+      {
+        "a": "40",
+        "b": "60"
+      }
+    ]
+  },
+  {
+    "id": "api-01",
+    "typ": "przewidz",
+    "temat": "api",
+    "poziom": 2,
+    "tytul": "Kurs z API",
+    "kod": "import requests\nodp = requests.get(\"https://api.test/kurs/{{w}}\")\nprint(odp.status_code)\ndane = odp.json()\nprint(dane[\"kurs\"])",
+    "podpowiedzi": [
+      "200 oznacza sukces.",
+      "Po .json() mamy zwykły słownik."
+    ],
+    "linie": {
+      "1": "[[requests]] — biblioteka do zapytań HTTP (tu: symulowana, bez internetu).",
+      "2": "Zapytanie GET pod adres API — wynik to obiekt odpowiedzi.",
+      "3": "[[status|status_code]]: 200 = OK.",
+      "4": ".json() zamienia treść odpowiedzi na słownik.",
+      "5": "Pobiera kurs ze słownika."
+    },
+    "wyjasnienie": "Serwer odpowiada kodem 200 (OK), a .json() daje słownik z kursem {{w}}: {{= {'EUR': 4.31, 'USD': 3.98, 'CHF': 4.52, 'GBP': 5.12}[w]}}.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "w": "EUR"
+      },
+      {
+        "w": "USD"
+      },
+      {
+        "w": "CHF"
+      }
+    ]
+  },
+  {
+    "id": "api-02",
+    "typ": "przewidz",
+    "temat": "api",
+    "poziom": 3,
+    "tytul": "Najemca albo błąd",
+    "kod": "import requests\nodp = requests.get(\"https://api.test/najemcy/{{nr}}\")\nif odp.status_code == 200:\n    print(odp.json()[\"imie\"])\nelse:\n    print(\"Błąd\", odp.status_code)",
+    "podpowiedzi": [
+      "Najemcy w API: 12, 14, 21. Inny numer → 404 (nie znaleziono).",
+      "404 ≠ 200 → gałąź else."
+    ],
+    "linie": {
+      "1": "Biblioteka requests (symulowana).",
+      "2": "Pobiera dane najemcy o numerze {{nr}}.",
+      "3": "Sprawdza, czy odpowiedź to 200 (OK).",
+      "4": "Wypisuje imię.",
+      "5": "W przeciwnym razie…",
+      "6": "…wypisuje kod błędu."
+    },
+    "wyjasnienie": "{{= 'Najemca ' + str(nr) + ' istnieje → kod 200 i wypisuje się imię: ' + {12: 'Anna', 14: 'Jan', 21: 'Ola'}[nr] + '.' if nr in (12, 14, 21) else 'Najemcy ' + str(nr) + ' nie ma → serwer zwraca 404 i wykonuje się else: „Błąd 404”.'}}",
+    "pulapka": "Zawsze sprawdzaj status_code — 404 i 500 to też odpowiedzi.",
+    "warianty": [
+      {
+        "nr": "12"
+      },
+      {
+        "nr": "99"
+      },
+      {
+        "nr": "14"
+      }
+    ]
+  },
+  {
+    "id": "blad-api-01",
+    "typ": "znajdz_blad",
+    "temat": "api",
+    "poziom": 2,
+    "tytul": "Odpowiedź to nie słownik",
+    "kod": "import requests\nodp = requests.get(\"https://api.test/kurs/{{w}}\")\ndane = odp\nprint(dane[\"kurs\"])",
+    "podpowiedzi": [
+      "Uruchom — jaki błąd? Czym jest odp?",
+      "Treść odpowiedzi wyciąga się metodą .json()."
+    ],
+    "linie": {
+      "1": "Biblioteka requests (symulowana).",
+      "2": "Zapytanie do API.",
+      "3": "Przypisuje obiekt odpowiedzi do dane.",
+      "4": "Pobiera [\"kurs\"]."
+    },
+    "wyjasnienie": "odp to obiekt odpowiedzi (kod, nagłówki, treść), a nie słownik → TypeError. Słownik daje odp.json().",
+    "pulapka": null,
+    "cel": "Wypisać kurs {{w}} z API.",
+    "linia_bledu": 3,
+    "poprawka": "dane = odp.json()",
+    "rodzaj": "obiekt",
+    "warianty": [
+      {
+        "w": "EUR"
+      },
+      {
+        "w": "GBP"
+      },
+      {
+        "w": "USD"
+      }
+    ]
+  },
+  {
+    "id": "blad-api-02",
+    "typ": "znajdz_blad",
+    "temat": "api",
+    "poziom": 3,
+    "tytul": "Kod jako tekst",
+    "kod": "import requests\nodp = requests.get(\"https://api.test/najemcy/{{nr}}\")\nif odp.status_code == \"200\":\n    print(odp.json()[\"imie\"])\nelse:\n    print(\"Błąd\", odp.status_code)",
+    "podpowiedzi": [
+      "Uruchom — kod to 200, a mimo to „Błąd”. Dlaczego?",
+      "status_code to liczba, \"200\" to tekst."
+    ],
+    "linie": {
+      "1": "Biblioteka requests (symulowana).",
+      "2": "Zapytanie o najemcę.",
+      "3": "Porównuje kod odpowiedzi z \"200\".",
+      "4": "Wypisuje imię.",
+      "5": "W przeciwnym razie…",
+      "6": "…wypisuje błąd."
+    },
+    "wyjasnienie": "status_code to liczba 200, a porównanie jest z tekstem \"200\" — zawsze fałsz. Poprawka: == 200.",
+    "pulapka": null,
+    "cel": "Wypisać imię najemcy {{nr}}, gdy zapytanie się uda.",
+    "linia_bledu": 3,
+    "poprawka": "if odp.status_code == 200:",
+    "rodzaj": "typ",
+    "warianty": [
+      {
+        "nr": "12"
+      },
+      {
+        "nr": "14"
+      },
+      {
+        "nr": "21"
+      }
+    ]
+  },
+  {
+    "id": "wyj-api-01",
+    "typ": "wyjasnij",
+    "temat": "api",
+    "poziom": 3,
+    "tytul": "Wezwania do zapłaty",
+    "kod": "import requests\nodp = requests.get(\"https://api.test/lokale/{{b}}\")\nodp.raise_for_status()\nfor lokal in odp.json():\n    if lokal[\"saldo\"] < 0:\n        print(\"Wezwanie dla lokalu\", lokal[\"nr\"])",
+    "podpowiedzi": [
+      "Co się stanie, gdy API zwróci 500?",
+      "Kto dostaje wezwanie?"
+    ],
+    "linie": {
+      "1": "Biblioteka requests (symulowana).",
+      "2": "Pobiera listę lokali z budynku {{b}}.",
+      "3": "raise_for_status() rzuca błąd, jeśli serwer odpowiedział błędem (4xx/5xx).",
+      "4": "Pętla po lokalach z odpowiedzi.",
+      "5": "Czy saldo ujemne?",
+      "6": "Wypisuje wezwanie."
+    },
+    "wyjasnienie": "Pobiera z API listę lokali, przerywa z błędem, jeśli zapytanie się nie udało, a dla lokali z ujemnym saldem wypisuje wezwanie do zapłaty.",
+    "pulapka": null,
+    "punkty": [
+      "pobiera listę lokali z API",
+      "sprawdza, czy zapytanie się udało (raise_for_status)",
+      "wypisuje wezwania dla lokali z ujemnym saldem"
+    ],
+    "warianty": [
+      {
+        "b": "1"
+      },
+      {
+        "b": "2"
+      },
+      {
+        "b": "3"
+      }
+    ]
+  },
+  {
+    "id": "sl-api-01",
+    "typ": "sledz",
+    "temat": "api",
+    "poziom": 2,
+    "tytul": "Przeliczenie waluty",
+    "kod": "import requests\nodp = requests.get(\"https://api.test/kurs/{{w}}\")\nkod = odp.status_code\nkurs = odp.json()[\"kurs\"]\nkwota = round({{k}} * kurs, 2)",
+    "podpowiedzi": [
+      "Kursy w API: EUR 4.31, USD 3.98, CHF 4.52, GBP 5.12.",
+      "round(…, 2) — dwa miejsca po kropce."
+    ],
+    "linie": {
+      "1": "Biblioteka requests (symulowana).",
+      "2": "Zapytanie o kurs.",
+      "3": "Kod odpowiedzi.",
+      "4": "Kurs z odpowiedzi.",
+      "5": "Kwota w złotych."
+    },
+    "wyjasnienie": "kod = 200, kurs = {{= {'EUR': 4.31, 'USD': 3.98, 'CHF': 4.52, 'GBP': 5.12}[w]}}, kwota = {{= round(k * {'EUR': 4.31, 'USD': 3.98, 'CHF': 4.52, 'GBP': 5.12}[w], 2)}}.",
+    "pulapka": null,
+    "sledz": [
+      "kod",
+      "kurs",
+      "kwota"
+    ],
+    "warianty": [
+      {
+        "w": "EUR",
+        "k": "100"
+      },
+      {
+        "w": "USD",
+        "k": "50"
+      },
+      {
+        "w": "CHF",
+        "k": "10"
+      }
+    ]
+  },
+  {
+    "id": "blad-skr-01",
+    "typ": "znajdz_blad",
+    "temat": "skrypty",
+    "poziom": 3,
+    "tytul": "Rozliczenie mediów",
+    "kod": "STAWKI = {\n    \"woda\": {{sw}},\n    \"gaz\": {{sg}},\n}\n\ndef koszt_lokalu(odczyty):\n    suma = 0\n    for medium, zuzycie in odczyty.items():\n        suma = zuzycie * STAWKI[medium]\n    return round(suma, 2)\n\nlokale = {\n    \"A\": {\"woda\": {{aw}}, \"gaz\": {{ag}}},\n    \"B\": {\"woda\": {{bw}}, \"gaz\": {{bg}}},\n}\n\nrazem = 0\nfor nr, odczyty in lokale.items():\n    koszt = koszt_lokalu(odczyty)\n    razem = razem + koszt\n    print(f\"Lokal {nr}: {koszt} zł\")\nprint(f\"Razem: {razem} zł\")",
+    "podpowiedzi": [
+      "Uruchom i porównaj: koszt lokalu jest za mały — liczy tylko jedno medium. Które?",
+      "W pętli suma powinna ROSNĄĆ, a nie być nadpisywana."
+    ],
+    "linie": {
+      "1": "Stawki za jednostkę: słownik (stała — wielkie litery to zwyczaj dla stałych).",
+      "2": "…stawka za wodę,",
+      "3": "…stawka za gaz.",
+      "4": "Koniec słownika.",
+      "5": "Pusta linia.",
+      "6": "Funkcja licząca koszt jednego lokalu ze słownika odczytów.",
+      "7": "Suma od 0.",
+      "8": ".items() daje pary (klucz, wartość): medium i zużycie.",
+      "9": "Zapisuje w suma koszt bieżącego medium.",
+      "10": "Zwraca sumę zaokrągloną do 2 miejsc.",
+      "11": "Pusta linia.",
+      "12": "Dane: lokal → odczyty mediów.",
+      "13": "…lokal A,",
+      "14": "…lokal B.",
+      "15": "Koniec danych.",
+      "16": "Pusta linia.",
+      "17": "Łączna kwota do zafakturowania.",
+      "18": "Pętla po lokalach (nr, odczyty).",
+      "19": "Koszt lokalu z funkcji.",
+      "20": "Dodaje do łącznej kwoty.",
+      "21": "Wypisuje koszt lokalu.",
+      "22": "Wypisuje sumę wszystkich lokali."
+    },
+    "wyjasnienie": "Linia 9 nadpisuje sumę kosztem bieżącego medium zamiast go dodać, więc zostaje tylko ostatnie medium (gaz). Poprawka: suma = suma + … → lokal A: {{= round(aw * sw + ag * sg, 2)}} zł, lokal B: {{= round(bw * sw + bg * sg, 2)}} zł.",
+    "pulapka": null,
+    "cel": "Policzyć koszt mediów każdego lokalu (zużycie × stawka, suma mediów) i sumę wszystkich lokali.",
+    "linia_bledu": 9,
+    "poprawka": "        suma = suma + zuzycie * STAWKI[medium]",
+    "rodzaj": "zmienna",
+    "warianty": [
+      {
+        "sw": "12.5",
+        "sg": "3.2",
+        "aw": "4",
+        "ag": "30",
+        "bw": "2",
+        "bg": "10"
+      },
+      {
+        "sw": "10",
+        "sg": "2",
+        "aw": "6",
+        "ag": "50",
+        "bw": "1",
+        "bg": "5"
+      },
+      {
+        "sw": "15",
+        "sg": "4",
+        "aw": "2",
+        "ag": "10",
+        "bw": "3",
+        "bg": "0"
+      }
+    ]
+  },
+  {
+    "id": "wyj-skr-01",
+    "typ": "wyjasnij",
+    "temat": "skrypty",
+    "poziom": 3,
+    "tytul": "Rozliczenie mediów",
+    "kod": "STAWKI = {\n    \"woda\": {{sw}},\n    \"gaz\": {{sg}},\n}\n\ndef koszt_lokalu(odczyty):\n    suma = 0\n    for medium, zuzycie in odczyty.items():\n        suma = suma + zuzycie * STAWKI[medium]\n    return round(suma, 2)\n\nlokale = {\n    \"A\": {\"woda\": {{aw}}, \"gaz\": {{ag}}},\n    \"B\": {\"woda\": {{bw}}, \"gaz\": {{bg}}},\n}\n\nrazem = 0\nfor nr, odczyty in lokale.items():\n    koszt = koszt_lokalu(odczyty)\n    razem = razem + koszt\n    print(f\"Lokal {nr}: {koszt} zł\")\nprint(f\"Razem: {razem} zł\")",
+    "podpowiedzi": [
+      "Zacznij od dołu: co robi pętla w liniach 18–21?",
+      "Funkcja koszt_lokalu liczy jeden lokal, a pętla na dole — wszystkie."
+    ],
+    "linie": {
+      "1": "Stawki za jednostkę: słownik (stała — wielkie litery to zwyczaj dla stałych).",
+      "2": "…stawka za wodę,",
+      "3": "…stawka za gaz.",
+      "4": "Koniec słownika.",
+      "5": "Pusta linia.",
+      "6": "Funkcja licząca koszt jednego lokalu ze słownika odczytów.",
+      "7": "Suma od 0.",
+      "8": ".items() daje pary (klucz, wartość): medium i zużycie.",
+      "9": "Dodaje koszt medium: zużycie × stawka.",
+      "10": "Zwraca sumę zaokrągloną do 2 miejsc.",
+      "11": "Pusta linia.",
+      "12": "Dane: lokal → odczyty mediów.",
+      "13": "…lokal A,",
+      "14": "…lokal B.",
+      "15": "Koniec danych.",
+      "16": "Pusta linia.",
+      "17": "Łączna kwota do zafakturowania.",
+      "18": "Pętla po lokalach (nr, odczyty).",
+      "19": "Koszt lokalu z funkcji.",
+      "20": "Dodaje do łącznej kwoty.",
+      "21": "Wypisuje koszt lokalu.",
+      "22": "Wypisuje sumę wszystkich lokali."
+    },
+    "wyjasnienie": "Rozliczenie mediów: dla każdego lokalu funkcja mnoży zużycie każdego medium przez stawkę i sumuje koszt; skrypt wypisuje koszt każdego lokalu (A: {{= round(aw * sw + ag * sg, 2)}} zł, B: {{= round(bw * sw + bg * sg, 2)}} zł) i łączną kwotę.",
+    "pulapka": null,
+    "punkty": [
+      "dla każdego lokalu liczy koszt mediów (zużycie × stawka)",
+      "sumuje koszty mediów w funkcji koszt_lokalu",
+      "wypisuje koszt każdego lokalu i sumę wszystkich"
+    ],
+    "warianty": [
+      {
+        "sw": "12.5",
+        "sg": "3.2",
+        "aw": "4",
+        "ag": "30",
+        "bw": "2",
+        "bg": "10"
+      },
+      {
+        "sw": "10",
+        "sg": "2",
+        "aw": "6",
+        "ag": "50",
+        "bw": "1",
+        "bg": "5"
+      },
+      {
+        "sw": "15",
+        "sg": "4",
+        "aw": "2",
+        "ag": "10",
+        "bw": "3",
+        "bg": "0"
+      }
+    ]
+  },
+  {
+    "id": "blad-skr-02",
+    "typ": "znajdz_blad",
+    "temat": "skrypty",
+    "poziom": 3,
+    "tytul": "Przypomnienia o płatności",
+    "kod": "from datetime import date, timedelta\n\nDZIS = date({{r}}, {{m}}, {{d}})\n\nnajemcy = [\n    (\"{{i1}}\", date({{r}}, {{m}}, {{t1}}), {{k1}}),\n    (\"{{i2}}\", date({{r}}, {{m}}, {{t2}}), {{k2}}),\n]\n\ndef status(termin):\n    if DZIS < termin:\n        return \"po terminie\"\n    if termin - DZIS <= timedelta(days=3):\n        return \"przypomnij\"\n    return \"ok\"\n\nfor imie, termin, kwota in najemcy:\n    s = status(termin)\n    if s != \"ok\":\n        print(f\"{imie}: {s}, {kwota} zł\")",
+    "podpowiedzi": [
+      "Uruchom i porównaj z celem: kto dostaje „po terminie”?",
+      "„Po terminie” = dziś jest PÓŹNIEJ niż termin."
+    ],
+    "linie": {
+      "1": "Z datetime: date i timedelta.",
+      "2": "Pusta linia.",
+      "3": "Dzisiejsza data (stała).",
+      "4": "Pusta linia.",
+      "5": "Lista najemców…",
+      "6": "…najemca 1: imię, termin płatności, kwota (trójka wartości w nawiasach okrągłych),",
+      "7": "…najemca 2.",
+      "8": "Koniec listy.",
+      "9": "Pusta linia.",
+      "10": "Funkcja: status płatności dla terminu.",
+      "11": "Sprawdza, czy dziś jest WCZEŚNIEJ niż termin.",
+      "12": "Zwraca „po terminie”.",
+      "13": "Czy do terminu zostały najwyżej 3 dni?",
+      "14": "Zwraca „przypomnij”.",
+      "15": "W pozostałych przypadkach „ok”.",
+      "16": "Pusta linia.",
+      "17": "Pętla po najemcach — od razu rozdziela imię, termin i kwotę.",
+      "18": "Status najemcy.",
+      "19": "Wypisujemy tylko tych, którzy nie mają „ok”.",
+      "20": "f-string: imię, status i kwota."
+    },
+    "wyjasnienie": "Warunek DZIS < termin jest prawdziwy, gdy termin jeszcze NIE minął — skrypt odwraca logikę. Poprawka: DZIS > termin. Prawidłowo: {{i1}}: {{= ('po terminie' if date(r, m, d) > date(r, m, t1) else 'przypomnij' if date(r, m, t1) - date(r, m, d) <= timedelta(days=3) else 'ok')}}, {{i2}}: {{= ('po terminie' if date(r, m, d) > date(r, m, t2) else 'przypomnij' if date(r, m, t2) - date(r, m, d) <= timedelta(days=3) else 'ok')}}.",
+    "pulapka": null,
+    "cel": "Wypisać najemców po terminie (termin minął) oraz tych, którym zostały najwyżej 3 dni.",
+    "linia_bledu": 11,
+    "poprawka": "    if DZIS > termin:",
+    "rodzaj": "warunek",
+    "warianty": [
+      {
+        "r": "2026",
+        "m": "3",
+        "d": "10",
+        "i1": "Anna",
+        "t1": "5",
+        "k1": "1200",
+        "i2": "Jan",
+        "t2": "12",
+        "k2": "950"
+      },
+      {
+        "r": "2026",
+        "m": "6",
+        "d": "20",
+        "i1": "Ola",
+        "t1": "22",
+        "k1": "800",
+        "i2": "Ewa",
+        "t2": "15",
+        "k2": "1100"
+      },
+      {
+        "r": "2026",
+        "m": "9",
+        "d": "1",
+        "i1": "Piotr",
+        "t1": "3",
+        "k1": "700",
+        "i2": "Zofia",
+        "t2": "28",
+        "k2": "1000"
+      }
+    ]
+  },
+  {
+    "id": "wyj-skr-02",
+    "typ": "wyjasnij",
+    "temat": "skrypty",
+    "poziom": 3,
+    "tytul": "Przypomnienia o płatności",
+    "kod": "from datetime import date, timedelta\n\nDZIS = date({{r}}, {{m}}, {{d}})\n\nnajemcy = [\n    (\"{{i1}}\", date({{r}}, {{m}}, {{t1}}), {{k1}}),\n    (\"{{i2}}\", date({{r}}, {{m}}, {{t2}}), {{k2}}),\n]\n\ndef status(termin):\n    if DZIS > termin:\n        return \"po terminie\"\n    if termin - DZIS <= timedelta(days=3):\n        return \"przypomnij\"\n    return \"ok\"\n\nfor imie, termin, kwota in najemcy:\n    s = status(termin)\n    if s != \"ok\":\n        print(f\"{imie}: {s}, {kwota} zł\")",
+    "podpowiedzi": [
+      "Funkcja status ma trzy możliwe wyniki — jakie?",
+      "Kto jest wypisywany na końcu?"
+    ],
+    "linie": {
+      "1": "Z datetime: date i timedelta.",
+      "2": "Pusta linia.",
+      "3": "Dzisiejsza data (stała).",
+      "4": "Pusta linia.",
+      "5": "Lista najemców…",
+      "6": "…najemca 1: imię, termin płatności, kwota (trójka wartości w nawiasach okrągłych),",
+      "7": "…najemca 2.",
+      "8": "Koniec listy.",
+      "9": "Pusta linia.",
+      "10": "Funkcja: status płatności dla terminu.",
+      "11": "Sprawdza, czy termin już minął.",
+      "12": "Zwraca „po terminie”.",
+      "13": "Czy do terminu zostały najwyżej 3 dni?",
+      "14": "Zwraca „przypomnij”.",
+      "15": "W pozostałych przypadkach „ok”.",
+      "16": "Pusta linia.",
+      "17": "Pętla po najemcach — od razu rozdziela imię, termin i kwotę.",
+      "18": "Status najemcy.",
+      "19": "Wypisujemy tylko tych, którzy nie mają „ok”.",
+      "20": "f-string: imię, status i kwota."
+    },
+    "wyjasnienie": "Skrypt sprawdza terminy płatności najemców: oznacza tych po terminie i tych, którym zostały najwyżej 3 dni (przypomnienie), i wypisuje tylko ich wraz z kwotą. Tu: {{i1}}: {{= ('po terminie' if date(r, m, d) > date(r, m, t1) else 'przypomnij' if date(r, m, t1) - date(r, m, d) <= timedelta(days=3) else 'ok')}}, {{i2}}: {{= ('po terminie' if date(r, m, d) > date(r, m, t2) else 'przypomnij' if date(r, m, t2) - date(r, m, d) <= timedelta(days=3) else 'ok')}}.",
+    "pulapka": null,
+    "punkty": [
+      "dla każdego najemcy ustala status płatności na podstawie dat",
+      "rozróżnia „po terminie” i „przypomnij” (do 3 dni)",
+      "wypisuje tylko najemców wymagających działania, z kwotą"
+    ],
+    "warianty": [
+      {
+        "r": "2026",
+        "m": "3",
+        "d": "10",
+        "i1": "Anna",
+        "t1": "5",
+        "k1": "1200",
+        "i2": "Jan",
+        "t2": "12",
+        "k2": "950"
+      },
+      {
+        "r": "2026",
+        "m": "6",
+        "d": "20",
+        "i1": "Ola",
+        "t1": "22",
+        "k1": "800",
+        "i2": "Ewa",
+        "t2": "15",
+        "k2": "1100"
+      },
+      {
+        "r": "2026",
+        "m": "9",
+        "d": "1",
+        "i1": "Piotr",
+        "t1": "3",
+        "k1": "700",
+        "i2": "Zofia",
+        "t2": "28",
+        "k2": "1000"
+      }
+    ]
+  },
+  {
+    "id": "skr-03",
+    "typ": "przewidz",
+    "temat": "skrypty",
+    "poziom": 3,
+    "tytul": "Raport z API",
+    "kod": "import requests\n\nURL = \"https://api.test/lokale/\"\n\ndef pobierz(budynek):\n    odp = requests.get(URL + str(budynek))\n    if not odp.ok:\n        return []\n    return odp.json()\n\ndef zalegle(lokale):\n    return [l for l in lokale if l[\"saldo\"] < 0]\n\nfor b in [{{b1}}, {{b2}}]:\n    lista = zalegle(pobierz(b))\n    suma = sum(-l[\"saldo\"] for l in lista)\n    print(f\"Bud. {b}: {suma} zł ({len(lista)})\")",
+    "podpowiedzi": [
+      "API zna budynki 1, 2 i 3 — inny numer daje 404, czyli pustą listę.",
+      "Budynek 1: salda −50, 0, −20; budynek 2: 40, −15; budynek 3: −5, −80, 10."
+    ],
+    "linie": {
+      "1": "Biblioteka requests (symulowana).",
+      "2": "Pusta linia.",
+      "3": "Stały początek adresu API.",
+      "4": "Pusta linia.",
+      "5": "Funkcja pobierająca lokale budynku.",
+      "6": "Zapytanie do API: adres + numer budynku.",
+      "7": "odp.ok jest fałszywe przy błędzie (np. 404).",
+      "8": "Przy błędzie zwraca pustą listę.",
+      "9": "Zwraca listę lokali.",
+      "10": "Pusta linia.",
+      "11": "Funkcja wybierająca zaległości.",
+      "12": "Lista składana: lokale z ujemnym saldem.",
+      "13": "Pusta linia.",
+      "14": "Pętla po dwóch budynkach.",
+      "15": "Zaległe lokale budynku.",
+      "16": "Suma zaległości jako liczba dodatnia.",
+      "17": "Raport: budynek, suma zaległości i liczba zaległych lokali."
+    },
+    "wyjasnienie": "Dla każdego budynku skrypt pobiera lokale z API, wybiera te z ujemnym saldem i sumuje zaległości (nieznany budynek → pusta lista). Wynik: {{= '; '.join('Bud. ' + str(b) + ': ' + str({1: 70, 2: 15, 3: 85}.get(b, 0)) + ' zł (' + str({1: 2, 2: 1, 3: 2}.get(b, 0)) + ')' for b in (b1, b2))}}.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "b1": "1",
+        "b2": "2"
+      },
+      {
+        "b1": "3",
+        "b2": "7"
+      },
+      {
+        "b1": "2",
+        "b2": "1"
+      }
+    ]
   }
 ]

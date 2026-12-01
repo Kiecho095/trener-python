@@ -89,7 +89,7 @@ button, .przycisk-plik { font: inherit; cursor: pointer; -webkit-tap-highlight-c
 .kod { background: var(--kod-tlo); border-radius: 12px; padding: 8px 0; overflow-x: auto; }
 .linia {
   display: flex; width: 100%; min-width: max-content; border: 0; background: none; text-align: left;
-  color: var(--kod-tekst); font: clamp(13px, 3.6vw, 15px)/1.65 var(--mono); padding: 0 12px 0 0;
+  color: var(--kod-tekst); font: var(--kod-rozmiar, clamp(13px, 3.6vw, 15px))/1.65 var(--mono); padding: 0 12px 0 0;
 }
 .linia:active, .linia.aktywna { background: var(--kod-zaznaczenie); }
 .linia.z-bledem { background: #4a1d1d; }

@@ -11,7 +11,10 @@ from pathlib import Path
 FOLDER = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(FOLDER / "py"))
 import sledzenie  # noqa: E402  (ten sam plik, którego używa aplikacja)
+import udawane_api  # noqa: E402
 import warianty   # noqa: E402
+
+sys.modules["requests"] = udawane_api  # ćwiczenia z API używają symulowanego requests
 
 SUROWE = json.loads((FOLDER / "data" / "exercises.json").read_text(encoding="utf-8"))
 LEKCJE = json.loads((FOLDER / "data" / "lessons.json").read_text(encoding="utf-8"))
@@ -23,8 +26,9 @@ POLA_TYPU = {
     "wyjasnij": ["punkty"],
     "sledz": ["sledz"],
 }
-ZAKAZANE = ["input(", "import random", "import time", "open(", "import urllib", "import requests", "import socket"]
+ZAKAZANE = ["input(", "import random", "import time", "open(", "import urllib", "import socket"]
 MAKS_KROKOW = 10
+MAKS_LINII = {"skrypty": 40}  # dłuższe skrypty; pozostałe tematy do 15 linii
 
 
 def wszystkie_warianty():
@@ -52,6 +56,9 @@ def uruchom(kod):
     """Uruchamia kod w osobnym procesie Pythona (limit 5 s). Zwraca wypisany tekst (+ znacznik błędu)."""
     wrapper = (
         "import sys\n"
+        f"sys.path.insert(0, {str(FOLDER / 'py')!r})\n"
+        "import udawane_api\n"
+        "sys.modules['requests'] = udawane_api\n"
         "kod = sys.stdin.read()\n"
         "try:\n"
         "    exec(compile(kod, '<cwiczenie>', 'exec'), {'__name__': '__main__'})\n"
@@ -99,7 +106,7 @@ def test_opis_kazdej_linii():
 def test_dlugosc_linii_i_rozmiar():
     for c in WARIANTY:
         linie = c["kod"].split("\n")
-        assert 2 <= len(linie) <= 15, f"{nazwa(c)}: {len(linie)} linii"
+        assert 2 <= len(linie) <= MAKS_LINII.get(c["temat"], 15), f"{nazwa(c)}: {len(linie)} linii"
         for linia in linie:
             assert len(linia) <= 50, f"{nazwa(c)}: za długa linia: {linia}"
 

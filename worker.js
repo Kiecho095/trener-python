@@ -8,7 +8,7 @@ const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
 importScripts(PYODIDE_URL + "pyodide.js");
 
 // Pliki Pythona z folderu py/ — te same, których używają testy na Macu.
-const PLIKI_PY = ["warianty.py", "sledzenie.py"];
+const PLIKI_PY = ["warianty.py", "sledzenie.py", "udawane_api.py"];
 
 // Funkcja w Pythonie, która uruchamia kod ćwiczenia w czystym środowisku
 // i przechwytuje wszystko, co wypisze print().
@@ -35,7 +35,8 @@ def _uruchom(zrodlo):
         sys.stdout = stary_stdout
     return json.dumps({"wyjscie": bufor.getvalue(), "blad": blad})
 
-import warianty, sledzenie
+import warianty, sledzenie, udawane_api
+sys.modules["requests"] = udawane_api  # symulowane API do ćwiczeń (bez internetu)
 
 def _wypelnij(cwiczenie_json, nr):
     return json.dumps(warianty.wypelnij_cwiczenie(json.loads(cwiczenie_json), nr), ensure_ascii=False)

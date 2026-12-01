@@ -1,6 +1,6 @@
 # Trener Python
 
-Etap 1: „Przewidź wynik” · Etap 2: „Znajdź błąd” · Etap 3: „Wyjaśnij” · Etap 4: „Powtórki” · Etap 5: „Śledź zmienne” · warianty ćwiczeń
+Etap 1: „Przewidź wynik” · Etap 2: „Znajdź błąd” · Etap 3: „Wyjaśnij” · Etap 4: „Powtórki” · Etap 5: „Śledź zmienne” · warianty ćwiczeń · Etap 6: f-stringi, listy składane, klasy, JSON, daty, CSV, API, dłuższe skrypty
 
 Aplikacja w przeglądarce do nauki czytania kodu Python. Python działa w przeglądarce (Pyodide),
 postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa offline.
@@ -18,14 +18,15 @@ postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa off
 | `storage.js` | Zapis postępu + eksport/import do pliku |
 | `powtorki.js` | Harmonogram powtórek (5 pudełek: 1, 3, 7, 14, 30 dni), daty w czasie lokalnym |
 | `ai.js` | Ocena wyjaśnień przez OpenRouter, tekst do darmowego czatu, ustawienia (klucz, model) |
-| `data/exercises.json` | 72 ćwiczenia: 24 „Przewidź”, 20 „Znajdź błąd”, 16 „Wyjaśnij”, 12 „Śledź” — każde w 3 wariantach (`warianty`) |
+| `data/exercises.json` | 118 ćwiczeń w 17 tematach (4 tryby), każde w 3 wariantach (`warianty`) — razem 354 |
 | `py/warianty.py` | Wstawia wartości wariantu do ćwiczenia: `{{nazwa}}` i `{{= wyrażenie}}` liczone przez Pythona |
 | `py/sledzenie.py` | Śledzenie zmiennych linia po linii (`sys.settrace`) |
+| `py/udawane_api.py` | Symulowana biblioteka `requests` (adresy `https://api.test/...`) — ćwiczenia z API bez internetu |
 | `data/lessons.json` | Ściągawki do 9 tematów, „Jak szukać błędów”, rodzaje błędów, słowniczek |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Działanie offline i ikona na ekranie iPhone'a |
 | `tests/test_exercises.py` | Test treści ćwiczeń (na Macu) |
 | `tests.html` | Testy w przeglądarce (porównywanie, limit czasu, zapis, wszystkie warianty, ślady = wzorzec) |
-| `tests/slady_wzorcowe.json` | Ślady śledzenia policzone na Macu — przeglądarka musi dać identyczne |
+| `tests/slady_wzorcowe.json`, `tests/wyniki_wzorcowe.json` | Ślady i wyniki policzone na Macu — przeglądarka musi dać identyczne |
 
 ## Uruchomienie na Macu
 
@@ -39,9 +40,9 @@ Potem w przeglądarce: <http://localhost:8765>. Zatrzymanie serwera: `Ctrl+C`.
 ## Testy
 
 ```bash
-python3 tests/test_exercises.py      # treść ćwiczeń — każdy wariant (~20 s)
+python3 tests/test_exercises.py      # treść ćwiczeń — każdy wariant (~30 s)
 ```
-Po zmianie ćwiczeń „Śledź” odśwież wzorcowe ślady: `python3 tests/odswiez_slady.py`.
+Po KAŻDEJ zmianie ćwiczeń odśwież wzorce: `python3 tests/odswiez_slady.py`.
 Testy w przeglądarce: przy działającym serwerze otwórz <http://localhost:8765/tests.html>
 i poczekaj ~30 s — na górze ma się pojawić „KONIEC: zaliczone 42, oblane 0” (~1 min — sprawdza wszystkie 216 wariantów) (AI testowane na udawanym serwerze — bez kosztów).
 
@@ -120,6 +121,12 @@ Klucz zostaje tylko w przeglądarce, na której go wpisałeś (telefon i Mac oso
 - [ ] Koniec: „Trafione kroki: x z n” + tabela z ✔/✘.
 - [ ] To samo ćwiczenie (dowolny tryb) drugi raz → INNE wartości w kodzie; wyjaśnienie pasuje do nowych wartości.
 - [ ] Powtórki pokazują kolejny wariant, nie ten sam.
+
+## Lista kontrolna — etap 6 (nowe tematy)
+- [ ] Nowe tematy na liście: f-stringi, Listy składane, Klasy i obiekty, JSON, Daty, CSV, API (requests), Dłuższe skrypty.
+- [ ] API: kod z `requests.get(...)` działa bez internetu (tryb samolotowy) — to symulacja.
+- [ ] Dłuższe skrypty (do ~22 linii) mieszczą się na szerokość ekranu (czcionka sama się zmniejsza).
+- [ ] Błędy pokazują pełny komunikat, np. `KeyError: 'kwota' (linia 4)`.
 
 ## 3 ćwiczenia do ręcznego sprawdzenia
 - **if-03 „Kolejność elif”** — wynik `średnie`, mimo że 120 > 100.

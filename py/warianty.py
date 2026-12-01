@@ -13,6 +13,7 @@ Wyjątek: klucze zaczynające się od "txt" zostają zawsze tekstem (np. "12,5" 
 """
 import ast
 import re
+from datetime import date, timedelta
 
 # {{nazwa}} albo {{= wyrażenie}}; "?" = najkrótsze dopasowanie, żeby nie połknąć dalszego tekstu
 WZOR = re.compile(r"\{\{(=?)\s*(.+?)\s*\}\}")
@@ -21,6 +22,7 @@ WZOR = re.compile(r"\{\{(=?)\s*(.+?)\s*\}\}")
 DOZWOLONE = {
     "len": len, "round": round, "int": int, "float": float, "str": str, "abs": abs,
     "sum": sum, "min": min, "max": max, "list": list, "dict": dict, "range": range, "sorted": sorted, "repr": repr,
+    "date": date, "timedelta": timedelta,
 }
 
 

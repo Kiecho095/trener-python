@@ -282,16 +282,19 @@ async function main() {
     const zle = cwiczenia.filter((c) => JSON.stringify(c).includes("{{"));
     sprawdz(cwiczenia.length >= surowe.length * 2 && !zle.length, `wariantów: ${cwiczenia.length}, niewypełnione: ${zle.map((c) => c.id).join(", ")}`);
   });
-  await test("wszystkie warianty działają i są powtarzalne", async () => {
+  await test("wszystkie warianty dają w przeglądarce TEN SAM wynik co na Macu", async () => {
+    const wzorce = await (await fetch("tests/wyniki_wzorcowe.json")).json();
     const problemy = [];
+    const porownaj = (klucz, w) => {
+      const moj = [w.wyjscie, w.blad ? w.blad.typ : null];
+      if (w.przekroczonoCzas) problemy.push(klucz + ": przekroczony czas");
+      else if (JSON.stringify(moj) !== JSON.stringify(wzorce[klucz])) problemy.push(`${klucz}: ${JSON.stringify(moj)} ≠ ${JSON.stringify(wzorce[klucz])}`);
+    };
     for (const c of cwiczenia.filter((c) => c.typ !== "sledz")) {
-      const a = await runner.uruchom(c.kod);
-      const b = await runner.uruchom(c.kod);
-      if (a.przekroczonoCzas) problemy.push(c.id + ": przekroczony czas");
-      else if (a.blad && a.blad.typ === "SyntaxError") problemy.push(c.id + ": błąd składni");
-      else if (JSON.stringify(a) !== JSON.stringify(b)) problemy.push(c.id + ": różne wyniki");
+      porownaj(`${c.id}#${c.wariant}`, await runner.uruchom(c.kod));
+      if (c.typ === "znajdz_blad") porownaj(`${c.id}#${c.wariant}#poprawiony`, await runner.uruchom(kodPoprawiony(c)));
     }
-    sprawdz(problemy.length === 0, problemy.join("; "));
+    sprawdz(Object.keys(wzorce).length > 0 && problemy.length === 0, problemy.slice(0, 5).join("; "));
   });
   await test("śledzenie w przeglądarce = wzorzec z Maca (inna wersja Pythona)", async () => {
     const wzorce = await (await fetch("tests/slady_wzorcowe.json")).json();

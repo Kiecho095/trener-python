@@ -50,7 +50,7 @@ function zPojeciami(tekst) {
 function opisWyniku(w) {
   if (w.przekroczonoCzas) return "(przerwano po 5 s)";
   let t = w.wyjscie.replace(/\n$/, "");
-  if (w.blad) t += (t ? "\n" : "") + `${w.blad.typ}${w.blad.linia ? ` (linia ${w.blad.linia})` : ""}`;
+  if (w.blad) t += (t ? "\n" : "") + `${w.blad.typ}${w.blad.komunikat ? ": " + w.blad.komunikat : ""}${w.blad.linia ? ` (linia ${w.blad.linia})` : ""}`;
   return t || "(nic nie wypisuje)";
 }
 
@@ -304,6 +304,7 @@ function pokazPrzygotowane(c, nr) {
      </button>`).join("");
   $("cw-kod").querySelectorAll(".linia").forEach((b) =>
     b.addEventListener("click", () => (blad ? zaznaczLinie(b.dataset.nr) : objasnijLinie(b.dataset.nr))));
+  dopasujCzcionkeKodu(c.kod);
 
   $("cw-objasnienie").hidden = true;
   $("cw-pomoce").hidden = false;
@@ -329,6 +330,14 @@ function pokazPrzygotowane(c, nr) {
   else if (wyj) przygotujWyjasnij();
   else if (sl) przygotujSledzenie(c);
   else przygotujPrzewidz();
+}
+
+// Czcionka kodu tak duża, jak się da (11–15 px), żeby najdłuższa linia zmieściła się bez przewijania.
+function dopasujCzcionkeKodu(kod) {
+  const najdluzsza = Math.max(...kod.split("\n").map((l) => l.length), 20);
+  const szerokosc = $("cw-kod").clientWidth - 50; // minus kolumna z numerami i marginesy
+  const rozmiar = Math.max(11, Math.min(15, szerokosc / (najdluzsza * 0.61)));
+  $("cw-kod").style.setProperty("--kod-rozmiar", rozmiar.toFixed(1) + "px");
 }
 
 function objasnijLinie(nr) {
@@ -473,7 +482,8 @@ function zakonczPrzewidz(poprawnie, ocena) {
   if (w.przekroczonoCzas) html += `<p class="werdykt zle">Kod działał dłużej niż 5 s i został przerwany.</p>`;
   if (w.blad) {
     html += `<div class="pulapka">Kod rzucił błąd <b>${esc(w.blad.typ)}</b>${w.blad.linia ? ` w linii ${w.blad.linia}` : ""}` +
-      `${ocena.bladTwoj && ocena.bladTwoj !== w.blad.typ ? ` (Ty: ${esc(ocena.bladTwoj)})` : ""}.</div>`;
+      `${ocena.bladTwoj && ocena.bladTwoj !== w.blad.typ ? ` (Ty: ${esc(ocena.bladTwoj)})` : ""}.` +
+      `${w.blad.komunikat ? `<br><code>${esc(w.blad.typ)}: ${esc(w.blad.komunikat)}</code>` : ""}</div>`;
   } else if (ocena.bladTwoj) {
     html += `<div class="pulapka">Przewidziałeś błąd ${esc(ocena.bladTwoj)}, ale kod działa bez błędu.</div>`;
   }
