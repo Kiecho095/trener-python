@@ -1,0 +1,8 @@
+# Pliki systemowe i tymczasowe
+.DS_Store
+__pycache__/
+.pytest_cache/
+
+# Notatki robocze z opisem użytkownika — zostają tylko lokalnie (repo jest publiczne)
+CLAUDE.md
+PROMPT_etap1.md

@@ -1,0 +1,485 @@
+[
+  {
+    "id": "start-01",
+    "typ": "przewidz",
+    "temat": "start",
+    "poziom": 1,
+    "tytul": "Pierwszy print",
+    "kod": "print(\"Dzień dobry\")\nprint(\"Odczyt licznika\")",
+    "podpowiedzi": [
+      "Każdy print to jedna linia wyniku.",
+      "Wypisz dwa teksty, każdy w osobnej linii, bez cudzysłowów."
+    ],
+    "linie": {
+      "1": "[[print]] wypisuje na ekran tekst z nawiasu. Cudzysłowy oznaczają [[string|tekst]] i nie są wypisywane.",
+      "2": "Drugi print wypisuje kolejną linię — każdy print zaczyna nową linię."
+    },
+    "wyjasnienie": "Linia 1 wypisuje „Dzień dobry”, linia 2 „Odczyt licznika”. Cudzysłowy tylko mówią Pythonowi, że to tekst — nie trafiają na ekran.",
+    "pulapka": null
+  },
+  {
+    "id": "start-02",
+    "typ": "przewidz",
+    "temat": "start",
+    "poziom": 1,
+    "tytul": "Zmienna",
+    "kod": "licznik = 120\nprint(licznik)",
+    "podpowiedzi": [
+      "licznik w linii 2 nie ma cudzysłowów — to nazwa zmiennej, nie tekst.",
+      "Wypisze się to, co włożono do zmiennej w linii 1."
+    ],
+    "linie": {
+      "1": "Tworzymy [[zmienna|zmienną]] o nazwie licznik i wkładamy do niej liczbę 120.",
+      "2": "print wypisuje WARTOŚĆ zmiennej (bez cudzysłowów, więc to nazwa, a nie tekst)."
+    },
+    "wyjasnienie": "Linia 1 zapisuje 120 w zmiennej licznik. Linia 2 wypisuje jej zawartość: 120. Gdyby było print(\"licznik\") — z cudzysłowami — wypisałoby się słowo licznik.",
+    "pulapka": null
+  },
+  {
+    "id": "start-03",
+    "typ": "przewidz",
+    "temat": "start",
+    "poziom": 1,
+    "tytul": "Zmiana wartości",
+    "kod": "zuzycie = 35\nzuzycie = 40\nprint(\"Zużycie:\", zuzycie)",
+    "podpowiedzi": [
+      "Zmienna pamięta tylko ostatnio przypisaną wartość.",
+      "Przecinek w print daje jedną spację między elementami."
+    ],
+    "linie": {
+      "1": "Zmienna zuzycie dostaje wartość 35.",
+      "2": "Ta sama zmienna dostaje nową wartość 40 — stara (35) jest zastąpiona.",
+      "3": "print z kilkoma elementami po przecinku wypisuje je w jednej linii, oddzielone spacją."
+    },
+    "wyjasnienie": "Linia 2 nadpisuje wartość z linii 1, więc zuzycie = 40. Linia 3 łączy tekst i liczbę spacją: „Zużycie: 40”.",
+    "pulapka": null
+  },
+  {
+    "id": "typy-01",
+    "typ": "przewidz",
+    "temat": "typy",
+    "poziom": 1,
+    "tytul": "Liczby i typ",
+    "kod": "cena = 10\nilosc = 3\nprint(cena * ilosc)\nprint(type(cena))",
+    "podpowiedzi": [
+      "Linia 3 to zwykłe mnożenie.",
+      "type(cena) wypisuje się jako <class 'int'>."
+    ],
+    "linie": {
+      "1": "Zmienna cena = 10 (liczba całkowita, [[int]]).",
+      "2": "Zmienna ilosc = 3.",
+      "3": "* to mnożenie. Wypisze wynik działania.",
+      "4": "type() mówi, jakiego [[typ|typu]] jest wartość. Dla liczby całkowitej: <class 'int'>."
+    },
+    "wyjasnienie": "Linia 3: 10 * 3 = 30. Linia 4: cena to liczba całkowita, więc Python wypisuje <class 'int'>.",
+    "pulapka": null
+  },
+  {
+    "id": "typy-02",
+    "typ": "przewidz",
+    "temat": "typy",
+    "poziom": 2,
+    "tytul": "Liczba czy tekst?",
+    "kod": "mieszkania = 72\nbudynki = 14\nprint(mieszkania + budynki)\nprint(\"72\" + \"14\")",
+    "podpowiedzi": [
+      "Porównaj linie 3 i 4: czym różnią się wartości po obu stronach +?",
+      "Tekst + tekst = teksty połączone jeden za drugim."
+    ],
+    "linie": {
+      "1": "Liczba 72 (bez cudzysłowów).",
+      "2": "Liczba 14.",
+      "3": "+ na dwóch liczbach to dodawanie.",
+      "4": "+ na dwóch [[string|tekstach]] (w cudzysłowach) to SKLEJANIE, a nie dodawanie."
+    },
+    "wyjasnienie": "Linia 3 dodaje liczby: 86. Linia 4 ma teksty (cudzysłowy), więc + je skleja: „7214”.",
+    "pulapka": "+ działa inaczej dla liczb (dodaje) i tekstów (skleja)."
+  },
+  {
+    "id": "typy-03",
+    "typ": "przewidz",
+    "temat": "typy",
+    "poziom": 3,
+    "tytul": "Trzy rodzaje dzielenia",
+    "kod": "faktury = 7\nosoby = 2\nprint(faktury / osoby)\nprint(faktury // osoby)\nprint(faktury % osoby)",
+    "podpowiedzi": [
+      "/ daje ułamek, // ucina część po przecinku, % daje resztę.",
+      "7 = 3 × 2 + 1."
+    ],
+    "linie": {
+      "1": "7 faktur.",
+      "2": "2 osoby do podziału.",
+      "3": "/ to zwykłe dzielenie — wynik zawsze z przecinkiem ([[float]]).",
+      "4": "// to dzielenie całkowite — ile CAŁYCH razy 2 mieści się w 7.",
+      "5": "% to reszta z dzielenia — co zostaje po podziale."
+    },
+    "wyjasnienie": "Linia 3: 7 / 2 = 3.5. Linia 4: 7 // 2 = 3 (każdy dostaje 3 całe faktury). Linia 5: 7 % 2 = 1 (jedna zostaje).",
+    "pulapka": "/ i // dają różne wyniki; Python pisze ułamki z kropką (3.5), nie przecinkiem."
+  },
+  {
+    "id": "if-01",
+    "typ": "przewidz",
+    "temat": "if",
+    "poziom": 1,
+    "tytul": "Prosty warunek",
+    "kod": "odczyt = 250\nif odczyt > 200:\n    print(\"Wysokie zużycie\")\nprint(\"Koniec\")",
+    "podpowiedzi": [
+      "Czy 250 jest większe od 200?",
+      "Linia 4 nie należy do if — wykona się zawsze."
+    ],
+    "linie": {
+      "1": "Zmienna odczyt = 250.",
+      "2": "[[if]] sprawdza warunek: czy 250 > 200? Dwukropek kończy warunek.",
+      "3": "Ta linia jest [[wciecie|wcięta]] — wykona się tylko, gdy warunek jest prawdziwy.",
+      "4": "Ta linia NIE jest wcięta — wykona się zawsze, niezależnie od warunku."
+    },
+    "wyjasnienie": "250 > 200 to prawda, więc wykona się linia 3 („Wysokie zużycie”). Linia 4 jest poza if i wypisuje „Koniec” zawsze.",
+    "pulapka": null
+  },
+  {
+    "id": "if-02",
+    "typ": "przewidz",
+    "temat": "if",
+    "poziom": 2,
+    "tytul": "Tekst \"5\" a liczba 5",
+    "kod": "numer = \"5\"\nif numer == 5:\n    print(\"Mieszkanie 5\")\nelse:\n    print(\"Nie znaleziono\")",
+    "podpowiedzi": [
+      "Spójrz na cudzysłowy w linii 1 i ich brak w linii 2.",
+      "Dla Pythona tekst \"5\" i liczba 5 to dwie różne rzeczy."
+    ],
+    "linie": {
+      "1": "numer to TEKST \"5\" (w cudzysłowach), nie liczba.",
+      "2": "== porównuje, czy dwie wartości są równe. Tu: tekst \"5\" z liczbą 5.",
+      "3": "Wykona się, gdy porównanie da prawdę.",
+      "4": "[[else]] — „w przeciwnym razie”.",
+      "5": "Wykona się, gdy porównanie da fałsz."
+    },
+    "wyjasnienie": "W linii 1 numer to tekst \"5\". W linii 2 porównujemy go z liczbą 5 — różne [[typ|typy]], więc wynik to fałsz i wykonuje się else (linia 5): „Nie znaleziono”.",
+    "pulapka": "Tekst \"5\" ≠ liczba 5. Częsty błąd przy danych z formularzy i arkuszy, gdzie liczby przychodzą jako tekst."
+  },
+  {
+    "id": "if-03",
+    "typ": "przewidz",
+    "temat": "if",
+    "poziom": 3,
+    "tytul": "Kolejność elif",
+    "kod": "zuzycie = 120\nif zuzycie > 50:\n    print(\"średnie\")\nelif zuzycie > 100:\n    print(\"wysokie\")\nelse:\n    print(\"niskie\")",
+    "podpowiedzi": [
+      "Python sprawdza warunki od góry i zatrzymuje się na PIERWSZYM prawdziwym.",
+      "120 > 50 to prawda — reszta jest pomijana."
+    ],
+    "linie": {
+      "1": "zuzycie = 120.",
+      "2": "Pierwszy warunek: czy 120 > 50?",
+      "3": "Wykona się, jeśli pierwszy warunek jest prawdziwy.",
+      "4": "[[elif]] sprawdzany jest TYLKO wtedy, gdy poprzedni warunek był fałszywy.",
+      "5": "Wykona się, gdy pierwszy był fałszywy, a ten prawdziwy.",
+      "6": "else — gdy żaden wcześniejszy warunek nie był prawdziwy.",
+      "7": "Wykona się, gdy wszystkie warunki były fałszywe."
+    },
+    "wyjasnienie": "Linia 2: 120 > 50 to prawda, więc wypisuje się „średnie” (linia 3) i Python pomija elif i else — choć 120 > 100 też jest prawdą. Żeby działało sensownie, najpierw trzeba sprawdzać > 100.",
+    "pulapka": "if/elif/else wykonuje tylko pierwszą pasującą gałąź — kolejność warunków ma znaczenie."
+  },
+  {
+    "id": "petle-01",
+    "typ": "przewidz",
+    "temat": "petle",
+    "poziom": 1,
+    "tytul": "Pętla po liście",
+    "kod": "for najemca in [\"Anna\", \"Jan\"]:\n    print(\"Rachunek dla\", najemca)",
+    "podpowiedzi": [
+      "Lista ma 2 elementy, więc linia 2 wykona się 2 razy.",
+      "Za pierwszym razem najemca = \"Anna\", za drugim \"Jan\"."
+    ],
+    "linie": {
+      "1": "[[for]] bierze po kolei każdy element [[lista|listy]] i wkłada go do zmiennej najemca.",
+      "2": "Wcięta linia wykonuje się raz dla każdego elementu."
+    },
+    "wyjasnienie": "Pętla wykonuje linię 2 dla każdego imienia: „Rachunek dla Anna”, potem „Rachunek dla Jan”.",
+    "pulapka": null
+  },
+  {
+    "id": "petle-02",
+    "typ": "przewidz",
+    "temat": "petle",
+    "poziom": 2,
+    "tytul": "range od 1",
+    "kod": "for i in range(1, 4):\n    print(\"Piętro\", i)",
+    "podpowiedzi": [
+      "range(1, 4) zaczyna od 1.",
+      "Ostatnia liczba z range(1, 4) to 3, nie 4."
+    ],
+    "linie": {
+      "1": "[[range]](1, 4) daje liczby od 1 do 3 — górna granica (4) NIE jest wliczana.",
+      "2": "Wypisuje numer piętra w każdym obrocie pętli."
+    },
+    "wyjasnienie": "range(1, 4) to 1, 2, 3 — bez 4. Wynik: „Piętro 1”, „Piętro 2”, „Piętro 3”.",
+    "pulapka": "range nie zawiera górnej granicy."
+  },
+  {
+    "id": "petle-03",
+    "typ": "przewidz",
+    "temat": "petle",
+    "poziom": 3,
+    "tytul": "Sumowanie i wcięcie",
+    "kod": "odczyty = [10, 20, 30]\nsuma = 0\nfor o in odczyty:\n    suma = suma + o\n    print(suma)",
+    "podpowiedzi": [
+      "Ile razy wykona się linia 5? Spójrz na jej wcięcie.",
+      "Po każdym obrocie: 10, potem 10+20, potem 30+30."
+    ],
+    "linie": {
+      "1": "Lista trzech odczytów.",
+      "2": "Zaczynamy sumę od zera.",
+      "3": "Pętla po kolejnych odczytach.",
+      "4": "Dodajemy bieżący odczyt do sumy.",
+      "5": "print jest WCIĘTY — należy do pętli, więc wykona się w każdym obrocie."
+    },
+    "wyjasnienie": "print w linii 5 jest wcięty, więc wypisuje sumę po każdym kroku: 10, 30, 60. Gdyby nie był wcięty, wypisałby tylko 60.",
+    "pulapka": "Wcięcie decyduje, czy linia jest w pętli. Jedna spacja różnicy zmienia wynik."
+  },
+  {
+    "id": "listy-01",
+    "typ": "przewidz",
+    "temat": "listy",
+    "poziom": 1,
+    "tytul": "Pierwszy element",
+    "kod": "liczniki = [\"woda\", \"prąd\", \"gaz\"]\nprint(liczniki[0])\nprint(len(liczniki))",
+    "podpowiedzi": [
+      "W Pythonie numeracja elementów zaczyna się od 0.",
+      "Lista ma 3 elementy."
+    ],
+    "linie": {
+      "1": "[[lista|Lista]] trzech tekstów, w nawiasach kwadratowych.",
+      "2": "[0] pobiera element o [[indeks|indeksie]] 0 — czyli PIERWSZY (liczymy od zera).",
+      "3": "[[len]] zwraca liczbę elementów listy."
+    },
+    "wyjasnienie": "Linia 2: indeks 0 to pierwszy element — „woda”. Linia 3: lista ma 3 elementy, więc 3.",
+    "pulapka": null
+  },
+  {
+    "id": "listy-02",
+    "typ": "przewidz",
+    "temat": "listy",
+    "poziom": 2,
+    "tytul": "Ostatni i za daleko",
+    "kod": "odczyty = [105, 110, 118]\nprint(odczyty[-1])\nprint(odczyty[3])",
+    "podpowiedzi": [
+      "Ile indeksów ma lista z 3 elementami? (od 0)",
+      "Odczyt spoza listy kończy się IndexError — wpisz go jako ostatnią linię."
+    ],
+    "linie": {
+      "1": "Lista trzech odczytów: indeksy 0, 1, 2.",
+      "2": "Indeks -1 oznacza OSTATNI element.",
+      "3": "Indeks 3 nie istnieje (ostatni to 2) — Python zgłosi [[wyjatek|wyjątek]]."
+    },
+    "wyjasnienie": "Linia 2 wypisuje 118 (ostatni element). Linia 3 sięga po indeks 3, a lista ma tylko 0–2 → IndexError i program się zatrzymuje.",
+    "pulapka": "Lista z 3 elementami nie ma indeksu 3."
+  },
+  {
+    "id": "listy-03",
+    "typ": "przewidz",
+    "temat": "listy",
+    "poziom": 3,
+    "tytul": "Kopia czy ta sama lista?",
+    "kod": "stare = [1, 2, 3]\nnowe = stare\nnowe.append(4)\nprint(stare)",
+    "podpowiedzi": [
+      "Czy linia 2 tworzy nową listę?",
+      "Zmiana przez jedną nazwę jest widoczna przez drugą."
+    ],
+    "linie": {
+      "1": "Tworzymy listę.",
+      "2": "To NIE kopiuje listy — nowe i stare to dwie nazwy TEJ SAMEJ listy.",
+      "3": "[[append]] dodaje 4 na koniec listy (tej jednej, wspólnej).",
+      "4": "Wypisujemy listę przez nazwę stare."
+    },
+    "wyjasnienie": "Linia 2 nie robi kopii — obie nazwy wskazują tę samą listę. Linia 3 dopisuje 4, więc stare też ma [1, 2, 3, 4]. Kopię robi się np. stare.copy().",
+    "pulapka": "Przypisanie listy do nowej zmiennej nie tworzy kopii."
+  },
+  {
+    "id": "slowniki-01",
+    "typ": "przewidz",
+    "temat": "slowniki",
+    "poziom": 1,
+    "tytul": "Dane najemcy",
+    "kod": "najemca = {\"imie\": \"Anna\", \"lokal\": 12}\nprint(najemca[\"imie\"])\nprint(najemca[\"lokal\"])",
+    "podpowiedzi": [
+      "Słownik działa jak tabelka: nazwa pola → wartość.",
+      "Pod \"imie\" jest Anna, pod \"lokal\" 12."
+    ],
+    "linie": {
+      "1": "[[slownik|Słownik]]: pary [[klucz]] → wartość, w nawiasach klamrowych.",
+      "2": "Pobieramy wartość spod klucza \"imie\".",
+      "3": "Pobieramy wartość spod klucza \"lokal\"."
+    },
+    "wyjasnienie": "Linia 2 wypisuje „Anna”, linia 3 wypisuje 12. Do wartości w słowniku sięga się po nazwie klucza, nie po numerze.",
+    "pulapka": null
+  },
+  {
+    "id": "slowniki-02",
+    "typ": "przewidz",
+    "temat": "slowniki",
+    "poziom": 2,
+    "tytul": "Odpowiedź z API",
+    "kod": "odp = {\"status\": \"ok\", \"dane\": {\"kurs\": 4.31}}\nprint(odp[\"dane\"][\"kurs\"])\nprint(odp.get(\"blad\", \"brak\"))",
+    "podpowiedzi": [
+      "Czytaj linię 2 od lewej: najpierw \"dane\", potem \"kurs\".",
+      "Klucza \"blad\" nie ma w słowniku — get zwróci drugą wartość."
+    ],
+    "linie": {
+      "1": "Słownik w słowniku — tak wygląda typowa odpowiedź [[json|JSON]] z API.",
+      "2": "Najpierw bierzemy odp[\"dane\"] (wewnętrzny słownik), potem z niego [\"kurs\"].",
+      "3": "[[get]] pobiera klucz, a gdy go nie ma — zwraca wartość zapasową (tu \"brak\") zamiast błędu."
+    },
+    "wyjasnienie": "Linia 2: odp[\"dane\"] to {\"kurs\": 4.31}, a z niego [\"kurs\"] to 4.31. Linia 3: klucza \"blad\" nie ma, więc get zwraca zapasowe „brak” — bez błędu.",
+    "pulapka": "get() nie rzuca błędu przy braku klucza, a [\"klucz\"] rzuca KeyError."
+  },
+  {
+    "id": "slowniki-03",
+    "typ": "przewidz",
+    "temat": "slowniki",
+    "poziom": 3,
+    "tytul": "Wielkość liter w kluczu",
+    "kod": "stawki = {\"woda\": 12.5, \"gaz\": 3.2}\nstawki[\"prad\"] = 0.9\nprint(len(stawki))\nprint(stawki[\"Woda\"])",
+    "podpowiedzi": [
+      "Ile kluczy jest po linii 2?",
+      "Czy \"Woda\" i \"woda\" to ten sam klucz?"
+    ],
+    "linie": {
+      "1": "Słownik z dwiema stawkami.",
+      "2": "Przypisanie do nowego klucza DODAJE go do słownika.",
+      "3": "len słownika = liczba kluczy.",
+      "4": "Szukamy klucza \"Woda\" — z wielkiej litery."
+    },
+    "wyjasnienie": "Linia 2 dodaje trzeci klucz, więc linia 3 wypisuje 3. Linia 4 szuka \"Woda\", a w słowniku jest \"woda\" — wielkość liter ma znaczenie → KeyError.",
+    "pulapka": "Klucze rozróżniają wielkie i małe litery."
+  },
+  {
+    "id": "funkcje-01",
+    "typ": "przewidz",
+    "temat": "funkcje",
+    "poziom": 1,
+    "tytul": "Funkcja liczy koszt",
+    "kod": "def koszt(zuzycie, stawka):\n    return zuzycie * stawka\n\nprint(koszt(10, 3))",
+    "podpowiedzi": [
+      "Linie 1–2 to tylko przepis — działają dopiero przy wywołaniu w linii 4.",
+      "zuzycie = 10, stawka = 3."
+    ],
+    "linie": {
+      "1": "[[def]] definiuje [[funkcja|funkcję]] koszt z dwoma [[argument|argumentami]]. Sama definicja nic nie wypisuje.",
+      "2": "[[return]] oddaje wynik mnożenia temu, kto wywołał funkcję.",
+      "3": "Pusta linia — tylko dla czytelności.",
+      "4": "Wywołujemy funkcję z 10 i 3, a jej wynik wypisujemy."
+    },
+    "wyjasnienie": "Linia 4 wywołuje koszt(10, 3): zuzycie = 10, stawka = 3, return oddaje 30, a print je wypisuje.",
+    "pulapka": null
+  },
+  {
+    "id": "funkcje-02",
+    "typ": "przewidz",
+    "temat": "funkcje",
+    "poziom": 2,
+    "tytul": "Zapomniany return",
+    "kod": "def dodaj_vat(kwota):\n    wynik = kwota * 1.23\n\nbrutto = dodaj_vat(100)\nprint(brutto)",
+    "podpowiedzi": [
+      "Czy w funkcji jest słowo return?",
+      "Funkcja bez return zwraca specjalną wartość „nic” — [[none|None]]."
+    ],
+    "linie": {
+      "1": "Definicja funkcji z jednym argumentem.",
+      "2": "Liczy wynik, ale go NIE zwraca — brak return.",
+      "3": "Pusta linia.",
+      "4": "brutto dostaje to, co zwróci funkcja.",
+      "5": "Wypisujemy brutto."
+    },
+    "wyjasnienie": "Funkcja liczy 123.0, ale wynik zostaje w środku (linia 2) — nie ma return. Funkcja bez return oddaje None, więc linia 5 wypisuje „None”.",
+    "pulapka": "Brak return = funkcja zwraca None. Bardzo częsty błąd w kodzie od AI po poprawkach."
+  },
+  {
+    "id": "funkcje-03",
+    "typ": "przewidz",
+    "temat": "funkcje",
+    "poziom": 3,
+    "tytul": "Zmienna w funkcji",
+    "kod": "licznik = 0\n\ndef zwieksz():\n    licznik = 5\n    print(\"w funkcji:\", licznik)\n\nzwieksz()\nprint(\"poza:\", licznik)",
+    "podpowiedzi": [
+      "Przypisanie wewnątrz funkcji nie zmienia zmiennej o tej samej nazwie na zewnątrz.",
+      "W środku 5, na zewnątrz dalej 0."
+    ],
+    "linie": {
+      "1": "Zmienna licznik poza funkcją = 0.",
+      "2": "Pusta linia.",
+      "3": "Definicja funkcji bez argumentów.",
+      "4": "To tworzy NOWĄ, lokalną zmienną licznik — tylko wewnątrz funkcji.",
+      "5": "Wypisuje lokalny licznik.",
+      "6": "Pusta linia.",
+      "7": "Wywołanie funkcji — wykonują się linie 4–5.",
+      "8": "Wypisuje licznik spoza funkcji — ten z linii 1."
+    },
+    "wyjasnienie": "Linia 4 tworzy lokalną zmienną widoczną tylko w funkcji. Linia 5 wypisuje „w funkcji: 5”. Zewnętrzny licznik z linii 1 się nie zmienia — linia 8 wypisuje „poza: 0”.",
+    "pulapka": "Zmienne w funkcji są lokalne ([[zasieg|zasięg]])."
+  },
+  {
+    "id": "wyjatki-01",
+    "typ": "przewidz",
+    "temat": "wyjatki",
+    "poziom": 1,
+    "tytul": "Łapanie błędu",
+    "kod": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"Nie dziel przez zero\")",
+    "podpowiedzi": [
+      "Czy linia 2 cokolwiek wypisze, skoro dzielenie przez zero się nie udaje?",
+      "Błąd jest złapany — program wypisze komunikat z linii 4."
+    ],
+    "linie": {
+      "1": "[[try]] — „spróbuj wykonać”; jeśli coś pójdzie źle, Python przejdzie do except.",
+      "2": "Dzielenie przez zero powoduje [[wyjatek|wyjątek]] ZeroDivisionError.",
+      "3": "[[except]] łapie ten konkretny rodzaj błędu.",
+      "4": "Wykona się zamiast awarii programu."
+    },
+    "wyjasnienie": "Linia 2 rzuca ZeroDivisionError, zanim print cokolwiek wypisze. except w linii 3 łapie ten błąd i wykonuje linię 4: „Nie dziel przez zero”.",
+    "pulapka": null
+  },
+  {
+    "id": "wyjatki-02",
+    "typ": "przewidz",
+    "temat": "wyjatki",
+    "poziom": 2,
+    "tytul": "Pomijanie złych odczytów",
+    "kod": "odczyty = [\"120\", \"brak\", \"130\"]\nfor o in odczyty:\n    try:\n        print(int(o))\n    except ValueError:\n        print(\"pomijam:\", o)",
+    "podpowiedzi": [
+      "int(\"120\") działa, int(\"brak\") nie.",
+      "Po złapaniu błędu pętla przechodzi do następnego elementu."
+    ],
+    "linie": {
+      "1": "Lista odczytów jako teksty — jeden jest niepoprawny.",
+      "2": "Pętla po każdym odczycie.",
+      "3": "Próbujemy…",
+      "4": "[[int]]() zamienia tekst na liczbę; „brak” się nie da → ValueError.",
+      "5": "Łapiemy błąd zamiany.",
+      "6": "Zamiast awarii wypisujemy komunikat i pętla idzie dalej."
+    },
+    "wyjasnienie": "„120” zamienia się na 120. „brak” daje ValueError, który łapie except → „pomijam: brak”. Pętla idzie dalej i wypisuje 130.",
+    "pulapka": null
+  },
+  {
+    "id": "wyjatki-03",
+    "typ": "przewidz",
+    "temat": "wyjatki",
+    "poziom": 3,
+    "tytul": "Nie ten wyjątek",
+    "kod": "suma = 0\nfor kwota in [100, \"50\", 25]:\n    try:\n        suma = suma + kwota\n    except ValueError:\n        print(\"zła kwota\")\nprint(suma)",
+    "podpowiedzi": [
+      "Jaki błąd daje dodanie liczby i tekstu: ValueError czy TypeError?",
+      "Nieobsłużony błąd zatrzymuje program — nic się nie wypisze, odpowiedź to sam wyjątek."
+    ],
+    "linie": {
+      "1": "Suma startuje od zera.",
+      "2": "Lista kwot — jedna jest tekstem \"50\".",
+      "3": "Próbujemy dodać…",
+      "4": "Liczba + tekst to błąd TypeError (nie ValueError!).",
+      "5": "except łapie TYLKO ValueError.",
+      "6": "Nie wykona się, bo błąd jest innego rodzaju.",
+      "7": "Tu program nie dojdzie — zatrzyma się wcześniej na nieobsłużonym błędzie."
+    },
+    "wyjasnienie": "Pierwsza kwota dodaje się (suma = 100), nic nie jest wypisywane. Druga to tekst \"50\" — 100 + \"50\" rzuca TypeError. except łapie tylko ValueError, więc błąd nie jest złapany i program staje w linii 4. Wynik: sam TypeError.",
+    "pulapka": "except łapie tylko wskazany rodzaj błędu — inny przechodzi dalej."
+  }
+]

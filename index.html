@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trener Python</title>
+<meta name="theme-color" content="#1f6feb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trener Python">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="pasek">
+  <button class="pasek-tytul" data-idz="tematy">🐍 Trener Python</button>
+  <span id="status-pythona" class="status">Ładuję Pythona…</span>
+  <button class="pasek-przycisk" data-idz="statystyki">Postęp</button>
+</header>
+
+<main>
+  <!-- EKRAN: lista tematów -->
+  <section id="ekran-tematy" class="ekran">
+    <h1>Przewidź wynik</h1>
+    <p class="opis">Czytasz kod i zgadujesz, co wypisze. Zacznij od góry — tematy idą od najłatwiejszych.</p>
+    <div id="lista-tematow"></div>
+  </section>
+
+  <!-- EKRAN: ściągawka do tematu -->
+  <section id="ekran-sciagawka" class="ekran" hidden>
+    <p class="nadtytul">Ściągawka</p>
+    <h1 id="sciagawka-tytul"></h1>
+    <ul id="sciagawka-punkty" class="punkty"></ul>
+    <p class="etykieta">Przykład</p>
+    <pre id="sciagawka-przyklad" class="kod-prosty"></pre>
+    <p class="etykieta">Wypisze</p>
+    <pre id="sciagawka-wynik" class="kod-prosty wynik"></pre>
+    <button id="sciagawka-dalej" class="glowny">Zaczynamy</button>
+  </section>
+
+  <!-- EKRAN: ćwiczenie -->
+  <section id="ekran-cwiczenie" class="ekran" hidden>
+    <div class="cw-naglowek">
+      <span id="cw-licznik" class="nadtytul"></span>
+      <span id="cw-poziom" class="poziom"></span>
+    </div>
+    <h1 id="cw-tytul"></h1>
+    <p class="opis">Co wypisze ten kod? <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span></p>
+
+    <div id="cw-kod" class="kod" role="list"></div>
+    <div id="cw-objasnienie" class="dymek" hidden></div>
+
+    <div class="rzad">
+      <button id="cw-podpowiedz" class="poboczny">💡 Podpowiedź 1</button>
+      <button id="cw-sciagawka" class="poboczny">📄 Ściągawka</button>
+    </div>
+    <div id="cw-podpowiedzi"></div>
+
+    <div id="cw-odpowiedz-blok">
+      <label for="cw-odpowiedz" id="cw-odpowiedz-etykieta" class="etykieta">Twoja odpowiedź (każda linia wyniku w osobnej linii)</label>
+      <textarea id="cw-odpowiedz" rows="4" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+      <label class="przelacznik"><input type="checkbox" id="cw-czy-blad"> Kod rzuci błąd</label>
+      <select id="cw-rodzaj-bledu" hidden></select>
+      <button id="cw-sprawdz" class="glowny">Sprawdź</button>
+    </div>
+
+    <div id="cw-wynik" hidden></div>
+  </section>
+
+  <!-- EKRAN: koniec tematu -->
+  <section id="ekran-koniec" class="ekran" hidden>
+    <h1>Temat ukończony 🎉</h1>
+    <p id="koniec-podsumowanie" class="opis"></p>
+    <button id="koniec-nastepny" class="glowny">Następny temat</button>
+    <button data-idz="tematy" class="poboczny pelny">Wróć do tematów</button>
+  </section>
+
+  <!-- EKRAN: statystyki -->
+  <section id="ekran-statystyki" class="ekran" hidden>
+    <h1>Twój postęp</h1>
+    <div id="stat-tematy"></div>
+    <h2>Najczęściej mylone</h2>
+    <div id="stat-mylone"></div>
+    <h2>Kopia postępu</h2>
+    <p class="opis maly">Postęp jest zapisany tylko w tej przeglądarce. Zrób od czasu do czasu kopię do pliku.</p>
+    <div class="rzad">
+      <button id="stat-eksport" class="poboczny">⬇️ Zapisz do pliku</button>
+      <label class="poboczny przycisk-plik">⬆️ Wczytaj z pliku<input type="file" id="stat-import" accept=".json,application/json" hidden></label>
+    </div>
+    <button id="stat-wyczysc" class="tekstowy">Wyczyść cały postęp</button>
+  </section>
+</main>
+
+<!-- Wysuwany panel ze słowniczkiem -->
+<div id="panel" class="panel" hidden>
+  <div class="panel-tresc">
+    <h3 id="panel-tytul"></h3>
+    <p id="panel-opis"></p>
+    <button id="panel-zamknij" class="poboczny pelny">Zamknij</button>
+  </div>
+</div>
+
+<script src="compare.js"></script>
+<script src="storage.js"></script>
+<script src="runner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+// compare.js — porównuje odpowiedź użytkownika z prawdziwym wynikiem kodu.
+// Ignoruje spacje na końcu linii i puste linie na końcu. Rozpoznaje przewidziany błąd (wyjątek).
+
+// Rodzaje błędów do wyboru w aplikacji (najczęstsze u początkujących).
+const RODZAJE_BLEDOW = [
+  { typ: "IndexError", opis: "indeks poza listą" },
+  { typ: "KeyError", opis: "brak klucza w słowniku" },
+  { typ: "TypeError", opis: "zły typ, np. tekst + liczba" },
+  { typ: "ValueError", opis: "zła wartość, np. int('abc')" },
+  { typ: "NameError", opis: "nieznana nazwa zmiennej" },
+  { typ: "ZeroDivisionError", opis: "dzielenie przez zero" },
+  { typ: "AttributeError", opis: "brak takiej metody/atrybutu" },
+  { typ: "SyntaxError", opis: "błąd składni" },
+];
+
+// Zamienia tekst na listę linii: bez \r, bez spacji na końcu linii, bez pustych linii na końcu.
+function normalizujLinie(tekst) {
+  const linie = (tekst || "").replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/\s+$/, ""));
+  while (linie.length && linie[linie.length - 1] === "") linie.pop();
+  return linie;
+}
+
+// Jeśli ostatnia linia odpowiedzi to nazwa wyjątku (np. "IndexError"), traktujemy ją jako przewidziany błąd.
+function rozdzielOdpowiedz(tekst, wybranyBlad) {
+  const linie = normalizujLinie(tekst);
+  let blad = wybranyBlad || null;
+  if (!blad && linie.length) {
+    const ostatnia = linie[linie.length - 1].trim();
+    if (/^[A-Za-z]*(Error|Exception)$/.test(ostatnia)) {
+      blad = ostatnia;
+      linie.pop();
+    }
+  }
+  return { linie, blad };
+}
+
+// Główna funkcja. odpowiedz = { tekst, blad }, wynik = { wyjscie, blad, przekroczonoCzas }.
+// Zwraca { poprawnie, roznice: [{ nr, twoja, prawdziwa, zgodna }], bladOk, bladPrawdziwy, bladTwoj }.
+function porownaj(odpowiedz, wynik) {
+  const twoja = rozdzielOdpowiedz(odpowiedz.tekst, odpowiedz.blad);
+  const prawdziwe = normalizujLinie(wynik.wyjscie);
+  const bladPrawdziwy = wynik.blad ? wynik.blad.typ : null;
+
+  const roznice = [];
+  const ile = Math.max(twoja.linie.length, prawdziwe.length);
+  for (let i = 0; i < ile; i++) {
+    const t = twoja.linie[i];
+    const p = prawdziwe[i];
+    roznice.push({ nr: i + 1, twoja: t ?? null, prawdziwa: p ?? null, zgodna: t === p });
+  }
+  const wyjscieOk = roznice.every((r) => r.zgodna);
+  const bladOk = (twoja.blad || null) === bladPrawdziwy;
+
+  return {
+    poprawnie: !wynik.przekroczonoCzas && wyjscieOk && bladOk,
+    roznice,
+    bladOk,
+    bladPrawdziwy,
+    bladTwoj: twoja.blad || null,
+  };
+}
+
+// Pozwala użyć pliku także w testach Node (jeśli kiedyś będą potrzebne).
+if (typeof module !== "undefined") module.exports = { normalizujLinie, rozdzielOdpowiedz, porownaj, RODZAJE_BLEDOW };

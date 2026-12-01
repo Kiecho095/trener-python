@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testy — Trener recenzji kodu</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; padding: 16px; max-width: 800px; margin: auto; }
+  .ok { color: #1a7f37; } .zle { color: #c62828; font-weight: bold; }
+  pre { white-space: pre-wrap; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Testy</h1>
+<p id="status">Ładowanie Pythona…</p>
+<pre id="log"></pre>
+<script src="compare.js"></script>
+<script src="storage.js"></script>
+<script src="runner.js"></script>
+<script>
+// Każdy test to: nazwa + funkcja, która rzuca błąd, jeśli coś jest nie tak.
+const log = document.getElementById("log");
+let zaliczone = 0, oblane = 0;
+
+function pisz(tekst, klasa) {
+  const s = document.createElement("span");
+  s.className = klasa || "";
+  s.textContent = tekst + "\n";
+  log.appendChild(s);
+}
+function sprawdz(warunek, opis) { if (!warunek) throw new Error(opis); }
+
+async function test(nazwa, fn) {
+  try { await fn(); zaliczone++; pisz("✔ " + nazwa, "ok"); }
+  catch (e) { oblane++; pisz("✘ " + nazwa + " — " + e.message, "zle"); }
+}
+
+async function main() {
+  // --- porównywanie odpowiedzi (bez Pythona) ---
+  await test("ignoruje spacje i puste linie na końcu", () => {
+    const w = porownaj({ tekst: "1  \n2\n\n" }, { wyjscie: "1\n2\n", blad: null });
+    sprawdz(w.poprawnie, "powinno być poprawnie");
+  });
+  await test("wykrywa różnicę w linii", () => {
+    const w = porownaj({ tekst: "1\n3" }, { wyjscie: "1\n2\n", blad: null });
+    sprawdz(!w.poprawnie, "powinno być błędnie");
+    sprawdz(w.roznice[1].zgodna === false && w.roznice[0].zgodna === true, "zła lista różnic");
+  });
+  await test("brakująca linia to błąd", () => {
+    const w = porownaj({ tekst: "1" }, { wyjscie: "1\n2", blad: null });
+    sprawdz(!w.poprawnie && w.roznice[1].twoja === null, "brak linii nie wykryty");
+  });
+  await test("nazwa wyjątku w ostatniej linii", () => {
+    const w = porownaj({ tekst: "start\nIndexError" }, { wyjscie: "start\n", blad: { typ: "IndexError" } });
+    sprawdz(w.poprawnie, "powinno rozpoznać IndexError");
+  });
+  await test("wyjątek wybrany z listy", () => {
+    const w = porownaj({ tekst: "", blad: "KeyError" }, { wyjscie: "", blad: { typ: "KeyError" } });
+    sprawdz(w.poprawnie, "powinno być poprawnie");
+  });
+  await test("zły wyjątek to błąd", () => {
+    const w = porownaj({ tekst: "", blad: "KeyError" }, { wyjscie: "", blad: { typ: "IndexError" } });
+    sprawdz(!w.poprawnie && !w.bladOk, "powinno być błędnie");
+  });
+  await test("nieprzewidziany wyjątek to błąd", () => {
+    const w = porownaj({ tekst: "1" }, { wyjscie: "1\n", blad: { typ: "TypeError" } });
+    sprawdz(!w.poprawnie, "powinno być błędnie");
+  });
+
+  // --- zapis postępu ---
+  await test("zapis i odczyt postępu", () => {
+    const klucz = "trener.test";
+    const s = new Magazyn(klucz);
+    s.wyczysc();
+    s.dodajWynik({ cwiczenie: "x-01", typ: "przewidz", poprawnie: true, podejscie: 1, podpowiedzi: 0, objasnienia_linii: 0, czas_s: 10 });
+    const s2 = new Magazyn(klucz);
+    sprawdz(s2.dane.wyniki.length === 1 && s2.dane.wyniki[0].cwiczenie === "x-01", "wynik nie zapisany");
+    const eksport = s2.eksportujTekst();
+    s2.wyczysc();
+    s2.importujTekst(eksport);
+    sprawdz(new Magazyn(klucz).dane.wyniki.length === 1, "import nie zadziałał");
+    s2.wyczysc();
+  });
+  await test("import odrzuca zły plik", () => {
+    const s = new Magazyn("trener.test");
+    let rzucil = false;
+    try { s.importujTekst('{"cos": 1}'); } catch (e) { rzucil = true; }
+    sprawdz(rzucil, "powinien odrzucić plik bez wyników");
+    s.wyczysc();
+  });
+
+  // --- uruchamianie Pythona ---
+  const runner = new Runner("worker.js");
+  await runner.gotowy;
+  document.getElementById("status").textContent = "Python załadowany, testuję…";
+
+  await test("print działa", async () => {
+    const w = await runner.uruchom('print("ala")\nprint(1 + 2)');
+    sprawdz(w.wyjscie === "ala\n3\n" && !w.blad, "dostałem: " + JSON.stringify(w));
+  });
+  await test("wyjątek z numerem linii", async () => {
+    const w = await runner.uruchom('x = [1, 2]\nprint("a")\nprint(x[5])');
+    sprawdz(w.blad && w.blad.typ === "IndexError" && w.blad.linia === 3, "dostałem: " + JSON.stringify(w.blad));
+    sprawdz(w.wyjscie === "a\n", "wyjście przed błędem: " + JSON.stringify(w.wyjscie));
+  });
+  await test("błąd składni", async () => {
+    const w = await runner.uruchom('if True\n    print(1)');
+    sprawdz(w.blad && w.blad.typ === "SyntaxError", "dostałem: " + JSON.stringify(w.blad));
+  });
+  await test("każde uruchomienie ma czyste zmienne", async () => {
+    await runner.uruchom("tajne = 5");
+    const w = await runner.uruchom("print(tajne)");
+    sprawdz(w.blad && w.blad.typ === "NameError", "zmienna przeciekła między uruchomieniami");
+  });
+  await test("pętla nieskończona przerwana po 5 s", async () => {
+    const w = await runner.uruchom("while True:\n    pass");
+    sprawdz(w.przekroczonoCzas, "brak przerwania");
+  });
+  await test("po przerwaniu Python działa dalej", async () => {
+    const w = await runner.uruchom("print(2 * 21)");
+    sprawdz(w.wyjscie === "42\n", "dostałem: " + JSON.stringify(w));
+  });
+
+  // --- wszystkie ćwiczenia z pliku ---
+  const cwiczenia = await (await fetch("data/exercises.json")).json();
+  await test(`wszystkie ćwiczenia (${cwiczenia.length}) działają i są powtarzalne`, async () => {
+    const problemy = [];
+    for (const c of cwiczenia) {
+      const a = await runner.uruchom(c.kod);
+      const b = await runner.uruchom(c.kod);
+      if (a.przekroczonoCzas) problemy.push(c.id + ": przekroczony czas");
+      else if (a.blad && a.blad.typ === "SyntaxError") problemy.push(c.id + ": błąd składni");
+      else if (JSON.stringify(a) !== JSON.stringify(b)) problemy.push(c.id + ": różne wyniki");
+    }
+    sprawdz(problemy.length === 0, problemy.join("; "));
+  });
+
+  const st = document.getElementById("status");
+  st.textContent = `KONIEC: zaliczone ${zaliczone}, oblane ${oblane}`;
+  st.className = oblane ? "zle" : "ok";
+  st.id = "wynik-testow";
+}
+main().catch((e) => { pisz("Błąd testów: " + e.message, "zle"); });
+</script>
+</body>
+</html>
