@@ -1,5 +1,5 @@
-// runner.js — pośrednik między stroną a workerem.
-// Pilnuje limitu czasu: jeśli kod działa dłużej niż 5 s, worker jest zamykany i tworzony od nowa.
+// runner.js — pośrednik między stroną a workerem (Python w tle).
+// Pilnuje limitu czasu: jeśli zadanie trwa dłużej niż 5 s, worker jest zamykany i tworzony od nowa.
 
 const LIMIT_MS = 5000;
 
@@ -7,7 +7,7 @@ class Runner {
   constructor(sciezkaWorkera = "worker.js") {
     this.sciezka = sciezkaWorkera;
     this.licznik = 0;
-    this.kolejka = Promise.resolve(); // kody uruchamiamy po kolei, nigdy dwa naraz
+    this.kolejka = Promise.resolve(); // zadania wykonujemy po kolei, nigdy dwa naraz
     this.nowyWorker();
   }
 
@@ -24,13 +24,30 @@ class Runner {
   }
 
   // Uruchamia kod. Zwraca { wyjscie, blad, przekroczonoCzas }.
-  uruchom(kod) {
-    const zadanie = this.kolejka.then(() => this._uruchomTeraz(kod));
-    this.kolejka = zadanie.catch(() => {});
-    return zadanie;
+  async uruchom(kod) {
+    const w = await this.wyslij({ rodzaj: "uruchom", kod });
+    return w.przekroczonoCzas ? { wyjscie: "", blad: null, przekroczonoCzas: true } : { ...w, przekroczonoCzas: false };
   }
 
-  async _uruchomTeraz(kod) {
+  // Zwraca ćwiczenie z wstawionymi wartościami wariantu nr.
+  async wypelnij(cwiczenie, nr) {
+    const w = await this.wyslij({ rodzaj: "wypelnij", cwiczenie, nr });
+    if (!w.cwiczenie) throw new Error("Nie udało się przygotować wariantu ćwiczenia.");
+    return w.cwiczenie;
+  }
+
+  // Śledzi zmienne. Zwraca { kroki, wyjscie, blad } albo { przekroczonoCzas: true }.
+  sledz(kod, zmienne) {
+    return this.wyslij({ rodzaj: "sledz", kod, zmienne });
+  }
+
+  wyslij(zadanie) {
+    const wynik = this.kolejka.then(() => this._wyslijTeraz(zadanie));
+    this.kolejka = wynik.catch(() => {});
+    return wynik;
+  }
+
+  async _wyslijTeraz(zadanie) {
     await this.gotowy; // czas ładowania Pythona nie wlicza się do limitu
     const id = ++this.licznik;
     return new Promise((ok) => {
@@ -38,17 +55,17 @@ class Runner {
         this.worker.removeEventListener("message", nasluch);
         this.worker.terminate(); // przerywamy zawieszony kod
         this.nowyWorker();
-        ok({ wyjscie: "", blad: null, przekroczonoCzas: true });
+        ok({ przekroczonoCzas: true });
       }, LIMIT_MS);
       const nasluch = (e) => {
         if (e.data.rodzaj === "wynik" && e.data.id === id) {
           clearTimeout(zegar);
           this.worker.removeEventListener("message", nasluch);
-          ok({ wyjscie: e.data.wyjscie, blad: e.data.blad, przekroczonoCzas: false });
+          ok(e.data.wynik);
         }
       };
       this.worker.addEventListener("message", nasluch);
-      this.worker.postMessage({ id, kod });
+      this.worker.postMessage({ id, zadanie });
     });
   }
 }

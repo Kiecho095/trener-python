@@ -211,5 +211,17 @@
       "nazwa": "Łapany zły wyjątek",
       "opis": "except łapie inny rodzaj błędu niż występuje"
     }
-  ]
+  ],
+  "sledzenie": {
+    "id": "sledzenie",
+    "nazwa": "Jak śledzić zmienne",
+    "punkty": [
+      "Python wykonuje kod linia po linii, od góry. Strzałka ▶ pokazuje linię, która właśnie się wykonała.",
+      "Wpisujesz wartość zmiennej PO wykonaniu tej linii.",
+      "Linia z [[for]] daje zmiennej pętli kolejny element — to też krok.",
+      "Gdy [[if]] jest fałszywy, wcięte linie są pomijane — zmienne się nie zmieniają.",
+      "Przy wywołaniu [[funkcja|funkcji]] krok pokazuje linię z def — [[argument|argumenty]] dostają wartości.",
+      "Zapis wartości: liczby 5 albo 2.5, teksty 'ok', listy [1, 2], słowniki {'woda': 1}. Spacje i rodzaj cudzysłowu nie mają znaczenia."
+    ]
+  }
 }

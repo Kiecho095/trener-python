@@ -29,6 +29,7 @@
       <button class="tryb" data-tryb="przewidz" role="tab">🔮 Wynik</button>
       <button class="tryb" data-tryb="znajdz_blad" role="tab">🔍 Błąd</button>
       <button class="tryb" data-tryb="wyjasnij" role="tab">✍️ Wyjaśnij</button>
+      <button class="tryb" data-tryb="sledz" role="tab">📋 Śledź</button>
     </div>
     <p id="tryb-opis" class="opis"></p>
     <div id="lista-tematow"></div>
@@ -65,7 +66,7 @@
     <div id="cw-kod" class="kod" role="list"></div>
     <div id="cw-objasnienie" class="dymek" hidden></div>
 
-    <div class="rzad">
+    <div class="rzad" id="cw-pomoce">
       <button id="cw-podpowiedz" class="poboczny">💡 Podpowiedź 1</button>
       <button id="cw-co-robi" class="poboczny" hidden>❓ Co robi ta linia?</button>
       <button id="cw-sciagawka" class="poboczny">📄 Ściągawka</button>
@@ -106,6 +107,13 @@
         <button id="cw-kopiuj" class="poboczny">📋 Kopiuj do czatu</button>
       </div>
       <textarea id="cw-kopia-reczna" class="zwykly" rows="6" readonly hidden></textarea>
+    </div>
+
+    <div id="cw-sl-blok" hidden>
+      <div class="tabela-przewijana"><table id="cw-sl-tabela" class="sledzenie"></table></div>
+      <div id="cw-sl-pytanie" class="cel"></div>
+      <p class="etykieta">Wypisane do tej pory</p>
+      <pre id="cw-sl-wyjscie" class="kod-prosty wynik"></pre>
     </div>
 
     <div id="cw-wynik" hidden></div>

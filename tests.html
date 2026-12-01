@@ -212,6 +212,14 @@ async function main() {
     m.wyczysc();
   });
 
+  // --- śledzenie: porównywanie wpisanych wartości ---
+  await test("porownajWartosc: wyrozumiałe, ale 3 ≠ 3.0", () => {
+    const ok = [["ok", "'ok'"], ['"ok"', "'ok'"], ["[1,2]", "[1, 2]"], ["3,5", "3.5"], ["2.50", "2.5"], ["true", "True"], ["{'woda':1}", "{'woda': 1}"]];
+    const zle = [["3", "3.0"], ["5", "6"], ["", "0"], ["[1, 2]", "[2, 1]"]];
+    for (const [a, b] of ok) sprawdz(porownajWartosc(a, b), `${a} vs ${b} powinno być OK`);
+    for (const [a, b] of zle) sprawdz(!porownajWartosc(a, b), `${a} vs ${b} powinno być źle`);
+  });
+
   // --- zapis postępu ---
   await test("zapis i odczyt postępu", () => {
     const klucz = "trener.test";
@@ -266,11 +274,17 @@ async function main() {
     sprawdz(w.wyjscie === "42\n", "dostałem: " + JSON.stringify(w));
   });
 
-  // --- wszystkie ćwiczenia z pliku ---
-  const cwiczenia = await (await fetch("data/exercises.json")).json();
-  await test(`wszystkie ćwiczenia (${cwiczenia.length}) działają i są powtarzalne`, async () => {
+  // --- wszystkie ćwiczenia z pliku, w każdym wariancie (wypełniane przez Pythona w przeglądarce) ---
+  const surowe = await (await fetch("data/exercises.json")).json();
+  const cwiczenia = [];
+  await test("warianty wypełniają się w przeglądarce", async () => {
+    for (const c of surowe) for (let nr = 0; nr < c.warianty.length; nr++) cwiczenia.push(await runner.wypelnij(c, nr));
+    const zle = cwiczenia.filter((c) => JSON.stringify(c).includes("{{"));
+    sprawdz(cwiczenia.length >= surowe.length * 2 && !zle.length, `wariantów: ${cwiczenia.length}, niewypełnione: ${zle.map((c) => c.id).join(", ")}`);
+  });
+  await test("wszystkie warianty działają i są powtarzalne", async () => {
     const problemy = [];
-    for (const c of cwiczenia) {
+    for (const c of cwiczenia.filter((c) => c.typ !== "sledz")) {
       const a = await runner.uruchom(c.kod);
       const b = await runner.uruchom(c.kod);
       if (a.przekroczonoCzas) problemy.push(c.id + ": przekroczony czas");
@@ -279,9 +293,19 @@ async function main() {
     }
     sprawdz(problemy.length === 0, problemy.join("; "));
   });
+  await test("śledzenie w przeglądarce = wzorzec z Maca (inna wersja Pythona)", async () => {
+    const wzorce = await (await fetch("tests/slady_wzorcowe.json")).json();
+    const rozne = [];
+    for (const c of cwiczenia.filter((c) => c.typ === "sledz")) {
+      const slad = await runner.sledz(c.kod, c.sledz);
+      const moj = slad.kroki.map((k) => [k.linia, k.zmienione, k.wartosci]);
+      if (JSON.stringify(moj) !== JSON.stringify(wzorce[`${c.id}#${c.wariant}`])) rozne.push(`${c.id}#${c.wariant}`);
+    }
+    sprawdz(Object.keys(wzorce).length > 0 && rozne.length === 0, "różnice: " + rozne.join(", "));
+  });
 
   const bledy = cwiczenia.filter((c) => c.typ === "znajdz_blad");
-  await test(`ćwiczenia z błędem (${bledy.length}): poprawka działa i zmienia wynik`, async () => {
+  await test(`warianty z błędem (${bledy.length}): poprawka działa i zmienia wynik`, async () => {
     const problemy = [];
     for (const c of bledy) {
       const zle = await runner.uruchom(c.kod);

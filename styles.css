@@ -179,3 +179,24 @@ textarea.zwykly { font-family: -apple-system, system-ui, sans-serif; }
 .pudelko { flex: 1; text-align: center; padding: 8px 4px; border-radius: 10px; background: var(--karta); border: 1px solid var(--ramka); font-size: 13px; color: var(--szary); }
 .pudelko b { display: block; font-size: 18px; color: var(--tekst); }
 .gwiazdka { margin-top: 10px; }
+
+/* Etap 5: śledzenie zmiennych, 4 tryby w siatce 2×2 */
+.tryby { display: grid; grid-template-columns: 1fr 1fr; }
+.linia.biezaca { background: var(--kod-zaznaczenie); }
+.linia-nr { position: relative; }
+.linia.biezaca .linia-nr { color: #e3a008; }
+.linia.biezaca .linia-nr::before { content: "▶"; position: absolute; left: 2px; color: #e3a008; }
+.tabela-przewijana { overflow-x: auto; margin-top: 12px; }
+table.sledzenie { width: 100%; border-collapse: collapse; font: 14px/1.4 var(--mono); }
+table.sledzenie th { font: 600 13px -apple-system, system-ui, sans-serif; color: var(--szary); text-align: left; padding: 6px 6px; border-bottom: 1px solid var(--ramka); }
+table.sledzenie td { padding: 6px; border-bottom: 1px solid var(--ramka); vertical-align: top; word-break: break-word; }
+table.sledzenie td.zmienione { font-weight: 700; }
+table.sledzenie td.ok { color: var(--ok); }
+table.sledzenie td.zle { color: var(--zle); }
+table.sledzenie td.pytanie { color: #e3a008; font-weight: 700; }
+table.sledzenie tr.biezacy { background: var(--karta); }
+.pole-wartosci { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.pole-wartosci code { font: 600 16px var(--mono); min-width: 60px; }
+.pole-wartosci input { flex: 1; }
+.info-kroku { margin-top: 8px; font-size: 15px; }
+.info-kroku.ok { color: var(--ok); } .info-kroku.zle { color: var(--zle); }

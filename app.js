@@ -8,6 +8,7 @@ const TRYBY = {
   przewidz: { nazwa: "Przewidź wynik", opis: "Czytasz kod i zgadujesz, co wypisze. Zacznij od góry — tematy idą od najłatwiejszych." },
   znajdz_blad: { nazwa: "Znajdź błąd", opis: "Kod ma jeden błąd. Uruchom go, porównaj z celem, wskaż błędną linię i rodzaj błędu." },
   wyjasnij: { nazwa: "Wyjaśnij", opis: "Opisz własnymi słowami, co robi kod i po co. Ocenia AI (klucz w ⚙️) albo ty sam według kluczowych punktów." },
+  sledz: { nazwa: "Śledź zmienne", opis: "Idziesz przez kod linia po linii i wpisujesz, jakie wartości mają zmienne. Tak czyta kod Python." },
 };
 
 const OCENY = {
@@ -114,7 +115,8 @@ function podepnijZdarzenia() {
 
   $("cw-podpowiedz").addEventListener("click", pokazPodpowiedz);
   $("cw-sciagawka").addEventListener("click", () => pokazSciagawke(tematLekcji(stan.temat), () => pokazEkran("cwiczenie"), "Wróć do ćwiczenia"));
-  $("cw-jak-szukac").addEventListener("click", () => pokazSciagawke(stan.lekcje.recenzent, () => pokazEkran("cwiczenie"), "Wróć do ćwiczenia"));
+  $("cw-jak-szukac").addEventListener("click", () => pokazSciagawke(
+    stan.sesja && stan.sesja.cw.typ === "sledz" ? stan.lekcje.sledzenie : stan.lekcje.recenzent, () => pokazEkran("cwiczenie"), "Wróć do ćwiczenia"));
   $("cw-co-robi").addEventListener("click", coRobiLinia);
 
   // Tryb „przewidz"
@@ -213,6 +215,7 @@ function wejdzWTemat(id) {
   // Ściągawki, których użytkownik jeszcze nie widział — po kolei, potem ćwiczenie.
   const doPokazania = [];
   if (stan.tryb === "znajdz_blad" && !stan.magazyn.widzialSciagawke("recenzent")) doPokazania.push(stan.lekcje.recenzent);
+  if (stan.tryb === "sledz" && !stan.magazyn.widzialSciagawke("sledzenie")) doPokazania.push(stan.lekcje.sledzenie);
   if (!stan.magazyn.widzialSciagawke(id)) doPokazania.push(tematLekcji(id));
   const pokazKolejna = () => {
     const s = doPokazania.shift();
@@ -239,13 +242,46 @@ function pokazSciagawke(sciagawka, poKliknieciu, etykieta) {
 
 // ---------- Ćwiczenie: część wspólna ----------
 
-function pokazCwiczenie() {
-  const c = stan.lista[stan.indeks];
+// Który wariant pokazać: pierwszy raz — 0, potem zawsze KOLEJNY po ostatnio użytym.
+// Dzięki temu przy powtórce wartości są inne i trzeba zrozumieć logikę, a nie pamiętać wynik.
+function wybierzWariant(cw) {
+  const ile = cw.warianty ? cw.warianty.length : 0;
+  if (!ile) return null;
+  let ostatni = null;
+  for (const w of stan.magazyn.dane.wyniki) if (w.cwiczenie === cw.id && Number.isInteger(w.wariant)) ostatni = w.wariant;
+  return ostatni === null ? 0 : (ostatni + 1) % ile;
+}
+
+async function pokazCwiczenie() {
+  const surowe = stan.lista[stan.indeks];
+  const nr = wybierzWariant(surowe);
+  const znacznik = {};
+  stan.przygotowanie = znacznik;
+  // Python wstawia wartości wariantu — zwykle trwa to chwilę; przy pierwszym uruchomieniu czeka na załadowanie.
+  stan.sesja = null; // stara sesja nie może reagować na przyciski w trakcie ładowania
+  ["cw-cel", "cw-odpowiedz-blok", "cw-blad-blok", "cw-wyj-blok", "cw-sl-blok", "cw-wynik", "cw-objasnienie", "cw-pomoce", "cw-podpowiedzi"]
+    .forEach((id) => ($(id).hidden = true));
+  $("cw-tytul").textContent = "⏳ Przygotowuję ćwiczenie…";
+  $("cw-kod").innerHTML = "";
+  pokazEkran("cwiczenie");
+  let c;
+  try {
+    c = nr === null ? surowe : await stan.runner.wypelnij(surowe, nr);
+  } catch (e) {
+    $("cw-tytul").textContent = "Nie udało się przygotować ćwiczenia. Sprawdź internet i spróbuj ponownie.";
+    return;
+  }
+  if (stan.przygotowanie !== znacznik) return; // w międzyczasie przeszedł gdzie indziej
+  pokazPrzygotowane(c, nr);
+}
+
+function pokazPrzygotowane(c, nr) {
   const blad = c.typ === "znajdz_blad";
   const wyj = c.typ === "wyjasnij";
+  const sl = c.typ === "sledz";
   stan.sesja = {
     cw: c, start: Date.now(), podpowiedzi: 0, linie: new Set(), proba: 1, zakonczone: false,
-    wynikKodu: null, wybranaLinia: null, uruchomil: false,
+    wynikKodu: null, wybranaLinia: null, uruchomil: false, wariant: nr,
   };
 
   $("cw-licznik").textContent = stan.temat === POWTORKI
@@ -257,7 +293,9 @@ function pokazCwiczenie() {
     ? `Znajdź linię z błędem. <span class="maly">Dotknij jej, żeby ją zaznaczyć.</span>`
     : wyj
       ? `Przeczytaj kod i opisz, co robi i po co. <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`
-      : `Co wypisze ten kod? <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`;
+      : sl
+        ? `Wpisuj wartości zmiennych po każdej linii. <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`
+        : `Co wypisze ten kod? <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`;
 
   // Kod: każda linia to przycisk.
   $("cw-kod").innerHTML = c.kod.split("\n").map((linia, i) =>
@@ -268,26 +306,29 @@ function pokazCwiczenie() {
     b.addEventListener("click", () => (blad ? zaznaczLinie(b.dataset.nr) : objasnijLinie(b.dataset.nr))));
 
   $("cw-objasnienie").hidden = true;
+  $("cw-pomoce").hidden = false;
+  $("cw-podpowiedzi").hidden = false;
   $("cw-podpowiedzi").innerHTML = "";
   $("cw-podpowiedz").hidden = false;
   $("cw-podpowiedz").textContent = "💡 Podpowiedź 1";
   $("cw-co-robi").hidden = !blad;
-  $("cw-jak-szukac").hidden = !blad;
+  $("cw-jak-szukac").hidden = !blad && !sl;
+  $("cw-jak-szukac").textContent = sl ? "📋 Jak śledzić" : "🔍 Jak szukać";
   $("cw-wynik").hidden = true;
   $("cw-wynik").innerHTML = "";
 
   // Prawdziwy wynik liczymy od razu w tle, żeby „Sprawdź" i „Uruchom" działały natychmiast.
-  stan.sesja.obietnicaWyniku = stan.runner.uruchom(c.kod);
+  stan.sesja.obietnicaWyniku = sl ? null : stan.runner.uruchom(c.kod);
 
   $("cw-cel").hidden = !blad;
-  $("cw-odpowiedz-blok").hidden = blad || wyj;
+  $("cw-odpowiedz-blok").hidden = blad || wyj || sl;
   $("cw-blad-blok").hidden = !blad;
   $("cw-wyj-blok").hidden = !wyj;
+  $("cw-sl-blok").hidden = !sl;
   if (blad) przygotujBlad(c);
   else if (wyj) przygotujWyjasnij();
+  else if (sl) przygotujSledzenie(c);
   else przygotujPrzewidz();
-
-  pokazEkran("cwiczenie");
 }
 
 function objasnijLinie(nr) {
@@ -315,7 +356,7 @@ function zapiszIPokaz(poprawnie, html, dodatkowe = {}) {
   s.zakonczone = true;
   stan.magazyn.dodajWynik({
     cwiczenie: s.cw.id, typ: s.cw.typ, poprawnie, podejscie: s.proba,
-    podpowiedzi: s.podpowiedzi, objasnienia_linii: s.linie.size,
+    podpowiedzi: s.podpowiedzi, objasnienia_linii: s.linie.size, wariant: s.wariant,
     czas_s: Math.round((Date.now() - s.start) / 1000), ...dodatkowe,
   });
 
@@ -344,6 +385,7 @@ function zapiszIPokaz(poprawnie, html, dodatkowe = {}) {
   $("cw-odpowiedz-blok").hidden = true;
   $("cw-blad-blok").hidden = true;
   $("cw-wyj-blok").hidden = true;
+  $("cw-sl-blok").hidden = true;
   $("cw-wynik").innerHTML = html;
   $("cw-wynik").hidden = false;
   $("cw-dalej").addEventListener("click", dalej);
@@ -672,6 +714,113 @@ async function kopiujDoCzatu() {
     $("cw-kopia-reczna").select();
     pokazSamoocene("Nie udało się skopiować automatycznie — zaznacz tekst powyżej i skopiuj ręcznie.");
   }
+}
+
+// ---------- Tryb „Śledź zmienne" ----------
+
+async function przygotujSledzenie(c) {
+  const s = stan.sesja;
+  s.krok = 0;
+  s.wynikiKrokow = []; // dla każdego kroku: { ok, wpisane: {zmienna: tekst} }
+  $("cw-sl-tabela").innerHTML = "";
+  $("cw-sl-pytanie").hidden = false;
+  $("cw-sl-pytanie").innerHTML = "⏳ Python wykonuje kod…";
+  $("cw-sl-wyjscie").textContent = "";
+  const slad = await stan.runner.sledz(c.kod, c.sledz);
+  if (stan.sesja !== s) return;
+  if (slad.przekroczonoCzas || !slad.kroki || !slad.kroki.length) {
+    $("cw-sl-pytanie").textContent = "Nie udało się prześledzić tego kodu.";
+    return;
+  }
+  s.slad = slad;
+  rysujSledzenie();
+}
+
+// Rysuje tabelę: zrobione kroki + bieżący wiersz z pytaniem, podświetla bieżącą linię kodu.
+function rysujSledzenie(informacja) {
+  const s = stan.sesja;
+  const c = s.cw;
+  const kroki = s.slad.kroki;
+  const koniec = s.krok >= kroki.length;
+
+  let html = `<tr><th>Linia</th>${c.sledz.map((z) => `<th>${esc(z)}</th>`).join("")}</tr>`;
+  const ostatni = Math.min(s.krok, kroki.length - 1);
+  for (let i = 0; i <= ostatni; i++) {
+    const k = kroki[i];
+    const biezacy = i === s.krok;
+    html += `<tr class="${biezacy ? "biezacy" : ""}"><td>${k.linia}</td>` + c.sledz.map((z) => {
+      const zmieniona = k.zmienione.includes(z);
+      if (biezacy && zmieniona) return `<td class="pytanie">❓</td>`;
+      if (!(z in k.wartosci)) return `<td class="brak">–</td>`;
+      if (zmieniona && s.wynikiKrokow[i]) {
+        const ok = s.wynikiKrokow[i].zmienne[z];
+        return `<td class="zmienione ${ok ? "ok" : "zle"}">${esc(k.wartosci[z])} ${ok ? "✔" : "✘"}</td>`;
+      }
+      return `<td>${esc(k.wartosci[z])}</td>`;
+    }).join("") + `</tr>`;
+  }
+  $("cw-sl-tabela").innerHTML = html;
+
+  // Bieżąca linia w kodzie (▶).
+  const linia = koniec ? null : String(kroki[s.krok].linia);
+  $("cw-kod").querySelectorAll(".linia").forEach((b) => b.classList.toggle("biezaca", b.dataset.nr === linia));
+
+  const doTeraz = koniec ? s.slad.wyjscie : kroki[s.krok].wyjscie; // łącznie z linią, która właśnie się wykonała
+  $("cw-sl-wyjscie").textContent = doTeraz.replace(/\n$/, "") || "(na razie nic)";
+
+  if (koniec) return zakonczSledzenie();
+
+  const k = kroki[s.krok];
+  $("cw-sl-pytanie").innerHTML = `
+    ${informacja || ""}
+    <div><b>Krok ${s.krok + 1} z ${kroki.length}:</b> wykonała się linia ${k.linia}.
+      Jaka jest teraz wartość ${k.zmienione.map((z) => `<code>${esc(z)}</code>`).join(", ")}?</div>
+    ${k.zmienione.map((z) => `<label class="pole-wartosci"><code>${esc(z)} =</code>
+      <input type="text" data-zmienna="${esc(z)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>`).join("")}
+    <button id="cw-sl-sprawdz" class="glowny">Sprawdź krok</button>
+    <button id="cw-sl-pokaz" class="poboczny pelny">Pokaż wartość</button>`;
+  const pola = $("cw-sl-pytanie").querySelectorAll("input");
+  pola.forEach((p) => p.addEventListener("keydown", (e) => { if (e.key === "Enter") sprawdzKrok(false); }));
+  $("cw-sl-sprawdz").addEventListener("click", () => sprawdzKrok(false));
+  $("cw-sl-pokaz").addEventListener("click", () => sprawdzKrok(true));
+}
+
+// Ocena jednego kroku. pokaz = true → „Pokaż wartość" (krok liczy się jako błędny).
+function sprawdzKrok(pokaz) {
+  const s = stan.sesja;
+  const k = s.slad.kroki[s.krok];
+  const zmienne = {};
+  for (const pole of $("cw-sl-pytanie").querySelectorAll("input")) {
+    zmienne[pole.dataset.zmienna] = !pokaz && porownajWartosc(pole.value, k.wartosci[pole.dataset.zmienna]);
+  }
+  if (!pokaz && Object.keys(zmienne).some((z) => !$("cw-sl-pytanie").querySelector(`input[data-zmienna="${z}"]`).value.trim())) {
+    $("cw-sl-pytanie").querySelector("input").focus();
+    return;
+  }
+  const ok = Object.values(zmienne).every(Boolean);
+  s.wynikiKrokow[s.krok] = { ok, zmienne };
+  s.krok++;
+  const info = ok ? `<p class="info-kroku ok">✔ Dobrze!</p>`
+    : `<p class="info-kroku zle">${pokaz ? "👀" : "✘"} Było: ${k.zmienione.map((z) => `<code>${esc(z)} = ${esc(k.wartosci[z])}</code>`).join(", ")}</p>`;
+  rysujSledzenie(info);
+  const pierwsze = $("cw-sl-pytanie").querySelector("input");
+  if (pierwsze) pierwsze.focus({ preventScroll: true });
+}
+
+function zakonczSledzenie() {
+  const s = stan.sesja;
+  const ile = s.slad.kroki.length;
+  const trafione = s.wynikiKrokow.filter((w) => w && w.ok).length;
+  const poprawnie = trafione === ile;
+  $("cw-sl-pytanie").innerHTML = "";
+  $("cw-sl-blok").hidden = false;
+  const html = `<div class="werdykt ${poprawnie ? "ok" : trafione >= ile / 2 ? "czesciowo" : "zle"}">
+      ${poprawnie ? "✔ Wszystkie kroki dobrze!" : `Trafione kroki: ${trafione} z ${ile}`}
+      <span class="maly">${poprawnie ? "Śledzisz kod jak Python." : "Zobacz w tabeli kroki z ✘ — tam warto wrócić."}</span></div>
+    ${s.slad.blad ? `<div class="pulapka">Kod zakończył się błędem <b>${esc(s.slad.blad)}</b>.</div>` : ""}`;
+  zapiszIPokaz(poprawnie, html, { kroki_ok: trafione, kroki: ile });
+  $("cw-sl-blok").hidden = false; // tabela zostaje widoczna nad wynikiem
+  $("cw-sl-pytanie").hidden = true;
 }
 
 // ---------- Ustawienia ----------

@@ -76,5 +76,29 @@ function ocenBlad(odpowiedz, cw) {
   return { poprawnie: liniaOk && rodzajOk, liniaOk, rodzajOk };
 }
 
+// ---------- Tryb „Śledź zmienne" ----------
+
+// Ujednolica zapis wartości: bez spacji, ' zamiast ", przecinek dziesiętny → kropka, True/False/None.
+function normalizujWartosc(tekst) {
+  let t = String(tekst).trim();
+  if (/^-?\d+,\d+$/.test(t)) t = t.replace(",", ".");
+  t = t.replace(/"/g, "'").replace(/\s+/g, "");
+  if (/^(true|false|none)$/i.test(t)) t = t[0].toUpperCase() + t.slice(1).toLowerCase();
+  return t;
+}
+
+// wpisane — to, co wpisał użytkownik; repr — wartość z Pythona (np. "'ok'", "[1, 2]", "2.5").
+function porownajWartosc(wpisane, repr) {
+  const a = normalizujWartosc(wpisane);
+  const b = normalizujWartosc(repr);
+  if (!a) return false;
+  if (a === b) return true;
+  if (/^'.*'$/.test(b) && `'${a}'` === b) return true; // tekst bez cudzysłowów: ok = 'ok'
+  // Liczby: 2.50 = 2.5, ale 3 ≠ 3.0 (int i float to w Pythonie różne typy).
+  const liczba = /^-?\d+(\.\d+)?$/;
+  if (liczba.test(a) && liczba.test(b) && a.includes(".") === b.includes(".")) return Number(a) === Number(b);
+  return false;
+}
+
 // Pozwala użyć pliku także w testach Node (jeśli kiedyś będą potrzebne).
-if (typeof module !== "undefined") module.exports = { normalizujLinie, rozdzielOdpowiedz, porownaj, kodPoprawiony, ocenBlad, RODZAJE_BLEDOW };
+if (typeof module !== "undefined") module.exports = { normalizujLinie, rozdzielOdpowiedz, porownaj, kodPoprawiony, ocenBlad, porownajWartosc, RODZAJE_BLEDOW };

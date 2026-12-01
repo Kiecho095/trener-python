@@ -1,6 +1,6 @@
 # Trener Python
 
-Etap 1: „Przewidź wynik” · Etap 2: „Znajdź błąd” · Etap 3: „Wyjaśnij” · Etap 4: „Powtórki”
+Etap 1: „Przewidź wynik” · Etap 2: „Znajdź błąd” · Etap 3: „Wyjaśnij” · Etap 4: „Powtórki” · Etap 5: „Śledź zmienne” · warianty ćwiczeń
 
 Aplikacja w przeglądarce do nauki czytania kodu Python. Python działa w przeglądarce (Pyodide),
 postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa offline.
@@ -18,11 +18,14 @@ postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa off
 | `storage.js` | Zapis postępu + eksport/import do pliku |
 | `powtorki.js` | Harmonogram powtórek (5 pudełek: 1, 3, 7, 14, 30 dni), daty w czasie lokalnym |
 | `ai.js` | Ocena wyjaśnień przez OpenRouter, tekst do darmowego czatu, ustawienia (klucz, model) |
-| `data/exercises.json` | 24 „Przewidź wynik” + 20 „Znajdź błąd” + 16 „Wyjaśnij” (pole `typ`) |
+| `data/exercises.json` | 72 ćwiczenia: 24 „Przewidź”, 20 „Znajdź błąd”, 16 „Wyjaśnij”, 12 „Śledź” — każde w 3 wariantach (`warianty`) |
+| `py/warianty.py` | Wstawia wartości wariantu do ćwiczenia: `{{nazwa}}` i `{{= wyrażenie}}` liczone przez Pythona |
+| `py/sledzenie.py` | Śledzenie zmiennych linia po linii (`sys.settrace`) |
 | `data/lessons.json` | Ściągawki do 9 tematów, „Jak szukać błędów”, rodzaje błędów, słowniczek |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Działanie offline i ikona na ekranie iPhone'a |
 | `tests/test_exercises.py` | Test treści ćwiczeń (na Macu) |
-| `tests.html` | Testy w przeglądarce (porównywanie, limit czasu, zapis, wszystkie ćwiczenia) |
+| `tests.html` | Testy w przeglądarce (porównywanie, limit czasu, zapis, wszystkie warianty, ślady = wzorzec) |
+| `tests/slady_wzorcowe.json` | Ślady śledzenia policzone na Macu — przeglądarka musi dać identyczne |
 
 ## Uruchomienie na Macu
 
@@ -36,10 +39,11 @@ Potem w przeglądarce: <http://localhost:8765>. Zatrzymanie serwera: `Ctrl+C`.
 ## Testy
 
 ```bash
-python3 tests/test_exercises.py      # treść ćwiczeń
+python3 tests/test_exercises.py      # treść ćwiczeń — każdy wariant (~20 s)
 ```
+Po zmianie ćwiczeń „Śledź” odśwież wzorcowe ślady: `python3 tests/odswiez_slady.py`.
 Testy w przeglądarce: przy działającym serwerze otwórz <http://localhost:8765/tests.html>
-i poczekaj ~30 s — na górze ma się pojawić „KONIEC: zaliczone 39, oblane 0” (AI testowane na udawanym serwerze — bez kosztów).
+i poczekaj ~30 s — na górze ma się pojawić „KONIEC: zaliczone 42, oblane 0” (~1 min — sprawdza wszystkie 216 wariantów) (AI testowane na udawanym serwerze — bez kosztów).
 
 ## Publikacja na GitHub Pages
 Adres: <https://kiecho095.github.io/trener-python/>. Po każdej zmianie:
@@ -107,6 +111,15 @@ Klucz zostaje tylko w przeglądarce, na której go wpisałeś (telefon i Mac oso
 - [ ] Dobra odpowiedź w zwykłym temacie → przycisk „⭐ Do powtórek”.
 - [ ] Postęp → sekcja „Powtórki” z 5 pudełkami.
 - [ ] Następnego dnia kafel pokazuje ćwiczenia zaplanowane „na jutro”.
+
+## Lista kontrolna — etap 5 („Śledź zmienne” + warianty)
+- [ ] Zakładki trybów w siatce 2×2; „📋 Śledź” pokazuje 8 tematów.
+- [ ] Pierwsze wejście: ściągawka „Jak śledzić zmienne”.
+- [ ] Strzałka ▶ przy bieżącej linii; tabela kroków; pole do wpisania wartości; klawiatura bez autokorekty.
+- [ ] Zła wartość → „✘ Było: …”, krok idzie dalej; „Pokaż wartość” działa.
+- [ ] Koniec: „Trafione kroki: x z n” + tabela z ✔/✘.
+- [ ] To samo ćwiczenie (dowolny tryb) drugi raz → INNE wartości w kodzie; wyjaśnienie pasuje do nowych wartości.
+- [ ] Powtórki pokazują kolejny wariant, nie ten sam.
 
 ## 3 ćwiczenia do ręcznego sprawdzenia
 - **if-03 „Kolejność elif”** — wynik `średnie`, mimo że 120 > 100.

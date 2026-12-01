@@ -5,7 +5,7 @@
     "temat": "start",
     "poziom": 1,
     "tytul": "Pierwszy print",
-    "kod": "print(\"Dzień dobry\")\nprint(\"Odczyt licznika\")",
+    "kod": "print(\"{{a}}\")\nprint(\"{{b}}\")",
     "podpowiedzi": [
       "Każdy print to jedna linia wyniku.",
       "Wypisz dwa teksty, każdy w osobnej linii, bez cudzysłowów."
@@ -14,8 +14,22 @@
       "1": "[[print]] wypisuje na ekran tekst z nawiasu. Cudzysłowy oznaczają [[string|tekst]] i nie są wypisywane.",
       "2": "Drugi print wypisuje kolejną linię — każdy print zaczyna nową linię."
     },
-    "wyjasnienie": "Linia 1 wypisuje „Dzień dobry”, linia 2 „Odczyt licznika”. Cudzysłowy tylko mówią Pythonowi, że to tekst — nie trafiają na ekran.",
-    "pulapka": null
+    "wyjasnienie": "Linia 1 wypisuje „{{a}}”, linia 2 „{{b}}”. Cudzysłowy tylko mówią Pythonowi, że to tekst — nie trafiają na ekran.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "a": "Dzień dobry",
+        "b": "Odczyt licznika"
+      },
+      {
+        "a": "Rachunek za wodę",
+        "b": "Termin: 10 dni"
+      },
+      {
+        "a": "Lokal nr 12",
+        "b": "Saldo: 0 zł"
+      }
+    ]
   },
   {
     "id": "start-02",
@@ -23,17 +37,31 @@
     "temat": "start",
     "poziom": 1,
     "tytul": "Zmienna",
-    "kod": "licznik = 120\nprint(licznik)",
+    "kod": "{{n}} = {{w}}\nprint({{n}})",
     "podpowiedzi": [
-      "licznik w linii 2 nie ma cudzysłowów — to nazwa zmiennej, nie tekst.",
+      "{{n}} w linii 2 nie ma cudzysłowów — to nazwa zmiennej, nie tekst.",
       "Wypisze się to, co włożono do zmiennej w linii 1."
     ],
     "linie": {
-      "1": "Tworzymy [[zmienna|zmienną]] o nazwie licznik i wkładamy do niej liczbę 120.",
+      "1": "Tworzymy [[zmienna|zmienną]] o nazwie {{n}} i wkładamy do niej liczbę {{w}}.",
       "2": "print wypisuje WARTOŚĆ zmiennej (bez cudzysłowów, więc to nazwa, a nie tekst)."
     },
-    "wyjasnienie": "Linia 1 zapisuje 120 w zmiennej licznik. Linia 2 wypisuje jej zawartość: 120. Gdyby było print(\"licznik\") — z cudzysłowami — wypisałoby się słowo licznik.",
-    "pulapka": null
+    "wyjasnienie": "Linia 1 zapisuje {{w}} w zmiennej {{n}}. Linia 2 wypisuje jej zawartość: {{w}}. Gdyby było print(\"{{n}}\") — z cudzysłowami — wypisałoby się słowo {{n}}.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "n": "licznik",
+        "w": "120"
+      },
+      {
+        "n": "stawka",
+        "w": "35"
+      },
+      {
+        "n": "lokal",
+        "w": "14"
+      }
+    ]
   },
   {
     "id": "start-03",
@@ -41,18 +69,32 @@
     "temat": "start",
     "poziom": 1,
     "tytul": "Zmiana wartości",
-    "kod": "zuzycie = 35\nzuzycie = 40\nprint(\"Zużycie:\", zuzycie)",
+    "kod": "zuzycie = {{a}}\nzuzycie = {{b}}\nprint(\"Zużycie:\", zuzycie)",
     "podpowiedzi": [
       "Zmienna pamięta tylko ostatnio przypisaną wartość.",
       "Przecinek w print daje jedną spację między elementami."
     ],
     "linie": {
-      "1": "Zmienna zuzycie dostaje wartość 35.",
-      "2": "Ta sama zmienna dostaje nową wartość 40 — stara (35) jest zastąpiona.",
+      "1": "Zmienna zuzycie dostaje wartość {{a}}.",
+      "2": "Ta sama zmienna dostaje nową wartość {{b}} — stara ({{a}}) jest zastąpiona.",
       "3": "print z kilkoma elementami po przecinku wypisuje je w jednej linii, oddzielone spacją."
     },
-    "wyjasnienie": "Linia 2 nadpisuje wartość z linii 1, więc zuzycie = 40. Linia 3 łączy tekst i liczbę spacją: „Zużycie: 40”.",
-    "pulapka": null
+    "wyjasnienie": "Linia 2 nadpisuje wartość z linii 1, więc zuzycie = {{b}}. Linia 3 łączy tekst i liczbę spacją: „Zużycie: {{b}}”.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "a": "35",
+        "b": "40"
+      },
+      {
+        "a": "12",
+        "b": "9"
+      },
+      {
+        "a": "100",
+        "b": "85"
+      }
+    ]
   },
   {
     "id": "typy-01",
@@ -60,19 +102,39 @@
     "temat": "typy",
     "poziom": 1,
     "tytul": "Liczby i typ",
-    "kod": "cena = 10\nilosc = 3\nprint(cena * ilosc)\nprint(type(cena))",
+    "kod": "cena = {{c}}\nilosc = {{i}}\nprint(cena * ilosc)\nprint(type(cena))",
     "podpowiedzi": [
       "Linia 3 to zwykłe mnożenie.",
-      "type(cena) wypisuje się jako <class 'int'>."
+      "type(cena) wypisuje się jako <class 'nazwa_typu'> — czy cena ma kropkę?"
     ],
     "linie": {
-      "1": "Zmienna cena = 10 (liczba całkowita, [[int]]).",
-      "2": "Zmienna ilosc = 3.",
+      "1": "Zmienna cena = {{c}} ({{opis}}).",
+      "2": "Zmienna ilosc = {{i}}.",
       "3": "* to mnożenie. Wypisze wynik działania.",
-      "4": "type() mówi, jakiego [[typ|typu]] jest wartość. Dla liczby całkowitej: <class 'int'>."
+      "4": "type() mówi, jakiego [[typ|typu]] jest wartość."
     },
-    "wyjasnienie": "Linia 3: 10 * 3 = 30. Linia 4: cena to liczba całkowita, więc Python wypisuje <class 'int'>.",
-    "pulapka": null
+    "wyjasnienie": "Linia 3: {{c}} * {{i}} = {{= c * i}}. Linia 4: cena to {{opis}}, więc Python wypisuje <class '{{typ}}'>.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "c": "10",
+        "i": "3",
+        "typ": "int",
+        "opis": "liczba całkowita, [[int]]"
+      },
+      {
+        "c": "12.5",
+        "i": "2",
+        "typ": "float",
+        "opis": "liczba z kropką, [[float]]"
+      },
+      {
+        "c": "7",
+        "i": "6",
+        "typ": "int",
+        "opis": "liczba całkowita, [[int]]"
+      }
+    ]
   },
   {
     "id": "typy-02",
@@ -80,19 +142,33 @@
     "temat": "typy",
     "poziom": 2,
     "tytul": "Liczba czy tekst?",
-    "kod": "mieszkania = 72\nbudynki = 14\nprint(mieszkania + budynki)\nprint(\"72\" + \"14\")",
+    "kod": "mieszkania = {{a}}\nbudynki = {{b}}\nprint(mieszkania + budynki)\nprint(\"{{a}}\" + \"{{b}}\")",
     "podpowiedzi": [
       "Porównaj linie 3 i 4: czym różnią się wartości po obu stronach +?",
       "Tekst + tekst = teksty połączone jeden za drugim."
     ],
     "linie": {
-      "1": "Liczba 72 (bez cudzysłowów).",
-      "2": "Liczba 14.",
+      "1": "Liczba {{a}} (bez cudzysłowów).",
+      "2": "Liczba {{b}}.",
       "3": "+ na dwóch liczbach to dodawanie.",
       "4": "+ na dwóch [[string|tekstach]] (w cudzysłowach) to SKLEJANIE, a nie dodawanie."
     },
-    "wyjasnienie": "Linia 3 dodaje liczby: 86. Linia 4 ma teksty (cudzysłowy), więc + je skleja: „7214”.",
-    "pulapka": "+ działa inaczej dla liczb (dodaje) i tekstów (skleja)."
+    "wyjasnienie": "Linia 3 dodaje liczby: {{= a + b}}. Linia 4 ma teksty (cudzysłowy), więc + je skleja: „{{a}}{{b}}”.",
+    "pulapka": "+ działa inaczej dla liczb (dodaje) i tekstów (skleja).",
+    "warianty": [
+      {
+        "a": "72",
+        "b": "14"
+      },
+      {
+        "a": "30",
+        "b": "5"
+      },
+      {
+        "a": "8",
+        "b": "120"
+      }
+    ]
   },
   {
     "id": "typy-03",
@@ -100,20 +176,34 @@
     "temat": "typy",
     "poziom": 3,
     "tytul": "Trzy rodzaje dzielenia",
-    "kod": "faktury = 7\nosoby = 2\nprint(faktury / osoby)\nprint(faktury // osoby)\nprint(faktury % osoby)",
+    "kod": "faktury = {{f}}\nosoby = {{o}}\nprint(faktury / osoby)\nprint(faktury // osoby)\nprint(faktury % osoby)",
     "podpowiedzi": [
-      "/ daje ułamek, // ucina część po przecinku, % daje resztę.",
-      "7 = 3 × 2 + 1."
+      "/ daje ułamek, // ucina część po kropce, % daje resztę.",
+      "{{f}} = {{= f // o}} × {{o}} + {{= f % o}}."
     ],
     "linie": {
-      "1": "7 faktur.",
-      "2": "2 osoby do podziału.",
-      "3": "/ to zwykłe dzielenie — wynik zawsze z przecinkiem ([[float]]).",
-      "4": "// to dzielenie całkowite — ile CAŁYCH razy 2 mieści się w 7.",
+      "1": "{{f}} faktur.",
+      "2": "{{o}} osoby do podziału.",
+      "3": "/ to zwykłe dzielenie — wynik zawsze z kropką ([[float]]).",
+      "4": "// to dzielenie całkowite — ile CAŁYCH razy {{o}} mieści się w {{f}}.",
       "5": "% to reszta z dzielenia — co zostaje po podziale."
     },
-    "wyjasnienie": "Linia 3: 7 / 2 = 3.5. Linia 4: 7 // 2 = 3 (każdy dostaje 3 całe faktury). Linia 5: 7 % 2 = 1 (jedna zostaje).",
-    "pulapka": "/ i // dają różne wyniki; Python pisze ułamki z kropką (3.5), nie przecinkiem."
+    "wyjasnienie": "Linia 3: {{f}} / {{o}} = {{= f / o}}. Linia 4: {{f}} // {{o}} = {{= f // o}} (każdy dostaje {{= f // o}} całe). Linia 5: {{f}} % {{o}} = {{= f % o}} (tyle zostaje).",
+    "pulapka": "/ i // dają różne wyniki; Python pisze ułamki z kropką, nie przecinkiem.",
+    "warianty": [
+      {
+        "f": "7",
+        "o": "2"
+      },
+      {
+        "f": "10",
+        "o": "4"
+      },
+      {
+        "f": "9",
+        "o": "4"
+      }
+    ]
   },
   {
     "id": "if-01",
@@ -121,40 +211,65 @@
     "temat": "if",
     "poziom": 1,
     "tytul": "Prosty warunek",
-    "kod": "odczyt = 250\nif odczyt > 200:\n    print(\"Wysokie zużycie\")\nprint(\"Koniec\")",
+    "kod": "odczyt = {{o}}\nif odczyt > {{p}}:\n    print(\"Wysokie zużycie\")\nprint(\"Koniec\")",
     "podpowiedzi": [
-      "Czy 250 jest większe od 200?",
+      "Czy {{o}} jest większe od {{p}}?",
       "Linia 4 nie należy do if — wykona się zawsze."
     ],
     "linie": {
-      "1": "Zmienna odczyt = 250.",
-      "2": "[[if]] sprawdza warunek: czy 250 > 200? Dwukropek kończy warunek.",
+      "1": "Zmienna odczyt = {{o}}.",
+      "2": "[[if]] sprawdza warunek: czy {{o}} > {{p}}? Dwukropek kończy warunek.",
       "3": "Ta linia jest [[wciecie|wcięta]] — wykona się tylko, gdy warunek jest prawdziwy.",
       "4": "Ta linia NIE jest wcięta — wykona się zawsze, niezależnie od warunku."
     },
-    "wyjasnienie": "250 > 200 to prawda, więc wykona się linia 3 („Wysokie zużycie”). Linia 4 jest poza if i wypisuje „Koniec” zawsze.",
-    "pulapka": null
+    "wyjasnienie": "{{o}} > {{p}} to {{= 'prawda, więc wykona się linia 3 („Wysokie zużycie”)' if o > p else 'fałsz, więc linia 3 zostaje pominięta'}}. Linia 4 jest poza if i wypisuje „Koniec” zawsze.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "o": "250",
+        "p": "200"
+      },
+      {
+        "o": "150",
+        "p": "200"
+      },
+      {
+        "o": "300",
+        "p": "250"
+      }
+    ]
   },
   {
     "id": "if-02",
     "typ": "przewidz",
     "temat": "if",
     "poziom": 2,
-    "tytul": "Tekst \"5\" a liczba 5",
-    "kod": "numer = \"5\"\nif numer == 5:\n    print(\"Mieszkanie 5\")\nelse:\n    print(\"Nie znaleziono\")",
+    "tytul": "Tekst a liczba",
+    "kod": "numer = \"{{n}}\"\nif numer == {{n}}:\n    print(\"Mieszkanie {{n}}\")\nelse:\n    print(\"Nie znaleziono\")",
     "podpowiedzi": [
       "Spójrz na cudzysłowy w linii 1 i ich brak w linii 2.",
-      "Dla Pythona tekst \"5\" i liczba 5 to dwie różne rzeczy."
+      "Dla Pythona tekst \"{{n}}\" i liczba {{n}} to dwie różne rzeczy."
     ],
     "linie": {
-      "1": "numer to TEKST \"5\" (w cudzysłowach), nie liczba.",
-      "2": "== porównuje, czy dwie wartości są równe. Tu: tekst \"5\" z liczbą 5.",
+      "1": "numer to TEKST \"{{n}}\" (w cudzysłowach), nie liczba.",
+      "2": "== porównuje, czy dwie wartości są równe. Tu: tekst \"{{n}}\" z liczbą {{n}}.",
       "3": "Wykona się, gdy porównanie da prawdę.",
       "4": "[[else]] — „w przeciwnym razie”.",
       "5": "Wykona się, gdy porównanie da fałsz."
     },
-    "wyjasnienie": "W linii 1 numer to tekst \"5\". W linii 2 porównujemy go z liczbą 5 — różne [[typ|typy]], więc wynik to fałsz i wykonuje się else (linia 5): „Nie znaleziono”.",
-    "pulapka": "Tekst \"5\" ≠ liczba 5. Częsty błąd przy danych z formularzy i arkuszy, gdzie liczby przychodzą jako tekst."
+    "wyjasnienie": "W linii 1 numer to tekst \"{{n}}\". W linii 2 porównujemy go z liczbą {{n}} — różne [[typ|typy]], więc wynik to fałsz i wykonuje się else (linia 5): „Nie znaleziono”.",
+    "pulapka": "Tekst \"{{n}}\" ≠ liczba {{n}}. Częsty błąd przy danych z formularzy i arkuszy, gdzie liczby przychodzą jako tekst.",
+    "warianty": [
+      {
+        "n": "5"
+      },
+      {
+        "n": "12"
+      },
+      {
+        "n": "3"
+      }
+    ]
   },
   {
     "id": "if-03",
@@ -162,22 +277,39 @@
     "temat": "if",
     "poziom": 3,
     "tytul": "Kolejność elif",
-    "kod": "zuzycie = 120\nif zuzycie > 50:\n    print(\"średnie\")\nelif zuzycie > 100:\n    print(\"wysokie\")\nelse:\n    print(\"niskie\")",
+    "kod": "zuzycie = {{z}}\nif zuzycie > {{lo}}:\n    print(\"średnie\")\nelif zuzycie > {{hi}}:\n    print(\"wysokie\")\nelse:\n    print(\"niskie\")",
     "podpowiedzi": [
       "Python sprawdza warunki od góry i zatrzymuje się na PIERWSZYM prawdziwym.",
-      "120 > 50 to prawda — reszta jest pomijana."
+      "{{z}} > {{lo}} to prawda — reszta jest pomijana."
     ],
     "linie": {
-      "1": "zuzycie = 120.",
-      "2": "Pierwszy warunek: czy 120 > 50?",
+      "1": "zuzycie = {{z}}.",
+      "2": "Pierwszy warunek: czy {{z}} > {{lo}}?",
       "3": "Wykona się, jeśli pierwszy warunek jest prawdziwy.",
       "4": "[[elif]] sprawdzany jest TYLKO wtedy, gdy poprzedni warunek był fałszywy.",
       "5": "Wykona się, gdy pierwszy był fałszywy, a ten prawdziwy.",
       "6": "else — gdy żaden wcześniejszy warunek nie był prawdziwy.",
       "7": "Wykona się, gdy wszystkie warunki były fałszywe."
     },
-    "wyjasnienie": "Linia 2: 120 > 50 to prawda, więc wypisuje się „średnie” (linia 3) i Python pomija elif i else — choć 120 > 100 też jest prawdą. Żeby działało sensownie, najpierw trzeba sprawdzać > 100.",
-    "pulapka": "if/elif/else wykonuje tylko pierwszą pasującą gałąź — kolejność warunków ma znaczenie."
+    "wyjasnienie": "Linia 2: {{z}} > {{lo}} to prawda, więc wypisuje się „średnie” (linia 3) i Python pomija elif i else — choć {{z}} > {{hi}} też jest prawdą. Żeby działało sensownie, najpierw trzeba sprawdzać > {{hi}}.",
+    "pulapka": "if/elif/else wykonuje tylko pierwszą pasującą gałąź — kolejność warunków ma znaczenie.",
+    "warianty": [
+      {
+        "z": "120",
+        "lo": "50",
+        "hi": "100"
+      },
+      {
+        "z": "80",
+        "lo": "30",
+        "hi": "60"
+      },
+      {
+        "z": "250",
+        "lo": "100",
+        "hi": "200"
+      }
+    ]
   },
   {
     "id": "petle-01",
@@ -185,35 +317,60 @@
     "temat": "petle",
     "poziom": 1,
     "tytul": "Pętla po liście",
-    "kod": "for najemca in [\"Anna\", \"Jan\"]:\n    print(\"Rachunek dla\", najemca)",
+    "kod": "for najemca in [{{lista}}]:\n    print(\"Rachunek dla\", najemca)",
     "podpowiedzi": [
-      "Lista ma 2 elementy, więc linia 2 wykona się 2 razy.",
-      "Za pierwszym razem najemca = \"Anna\", za drugim \"Jan\"."
+      "Lista ma {{= len(lista)}} elementy, więc linia 2 wykona się {{= len(lista)}} razy.",
+      "Za pierwszym razem najemca = \"{{= lista[0]}}\", potem kolejne imiona."
     ],
     "linie": {
       "1": "[[for]] bierze po kolei każdy element [[lista|listy]] i wkłada go do zmiennej najemca.",
       "2": "Wcięta linia wykonuje się raz dla każdego elementu."
     },
-    "wyjasnienie": "Pętla wykonuje linię 2 dla każdego imienia: „Rachunek dla Anna”, potem „Rachunek dla Jan”.",
-    "pulapka": null
+    "wyjasnienie": "Pętla wykonuje linię 2 dla każdego imienia po kolei: {{= ', '.join('„Rachunek dla ' + x + '”' for x in lista)}}.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "lista": "\"Anna\", \"Jan\""
+      },
+      {
+        "lista": "\"Ewa\", \"Piotr\", \"Ola\""
+      },
+      {
+        "lista": "\"Marek\", \"Zofia\""
+      }
+    ]
   },
   {
     "id": "petle-02",
     "typ": "przewidz",
     "temat": "petle",
     "poziom": 2,
-    "tytul": "range od 1",
-    "kod": "for i in range(1, 4):\n    print(\"Piętro\", i)",
+    "tytul": "range",
+    "kod": "for i in range({{a}}, {{b}}):\n    print(\"Piętro\", i)",
     "podpowiedzi": [
-      "range(1, 4) zaczyna od 1.",
-      "Ostatnia liczba z range(1, 4) to 3, nie 4."
+      "range({{a}}, {{b}}) zaczyna od {{a}}.",
+      "Ostatnia liczba z range({{a}}, {{b}}) to {{= b - 1}}, nie {{b}}."
     ],
     "linie": {
-      "1": "[[range]](1, 4) daje liczby od 1 do 3 — górna granica (4) NIE jest wliczana.",
+      "1": "[[range]]({{a}}, {{b}}) daje liczby od {{a}} do {{= b - 1}} — górna granica ({{b}}) NIE jest wliczana.",
       "2": "Wypisuje numer piętra w każdym obrocie pętli."
     },
-    "wyjasnienie": "range(1, 4) to 1, 2, 3 — bez 4. Wynik: „Piętro 1”, „Piętro 2”, „Piętro 3”.",
-    "pulapka": "range nie zawiera górnej granicy."
+    "wyjasnienie": "range({{a}}, {{b}}) to {{= ', '.join(str(i) for i in range(a, b))}} — bez {{b}}. Każda liczba daje linię „Piętro …”.",
+    "pulapka": "range nie zawiera górnej granicy.",
+    "warianty": [
+      {
+        "a": "1",
+        "b": "4"
+      },
+      {
+        "a": "2",
+        "b": "5"
+      },
+      {
+        "a": "0",
+        "b": "3"
+      }
+    ]
   },
   {
     "id": "petle-03",
@@ -221,10 +378,10 @@
     "temat": "petle",
     "poziom": 3,
     "tytul": "Sumowanie i wcięcie",
-    "kod": "odczyty = [10, 20, 30]\nsuma = 0\nfor o in odczyty:\n    suma = suma + o\n    print(suma)",
+    "kod": "odczyty = [{{x}}, {{y}}, {{z}}]\nsuma = 0\nfor o in odczyty:\n    suma = suma + o\n    print(suma)",
     "podpowiedzi": [
       "Ile razy wykona się linia 5? Spójrz na jej wcięcie.",
-      "Po każdym obrocie: 10, potem 10+20, potem 30+30."
+      "Po każdym obrocie: {{x}}, potem {{x}}+{{y}}, potem {{= x + y}}+{{z}}."
     ],
     "linie": {
       "1": "Lista trzech odczytów.",
@@ -233,8 +390,25 @@
       "4": "Dodajemy bieżący odczyt do sumy.",
       "5": "print jest WCIĘTY — należy do pętli, więc wykona się w każdym obrocie."
     },
-    "wyjasnienie": "print w linii 5 jest wcięty, więc wypisuje sumę po każdym kroku: 10, 30, 60. Gdyby nie był wcięty, wypisałby tylko 60.",
-    "pulapka": "Wcięcie decyduje, czy linia jest w pętli. Jedna spacja różnicy zmienia wynik."
+    "wyjasnienie": "print w linii 5 jest wcięty, więc wypisuje sumę po każdym kroku: {{x}}, {{= x + y}}, {{= x + y + z}}. Gdyby nie był wcięty, wypisałby tylko {{= x + y + z}}.",
+    "pulapka": "Wcięcie decyduje, czy linia jest w pętli.",
+    "warianty": [
+      {
+        "x": "10",
+        "y": "20",
+        "z": "30"
+      },
+      {
+        "x": "5",
+        "y": "15",
+        "z": "25"
+      },
+      {
+        "x": "100",
+        "y": "50",
+        "z": "25"
+      }
+    ]
   },
   {
     "id": "listy-01",
@@ -242,18 +416,29 @@
     "temat": "listy",
     "poziom": 1,
     "tytul": "Pierwszy element",
-    "kod": "liczniki = [\"woda\", \"prąd\", \"gaz\"]\nprint(liczniki[0])\nprint(len(liczniki))",
+    "kod": "liczniki = [{{lista}}]\nprint(liczniki[0])\nprint(len(liczniki))",
     "podpowiedzi": [
       "W Pythonie numeracja elementów zaczyna się od 0.",
-      "Lista ma 3 elementy."
+      "Policz elementy listy w linii 1."
     ],
     "linie": {
-      "1": "[[lista|Lista]] trzech tekstów, w nawiasach kwadratowych.",
+      "1": "[[lista|Lista]] tekstów w nawiasach kwadratowych.",
       "2": "[0] pobiera element o [[indeks|indeksie]] 0 — czyli PIERWSZY (liczymy od zera).",
       "3": "[[len]] zwraca liczbę elementów listy."
     },
-    "wyjasnienie": "Linia 2: indeks 0 to pierwszy element — „woda”. Linia 3: lista ma 3 elementy, więc 3.",
-    "pulapka": null
+    "wyjasnienie": "Linia 2: indeks 0 to pierwszy element — „{{= lista[0]}}”. Linia 3: lista ma {{= len(lista)}} elementy, więc {{= len(lista)}}.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "lista": "\"woda\", \"prąd\", \"gaz\""
+      },
+      {
+        "lista": "\"A\", \"B\", \"C\", \"D\""
+      },
+      {
+        "lista": "\"gaz\", \"woda\""
+      }
+    ]
   },
   {
     "id": "listy-02",
@@ -261,18 +446,29 @@
     "temat": "listy",
     "poziom": 2,
     "tytul": "Ostatni i za daleko",
-    "kod": "odczyty = [105, 110, 118]\nprint(odczyty[-1])\nprint(odczyty[3])",
+    "kod": "odczyty = [{{lista}}]\nprint(odczyty[-1])\nprint(odczyty[{{= len(lista)}}])",
     "podpowiedzi": [
-      "Ile indeksów ma lista z 3 elementami? (od 0)",
+      "Ile indeksów ma lista z {{= len(lista)}} elementami? (od 0)",
       "Odczyt spoza listy kończy się IndexError — wpisz go jako ostatnią linię."
     ],
     "linie": {
-      "1": "Lista trzech odczytów: indeksy 0, 1, 2.",
+      "1": "Lista {{= len(lista)}} odczytów: indeksy od 0 do {{= len(lista) - 1}}.",
       "2": "Indeks -1 oznacza OSTATNI element.",
-      "3": "Indeks 3 nie istnieje (ostatni to 2) — Python zgłosi [[wyjatek|wyjątek]]."
+      "3": "Indeks {{= len(lista)}} nie istnieje (ostatni to {{= len(lista) - 1}}) — Python zgłosi [[wyjatek|wyjątek]]."
     },
-    "wyjasnienie": "Linia 2 wypisuje 118 (ostatni element). Linia 3 sięga po indeks 3, a lista ma tylko 0–2 → IndexError i program się zatrzymuje.",
-    "pulapka": "Lista z 3 elementami nie ma indeksu 3."
+    "wyjasnienie": "Linia 2 wypisuje {{= lista[-1]}} (ostatni element). Linia 3 sięga po indeks {{= len(lista)}}, a lista ma tylko 0–{{= len(lista) - 1}} → IndexError i program się zatrzymuje.",
+    "pulapka": "Lista z {{= len(lista)}} elementami nie ma indeksu {{= len(lista)}}.",
+    "warianty": [
+      {
+        "lista": "105, 110, 118"
+      },
+      {
+        "lista": "7, 9"
+      },
+      {
+        "lista": "40, 41, 42, 43"
+      }
+    ]
   },
   {
     "id": "listy-03",
@@ -280,7 +476,7 @@
     "temat": "listy",
     "poziom": 3,
     "tytul": "Kopia czy ta sama lista?",
-    "kod": "stare = [1, 2, 3]\nnowe = stare\nnowe.append(4)\nprint(stare)",
+    "kod": "stare = [{{lista}}]\nnowe = stare\nnowe.append({{x}})\nprint(stare)",
     "podpowiedzi": [
       "Czy linia 2 tworzy nową listę?",
       "Zmiana przez jedną nazwę jest widoczna przez drugą."
@@ -288,11 +484,25 @@
     "linie": {
       "1": "Tworzymy listę.",
       "2": "To NIE kopiuje listy — nowe i stare to dwie nazwy TEJ SAMEJ listy.",
-      "3": "[[append]] dodaje 4 na koniec listy (tej jednej, wspólnej).",
+      "3": "[[append]] dodaje {{x}} na koniec listy (tej jednej, wspólnej).",
       "4": "Wypisujemy listę przez nazwę stare."
     },
-    "wyjasnienie": "Linia 2 nie robi kopii — obie nazwy wskazują tę samą listę. Linia 3 dopisuje 4, więc stare też ma [1, 2, 3, 4]. Kopię robi się np. stare.copy().",
-    "pulapka": "Przypisanie listy do nowej zmiennej nie tworzy kopii."
+    "wyjasnienie": "Linia 2 nie robi kopii — obie nazwy wskazują tę samą listę. Linia 3 dopisuje {{x}}, więc stare też ma {{= list(lista) + [x]}}. Kopię robi się np. stare.copy().",
+    "pulapka": "Przypisanie listy do nowej zmiennej nie tworzy kopii.",
+    "warianty": [
+      {
+        "lista": "1, 2, 3",
+        "x": "4"
+      },
+      {
+        "lista": "10, 20",
+        "x": "30"
+      },
+      {
+        "lista": "7, 8",
+        "x": "9"
+      }
+    ]
   },
   {
     "id": "slowniki-01",
@@ -300,18 +510,32 @@
     "temat": "slowniki",
     "poziom": 1,
     "tytul": "Dane najemcy",
-    "kod": "najemca = {\"imie\": \"Anna\", \"lokal\": 12}\nprint(najemca[\"imie\"])\nprint(najemca[\"lokal\"])",
+    "kod": "najemca = {\"imie\": \"{{imie}}\", \"lokal\": {{lokal}}}\nprint(najemca[\"imie\"])\nprint(najemca[\"lokal\"])",
     "podpowiedzi": [
       "Słownik działa jak tabelka: nazwa pola → wartość.",
-      "Pod \"imie\" jest Anna, pod \"lokal\" 12."
+      "Pod \"imie\" jest {{imie}}, pod \"lokal\" {{lokal}}."
     ],
     "linie": {
       "1": "[[slownik|Słownik]]: pary [[klucz]] → wartość, w nawiasach klamrowych.",
       "2": "Pobieramy wartość spod klucza \"imie\".",
       "3": "Pobieramy wartość spod klucza \"lokal\"."
     },
-    "wyjasnienie": "Linia 2 wypisuje „Anna”, linia 3 wypisuje 12. Do wartości w słowniku sięga się po nazwie klucza, nie po numerze.",
-    "pulapka": null
+    "wyjasnienie": "Linia 2 wypisuje „{{imie}}”, linia 3 wypisuje {{lokal}}. Do wartości w słowniku sięga się po nazwie klucza, nie po numerze.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "imie": "Anna",
+        "lokal": "12"
+      },
+      {
+        "imie": "Jan",
+        "lokal": "7"
+      },
+      {
+        "imie": "Ola",
+        "lokal": "21"
+      }
+    ]
   },
   {
     "id": "slowniki-02",
@@ -319,18 +543,35 @@
     "temat": "slowniki",
     "poziom": 2,
     "tytul": "Odpowiedź z API",
-    "kod": "odp = {\"status\": \"ok\", \"dane\": {\"kurs\": 4.31}}\nprint(odp[\"dane\"][\"kurs\"])\nprint(odp.get(\"blad\", \"brak\"))",
+    "kod": "odp = {\"status\": \"ok\", \"dane\": {\"{{k}}\": {{w}}}}\nprint(odp[\"dane\"][\"{{k}}\"])\nprint(odp.get(\"{{brak}}\", \"brak\"))",
     "podpowiedzi": [
-      "Czytaj linię 2 od lewej: najpierw \"dane\", potem \"kurs\".",
-      "Klucza \"blad\" nie ma w słowniku — get zwróci drugą wartość."
+      "Czytaj linię 2 od lewej: najpierw \"dane\", potem \"{{k}}\".",
+      "Klucza \"{{brak}}\" nie ma w słowniku — get zwróci drugą wartość."
     ],
     "linie": {
       "1": "Słownik w słowniku — tak wygląda typowa odpowiedź [[json|JSON]] z API.",
-      "2": "Najpierw bierzemy odp[\"dane\"] (wewnętrzny słownik), potem z niego [\"kurs\"].",
+      "2": "Najpierw bierzemy odp[\"dane\"] (wewnętrzny słownik), potem z niego [\"{{k}}\"].",
       "3": "[[get]] pobiera klucz, a gdy go nie ma — zwraca wartość zapasową (tu \"brak\") zamiast błędu."
     },
-    "wyjasnienie": "Linia 2: odp[\"dane\"] to {\"kurs\": 4.31}, a z niego [\"kurs\"] to 4.31. Linia 3: klucza \"blad\" nie ma, więc get zwraca zapasowe „brak” — bez błędu.",
-    "pulapka": "get() nie rzuca błędu przy braku klucza, a [\"klucz\"] rzuca KeyError."
+    "wyjasnienie": "Linia 2: odp[\"dane\"] to wewnętrzny słownik, a z niego [\"{{k}}\"] to {{w}}. Linia 3: klucza \"{{brak}}\" nie ma, więc get zwraca zapasowe „brak” — bez błędu.",
+    "pulapka": "get() nie rzuca błędu przy braku klucza, a [\"klucz\"] rzuca KeyError.",
+    "warianty": [
+      {
+        "k": "kurs",
+        "w": "4.31",
+        "brak": "blad"
+      },
+      {
+        "k": "saldo",
+        "w": "-50",
+        "brak": "uwagi"
+      },
+      {
+        "k": "stawka",
+        "w": "12.5",
+        "brak": "error"
+      }
+    ]
   },
   {
     "id": "slowniki-03",
@@ -338,19 +579,48 @@
     "temat": "slowniki",
     "poziom": 3,
     "tytul": "Wielkość liter w kluczu",
-    "kod": "stawki = {\"woda\": 12.5, \"gaz\": 3.2}\nstawki[\"prad\"] = 0.9\nprint(len(stawki))\nprint(stawki[\"Woda\"])",
+    "kod": "stawki = {\"{{k1}}\": {{a}}, \"{{k2}}\": {{b}}}\nstawki[\"{{k3}}\"] = {{c}}\nprint(len(stawki))\nprint(stawki[\"{{zly}}\"])",
     "podpowiedzi": [
       "Ile kluczy jest po linii 2?",
-      "Czy \"Woda\" i \"woda\" to ten sam klucz?"
+      "Czy \"{{zly}}\" i \"{{k1}}\" to ten sam klucz?"
     ],
     "linie": {
       "1": "Słownik z dwiema stawkami.",
       "2": "Przypisanie do nowego klucza DODAJE go do słownika.",
       "3": "len słownika = liczba kluczy.",
-      "4": "Szukamy klucza \"Woda\" — z wielkiej litery."
+      "4": "Szukamy klucza \"{{zly}}\"."
     },
-    "wyjasnienie": "Linia 2 dodaje trzeci klucz, więc linia 3 wypisuje 3. Linia 4 szuka \"Woda\", a w słowniku jest \"woda\" — wielkość liter ma znaczenie → KeyError.",
-    "pulapka": "Klucze rozróżniają wielkie i małe litery."
+    "wyjasnienie": "Linia 2 dodaje trzeci klucz, więc linia 3 wypisuje 3. Linia 4 szuka \"{{zly}}\", a w słowniku jest \"{{k1}}\" — wielkość liter ma znaczenie → KeyError.",
+    "pulapka": "Klucze rozróżniają wielkie i małe litery.",
+    "warianty": [
+      {
+        "k1": "woda",
+        "k2": "gaz",
+        "k3": "prad",
+        "zly": "Woda",
+        "a": "12.5",
+        "b": "3.2",
+        "c": "0.9"
+      },
+      {
+        "k1": "gaz",
+        "k2": "woda",
+        "k3": "cieplo",
+        "zly": "GAZ",
+        "a": "3.2",
+        "b": "12.5",
+        "c": "45"
+      },
+      {
+        "k1": "prad",
+        "k2": "gaz",
+        "k3": "woda",
+        "zly": "Prad",
+        "a": "0.9",
+        "b": "3.2",
+        "c": "12.5"
+      }
+    ]
   },
   {
     "id": "funkcje-01",
@@ -358,19 +628,33 @@
     "temat": "funkcje",
     "poziom": 1,
     "tytul": "Funkcja liczy koszt",
-    "kod": "def koszt(zuzycie, stawka):\n    return zuzycie * stawka\n\nprint(koszt(10, 3))",
+    "kod": "def koszt(zuzycie, stawka):\n    return zuzycie * stawka\n\nprint(koszt({{a}}, {{b}}))",
     "podpowiedzi": [
       "Linie 1–2 to tylko przepis — działają dopiero przy wywołaniu w linii 4.",
-      "zuzycie = 10, stawka = 3."
+      "zuzycie = {{a}}, stawka = {{b}}."
     ],
     "linie": {
       "1": "[[def]] definiuje [[funkcja|funkcję]] koszt z dwoma [[argument|argumentami]]. Sama definicja nic nie wypisuje.",
       "2": "[[return]] oddaje wynik mnożenia temu, kto wywołał funkcję.",
       "3": "Pusta linia — tylko dla czytelności.",
-      "4": "Wywołujemy funkcję z 10 i 3, a jej wynik wypisujemy."
+      "4": "Wywołujemy funkcję z {{a}} i {{b}}, a jej wynik wypisujemy."
     },
-    "wyjasnienie": "Linia 4 wywołuje koszt(10, 3): zuzycie = 10, stawka = 3, return oddaje 30, a print je wypisuje.",
-    "pulapka": null
+    "wyjasnienie": "Linia 4 wywołuje koszt({{a}}, {{b}}): zuzycie = {{a}}, stawka = {{b}}, return oddaje {{= a * b}}, a print je wypisuje.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "a": "10",
+        "b": "3"
+      },
+      {
+        "a": "4",
+        "b": "25"
+      },
+      {
+        "a": "7",
+        "b": "8"
+      }
+    ]
   },
   {
     "id": "funkcje-02",
@@ -378,7 +662,7 @@
     "temat": "funkcje",
     "poziom": 2,
     "tytul": "Zapomniany return",
-    "kod": "def dodaj_vat(kwota):\n    wynik = kwota * 1.23\n\nbrutto = dodaj_vat(100)\nprint(brutto)",
+    "kod": "def dodaj_vat(kwota):\n    wynik = kwota * 1.23\n\nbrutto = dodaj_vat({{k}})\nprint(brutto)",
     "podpowiedzi": [
       "Czy w funkcji jest słowo return?",
       "Funkcja bez return zwraca specjalną wartość „nic” — [[none|None]]."
@@ -390,8 +674,19 @@
       "4": "brutto dostaje to, co zwróci funkcja.",
       "5": "Wypisujemy brutto."
     },
-    "wyjasnienie": "Funkcja liczy 123.0, ale wynik zostaje w środku (linia 2) — nie ma return. Funkcja bez return oddaje None, więc linia 5 wypisuje „None”.",
-    "pulapka": "Brak return = funkcja zwraca None. Bardzo częsty błąd w kodzie od AI po poprawkach."
+    "wyjasnienie": "Funkcja liczy ok. {{= round(k * 1.23, 2)}}, ale wynik zostaje w środku (linia 2) — nie ma return. Funkcja bez return oddaje None, więc linia 5 wypisuje „None”.",
+    "pulapka": "Brak return = funkcja zwraca None. Bardzo częsty błąd w kodzie od AI po poprawkach.",
+    "warianty": [
+      {
+        "k": "100"
+      },
+      {
+        "k": "250"
+      },
+      {
+        "k": "80"
+      }
+    ]
   },
   {
     "id": "funkcje-03",
@@ -399,13 +694,13 @@
     "temat": "funkcje",
     "poziom": 3,
     "tytul": "Zmienna w funkcji",
-    "kod": "licznik = 0\n\ndef zwieksz():\n    licznik = 5\n    print(\"w funkcji:\", licznik)\n\nzwieksz()\nprint(\"poza:\", licznik)",
+    "kod": "licznik = {{a}}\n\ndef zmien():\n    licznik = {{b}}\n    print(\"w funkcji:\", licznik)\n\nzmien()\nprint(\"poza:\", licznik)",
     "podpowiedzi": [
       "Przypisanie wewnątrz funkcji nie zmienia zmiennej o tej samej nazwie na zewnątrz.",
-      "W środku 5, na zewnątrz dalej 0."
+      "W środku {{b}}, na zewnątrz dalej {{a}}."
     ],
     "linie": {
-      "1": "Zmienna licznik poza funkcją = 0.",
+      "1": "Zmienna licznik poza funkcją = {{a}}.",
       "2": "Pusta linia.",
       "3": "Definicja funkcji bez argumentów.",
       "4": "To tworzy NOWĄ, lokalną zmienną licznik — tylko wewnątrz funkcji.",
@@ -414,8 +709,22 @@
       "7": "Wywołanie funkcji — wykonują się linie 4–5.",
       "8": "Wypisuje licznik spoza funkcji — ten z linii 1."
     },
-    "wyjasnienie": "Linia 4 tworzy lokalną zmienną widoczną tylko w funkcji. Linia 5 wypisuje „w funkcji: 5”. Zewnętrzny licznik z linii 1 się nie zmienia — linia 8 wypisuje „poza: 0”.",
-    "pulapka": "Zmienne w funkcji są lokalne ([[zasieg|zasięg]])."
+    "wyjasnienie": "Linia 4 tworzy lokalną zmienną widoczną tylko w funkcji. Linia 5 wypisuje „w funkcji: {{b}}”. Zewnętrzny licznik z linii 1 się nie zmienia — linia 8 wypisuje „poza: {{a}}”.",
+    "pulapka": "Zmienne w funkcji są lokalne ([[zasieg|zasięg]]).",
+    "warianty": [
+      {
+        "a": "0",
+        "b": "5"
+      },
+      {
+        "a": "10",
+        "b": "1"
+      },
+      {
+        "a": "3",
+        "b": "99"
+      }
+    ]
   },
   {
     "id": "wyjatki-01",
@@ -423,19 +732,36 @@
     "temat": "wyjatki",
     "poziom": 1,
     "tytul": "Łapanie błędu",
-    "kod": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"Nie dziel przez zero\")",
+    "kod": "try:\n    print({{a}} / {{b}})\nexcept ZeroDivisionError:\n    print(\"{{msg}}\")",
     "podpowiedzi": [
-      "Czy linia 2 cokolwiek wypisze, skoro dzielenie przez zero się nie udaje?",
-      "Błąd jest złapany — program wypisze komunikat z linii 4."
+      "Czy w linii 2 jest dzielenie przez zero?",
+      "Jest błąd → wykona się except. Nie ma błędu → except jest pomijany."
     ],
     "linie": {
       "1": "[[try]] — „spróbuj wykonać”; jeśli coś pójdzie źle, Python przejdzie do except.",
-      "2": "Dzielenie przez zero powoduje [[wyjatek|wyjątek]] ZeroDivisionError.",
+      "2": "Dzielenie {{a}} przez {{b}}. Dzielenie przez zero powoduje [[wyjatek|wyjątek]] ZeroDivisionError.",
       "3": "[[except]] łapie ten konkretny rodzaj błędu.",
-      "4": "Wykona się zamiast awarii programu."
+      "4": "Wykona się tylko wtedy, gdy błąd wystąpił."
     },
-    "wyjasnienie": "Linia 2 rzuca ZeroDivisionError, zanim print cokolwiek wypisze. except w linii 3 łapie ten błąd i wykonuje linię 4: „Nie dziel przez zero”.",
-    "pulapka": null
+    "wyjasnienie": "{{= 'Linia 2 rzuca ZeroDivisionError, zanim print cokolwiek wypisze. except w linii 3 łapie ten błąd i wykonuje linię 4: „' + msg + '”.' if b == 0 else 'Linia 2 dzieli ' + str(a) + ' przez ' + str(b) + ' i wypisuje ' + str(a / b) + '. Błędu nie ma, więc except (linie 3–4) jest pomijany.'}}",
+    "pulapka": null,
+    "warianty": [
+      {
+        "a": "10",
+        "b": "0",
+        "msg": "Nie dziel przez zero"
+      },
+      {
+        "a": "12",
+        "b": "4",
+        "msg": "Brak osób do podziału"
+      },
+      {
+        "a": "250",
+        "b": "0",
+        "msg": "Błąd: zero osób"
+      }
+    ]
   },
   {
     "id": "wyjatki-02",
@@ -443,21 +769,32 @@
     "temat": "wyjatki",
     "poziom": 2,
     "tytul": "Pomijanie złych odczytów",
-    "kod": "odczyty = [\"120\", \"brak\", \"130\"]\nfor o in odczyty:\n    try:\n        print(int(o))\n    except ValueError:\n        print(\"pomijam:\", o)",
+    "kod": "odczyty = [{{lista}}]\nfor o in odczyty:\n    try:\n        print(int(o))\n    except ValueError:\n        print(\"pomijam:\", o)",
     "podpowiedzi": [
-      "int(\"120\") działa, int(\"brak\") nie.",
+      "int(\"{{= [x for x in lista if x.isdigit()][0]}}\") działa, int(\"{{= [x for x in lista if not x.isdigit()][0]}}\") nie.",
       "Po złapaniu błędu pętla przechodzi do następnego elementu."
     ],
     "linie": {
       "1": "Lista odczytów jako teksty — jeden jest niepoprawny.",
       "2": "Pętla po każdym odczycie.",
       "3": "Próbujemy…",
-      "4": "[[int]]() zamienia tekst na liczbę; „brak” się nie da → ValueError.",
+      "4": "[[int]]() zamienia tekst na liczbę; tekst bez samych cyfr się nie da → ValueError.",
       "5": "Łapiemy błąd zamiany.",
       "6": "Zamiast awarii wypisujemy komunikat i pętla idzie dalej."
     },
-    "wyjasnienie": "„120” zamienia się na 120. „brak” daje ValueError, który łapie except → „pomijam: brak”. Pętla idzie dalej i wypisuje 130.",
-    "pulapka": null
+    "wyjasnienie": "Teksty z samymi cyframi zamieniają się na liczby i są wypisywane. „{{= [x for x in lista if not x.isdigit()][0]}}” daje ValueError, który łapie except → „pomijam: {{= [x for x in lista if not x.isdigit()][0]}}”. Pętla idzie dalej.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "lista": "\"120\", \"brak\", \"130\""
+      },
+      {
+        "lista": "\"45\", \"50\", \"b/d\""
+      },
+      {
+        "lista": "\"x\", \"12\", \"13\""
+      }
+    ]
   },
   {
     "id": "wyjatki-03",
@@ -465,22 +802,39 @@
     "temat": "wyjatki",
     "poziom": 3,
     "tytul": "Nie ten wyjątek",
-    "kod": "suma = 0\nfor kwota in [100, \"50\", 25]:\n    try:\n        suma = suma + kwota\n    except ValueError:\n        print(\"zła kwota\")\nprint(suma)",
+    "kod": "suma = 0\nfor kwota in [{{a}}, \"{{b}}\", {{c}}]:\n    try:\n        suma = suma + kwota\n    except ValueError:\n        print(\"zła kwota\")\nprint(suma)",
     "podpowiedzi": [
       "Jaki błąd daje dodanie liczby i tekstu: ValueError czy TypeError?",
       "Nieobsłużony błąd zatrzymuje program — nic się nie wypisze, odpowiedź to sam wyjątek."
     ],
     "linie": {
       "1": "Suma startuje od zera.",
-      "2": "Lista kwot — jedna jest tekstem \"50\".",
+      "2": "Lista kwot — jedna jest tekstem \"{{b}}\".",
       "3": "Próbujemy dodać…",
       "4": "Liczba + tekst to błąd TypeError (nie ValueError!).",
       "5": "except łapie TYLKO ValueError.",
       "6": "Nie wykona się, bo błąd jest innego rodzaju.",
       "7": "Tu program nie dojdzie — zatrzyma się wcześniej na nieobsłużonym błędzie."
     },
-    "wyjasnienie": "Pierwsza kwota dodaje się (suma = 100), nic nie jest wypisywane. Druga to tekst \"50\" — 100 + \"50\" rzuca TypeError. except łapie tylko ValueError, więc błąd nie jest złapany i program staje w linii 4. Wynik: sam TypeError.",
-    "pulapka": "except łapie tylko wskazany rodzaj błędu — inny przechodzi dalej."
+    "wyjasnienie": "Pierwsza kwota dodaje się (suma = {{a}}), nic nie jest wypisywane. Druga to tekst \"{{b}}\" — {{a}} + \"{{b}}\" rzuca TypeError. except łapie tylko ValueError, więc błąd nie jest złapany i program staje w linii 4. Wynik: sam TypeError.",
+    "pulapka": "except łapie tylko wskazany rodzaj błędu — inny przechodzi dalej.",
+    "warianty": [
+      {
+        "a": "100",
+        "b": "50",
+        "c": "25"
+      },
+      {
+        "a": "30",
+        "b": "20",
+        "c": "10"
+      },
+      {
+        "a": "7",
+        "b": "3",
+        "c": "1"
+      }
+    ]
   },
   {
     "id": "blad-start-01",
@@ -488,21 +842,44 @@
     "temat": "start",
     "poziom": 1,
     "tytul": "Literówka w nazwie",
-    "cel": "Wypisać imię najemcy.",
-    "kod": "imie = \"Anna\"\nprint(\"Najemca:\", Imie)",
-    "linia_bledu": 2,
-    "poprawka": "print(\"Najemca:\", imie)",
-    "rodzaj": "zmienna",
+    "kod": "{{n}} = \"{{w}}\"\nprint(\"{{etyk}}:\", {{zle}})",
     "podpowiedzi": [
       "Uruchom kod — jaki błąd się pojawia?",
       "Porównaj nazwę zmiennej w linii 1 i 2, litera po literze."
     ],
     "linie": {
-      "1": "Tworzy zmienną imie z tekstem \"Anna\".",
-      "2": "Wypisuje tekst „Najemca:” i wartość zmiennej Imie."
+      "1": "Tworzy zmienną {{n}} z tekstem \"{{w}}\".",
+      "2": "Wypisuje tekst „{{etyk}}:” i wartość zmiennej {{zle}}."
     },
-    "wyjasnienie": "W linii 2 jest Imie (wielka litera), a zmienna nazywa się imie. Dla Pythona to dwie różne nazwy → NameError. Poprawka: imie.",
-    "pulapka": null
+    "wyjasnienie": "W linii 2 jest {{zle}}, a zmienna nazywa się {{n}}. Dla Pythona to dwie różne nazwy → NameError. Poprawka: {{n}}.",
+    "pulapka": null,
+    "cel": "Wypisać {{co}}.",
+    "linia_bledu": 2,
+    "poprawka": "print(\"{{etyk}}:\", {{n}})",
+    "rodzaj": "zmienna",
+    "warianty": [
+      {
+        "n": "imie",
+        "w": "Anna",
+        "etyk": "Najemca",
+        "zle": "Imie",
+        "co": "imię najemcy"
+      },
+      {
+        "n": "miasto",
+        "w": "Katowice",
+        "etyk": "Miasto",
+        "zle": "miastp",
+        "co": "miasto"
+      },
+      {
+        "n": "status",
+        "w": "opłacone",
+        "etyk": "Status",
+        "zle": "Status",
+        "co": "status płatności"
+      }
+    ]
   },
   {
     "id": "blad-start-02",
@@ -510,23 +887,40 @@
     "temat": "start",
     "poziom": 1,
     "tytul": "Nie ta zmienna",
-    "cel": "Wypisać zużycie (nowy odczyt minus stary).",
-    "kod": "stary = 80\nnowy = 120\nzuzycie = nowy - stary\nprint(\"Zużycie:\", stary)",
-    "linia_bledu": 4,
-    "poprawka": "print(\"Zużycie:\", zuzycie)",
-    "rodzaj": "zmienna",
+    "kod": "stary = {{s}}\nnowy = {{n}}\nzuzycie = nowy - stary\nprint(\"Zużycie:\", {{zla}})",
     "podpowiedzi": [
       "Obliczenie w linii 3 jest dobre — sprawdź, co jest wypisywane.",
       "Linia 4 wypisuje inną zmienną niż ta z wynikiem."
     ],
     "linie": {
-      "1": "Zmienna stary = 80.",
-      "2": "Zmienna nowy = 120.",
-      "3": "Liczy różnicę 120 − 80 i zapisuje w zuzycie.",
-      "4": "Wypisuje tekst „Zużycie:” i wartość zmiennej stary."
+      "1": "Zmienna stary = {{s}}.",
+      "2": "Zmienna nowy = {{n}}.",
+      "3": "Liczy różnicę {{n}} − {{s}} i zapisuje w zuzycie.",
+      "4": "Wypisuje tekst „Zużycie:” i wartość zmiennej {{zla}}."
     },
-    "wyjasnienie": "Linia 3 dobrze liczy zużycie (40), ale linia 4 wypisuje zmienną stary (80). Poprawka: wypisać zuzycie.",
-    "pulapka": null
+    "wyjasnienie": "Linia 3 dobrze liczy zużycie ({{= n - s}}), ale linia 4 wypisuje zmienną {{zla}} ({{= s if zla == 'stary' else n}}). Poprawka: wypisać zuzycie.",
+    "pulapka": null,
+    "cel": "Wypisać zużycie (nowy odczyt minus stary).",
+    "linia_bledu": 4,
+    "poprawka": "print(\"Zużycie:\", zuzycie)",
+    "rodzaj": "zmienna",
+    "warianty": [
+      {
+        "s": "80",
+        "n": "120",
+        "zla": "stary"
+      },
+      {
+        "s": "15",
+        "n": "42",
+        "zla": "nowy"
+      },
+      {
+        "s": "300",
+        "n": "310",
+        "zla": "stary"
+      }
+    ]
   },
   {
     "id": "blad-typy-01",
@@ -534,22 +928,36 @@
     "temat": "typy",
     "poziom": 2,
     "tytul": "Liczba jako tekst",
-    "cel": "Wypisać sumę dwóch faktur.",
-    "kod": "faktura_1 = 100\nfaktura_2 = \"50\"\nprint(faktura_1 + faktura_2)",
-    "linia_bledu": 2,
-    "poprawka": "faktura_2 = 50",
-    "rodzaj": "typ",
+    "kod": "faktura_1 = {{a}}\nfaktura_2 = \"{{b}}\"\nprint(faktura_1 + faktura_2)",
     "podpowiedzi": [
       "Uruchom — Python nie potrafi czegoś dodać. Czego?",
       "Cudzysłowy zamieniają liczbę w tekst."
     ],
     "linie": {
-      "1": "Zmienna faktura_1 = 100 (liczba).",
-      "2": "Zmienna faktura_2 = \"50\" (w cudzysłowach).",
+      "1": "Zmienna faktura_1 = {{a}} (liczba).",
+      "2": "Zmienna faktura_2 = \"{{b}}\" (w cudzysłowach).",
       "3": "Wypisuje faktura_1 + faktura_2."
     },
-    "wyjasnienie": "W linii 2 kwota jest w cudzysłowach, więc to tekst. Liczba + tekst → TypeError w linii 3, ale przyczyna jest w linii 2. Poprawka: faktura_2 = 50.",
-    "pulapka": null
+    "wyjasnienie": "W linii 2 kwota jest w cudzysłowach, więc to tekst. Liczba + tekst → TypeError w linii 3, ale przyczyna jest w linii 2. Poprawka: faktura_2 = {{b}}.",
+    "pulapka": null,
+    "cel": "Wypisać sumę dwóch faktur.",
+    "linia_bledu": 2,
+    "poprawka": "faktura_2 = {{b}}",
+    "rodzaj": "typ",
+    "warianty": [
+      {
+        "a": "100",
+        "b": "50"
+      },
+      {
+        "a": "250",
+        "b": "30"
+      },
+      {
+        "a": "80",
+        "b": "19"
+      }
+    ]
   },
   {
     "id": "blad-typy-02",
@@ -557,23 +965,37 @@
     "temat": "typy",
     "poziom": 2,
     "tytul": "Ucięta średnia",
-    "cel": "Policzyć średnią z 4 odczytów (suma 50).",
-    "kod": "suma = 50\nile = 4\nsrednia = suma // ile\nprint(srednia)",
-    "linia_bledu": 3,
-    "poprawka": "srednia = suma / ile",
-    "rodzaj": "operator",
+    "kod": "suma = {{suma}}\nile = {{ile}}\nsrednia = suma // ile\nprint(srednia)",
     "podpowiedzi": [
       "Porównaj wynik z oczekiwanym — czego brakuje?",
-      "// obcina część po przecinku."
+      "// obcina część po kropce."
     ],
     "linie": {
-      "1": "Suma odczytów = 50.",
-      "2": "Liczba odczytów = 4.",
+      "1": "Suma odczytów = {{suma}}.",
+      "2": "Liczba odczytów = {{ile}}.",
       "3": "Dzieli sumę przez liczbę odczytów operatorem //.",
       "4": "Wypisuje średnią."
     },
-    "wyjasnienie": "// to dzielenie całkowite: 50 // 4 = 12. Średnia ma być 12.5, więc potrzebne jest zwykłe dzielenie /.",
-    "pulapka": null
+    "wyjasnienie": "// to dzielenie całkowite: {{suma}} // {{ile}} = {{= suma // ile}}. Średnia ma być {{= suma / ile}}, więc potrzebne jest zwykłe dzielenie /.",
+    "pulapka": null,
+    "cel": "Policzyć średnią z {{ile}} odczytów (suma {{suma}}).",
+    "linia_bledu": 3,
+    "poprawka": "srednia = suma / ile",
+    "rodzaj": "operator",
+    "warianty": [
+      {
+        "suma": "50",
+        "ile": "4"
+      },
+      {
+        "suma": "25",
+        "ile": "2"
+      },
+      {
+        "suma": "30",
+        "ile": "4"
+      }
+    ]
   },
   {
     "id": "blad-if-01",
@@ -581,24 +1003,35 @@
     "temat": "if",
     "poziom": 2,
     "tytul": "Granica progu",
-    "cel": "Zużycie 200 i więcej oznaczyć jako „Wysokie”.",
-    "kod": "zuzycie = 200\nif zuzycie > 200:\n    print(\"Wysokie\")\nelse:\n    print(\"Normalne\")",
-    "linia_bledu": 2,
-    "poprawka": "if zuzycie >= 200:",
-    "rodzaj": "warunek",
+    "kod": "zuzycie = {{p}}\nif zuzycie > {{p}}:\n    print(\"Wysokie\")\nelse:\n    print(\"Normalne\")",
     "podpowiedzi": [
-      "Czy 200 > 200?",
-      "Cel mówi „200 i więcej” — jaki znak porównania to oznacza?"
+      "Czy {{p}} > {{p}}?",
+      "Cel mówi „{{p}} i więcej” — jaki znak porównania to oznacza?"
     ],
     "linie": {
-      "1": "zuzycie = 200.",
-      "2": "Sprawdza, czy zuzycie jest większe od 200.",
+      "1": "zuzycie = {{p}}.",
+      "2": "Sprawdza, czy zuzycie jest większe od {{p}}.",
       "3": "Wypisuje „Wysokie”, gdy warunek prawdziwy.",
       "4": "W przeciwnym razie…",
       "5": "…wypisuje „Normalne”."
     },
-    "wyjasnienie": "200 > 200 to fałsz, więc wypisuje się „Normalne”. Cel to „200 i więcej”, czyli >=. Poprawka: if zuzycie >= 200:",
-    "pulapka": null
+    "wyjasnienie": "{{p}} > {{p}} to fałsz, więc wypisuje się „Normalne”. Cel to „{{p}} i więcej”, czyli >=. Poprawka: if zuzycie >= {{p}}:",
+    "pulapka": null,
+    "cel": "Zużycie {{p}} i więcej oznaczyć jako „Wysokie”.",
+    "linia_bledu": 2,
+    "poprawka": "if zuzycie >= {{p}}:",
+    "rodzaj": "warunek",
+    "warianty": [
+      {
+        "p": "200"
+      },
+      {
+        "p": "150"
+      },
+      {
+        "p": "80"
+      }
+    ]
   },
   {
     "id": "blad-if-02",
@@ -606,24 +1039,35 @@
     "temat": "if",
     "poziom": 3,
     "tytul": "Dane z formularza",
-    "cel": "Wybrano mieszkanie 5 (formularz przysyła tekst) — wypisać „Mieszkanie 5”.",
-    "kod": "wybor = \"5\"\nif wybor == 5:\n    print(\"Mieszkanie 5\")\nelse:\n    print(\"Nie znaleziono\")",
-    "linia_bledu": 2,
-    "poprawka": "if int(wybor) == 5:",
-    "rodzaj": "typ",
+    "kod": "wybor = \"{{n}}\"\nif wybor == {{n}}:\n    print(\"Mieszkanie {{n}}\")\nelse:\n    print(\"Nie znaleziono\")",
     "podpowiedzi": [
       "Linia 1 jest poprawna — tak przychodzą dane. Gdzie trzeba je przerobić?",
       "Tekst trzeba zamienić na liczbę: int(…)."
     ],
     "linie": {
-      "1": "wybor to tekst \"5\" — tak przychodzi z formularza.",
-      "2": "Porównuje wybor z liczbą 5.",
+      "1": "wybor to tekst \"{{n}}\" — tak przychodzi z formularza.",
+      "2": "Porównuje wybor z liczbą {{n}}.",
       "3": "Wypisuje, gdy równe.",
       "4": "W przeciwnym razie…",
       "5": "…wypisuje „Nie znaleziono”."
     },
-    "wyjasnienie": "Tekst \"5\" nigdy nie jest równy liczbie 5. Danych z linii 1 nie zmieniamy (tak przychodzą), więc w linii 2 zamieniamy tekst na liczbę: int(wybor) == 5.",
-    "pulapka": null
+    "wyjasnienie": "Tekst \"{{n}}\" nigdy nie jest równy liczbie {{n}}. Danych z linii 1 nie zmieniamy (tak przychodzą), więc w linii 2 zamieniamy tekst na liczbę: int(wybor) == {{n}}.",
+    "pulapka": null,
+    "cel": "Wybrano mieszkanie {{n}} (formularz przysyła tekst) — wypisać „Mieszkanie {{n}}”.",
+    "linia_bledu": 2,
+    "poprawka": "if int(wybor) == {{n}}:",
+    "rodzaj": "typ",
+    "warianty": [
+      {
+        "n": "5"
+      },
+      {
+        "n": "12"
+      },
+      {
+        "n": "3"
+      }
+    ]
   },
   {
     "id": "blad-petle-01",
@@ -631,21 +1075,32 @@
     "temat": "petle",
     "poziom": 2,
     "tytul": "Brakujące piętro",
-    "cel": "Wypisać piętra 1, 2 i 3.",
-    "kod": "for pietro in range(1, 3):\n    print(\"Piętro\", pietro)",
-    "linia_bledu": 1,
-    "poprawka": "for pietro in range(1, 4):",
-    "rodzaj": "zakres",
+    "kod": "for pietro in range(1, {{k}}):\n    print(\"Piętro\", pietro)",
     "podpowiedzi": [
       "Uruchom — którego piętra brakuje?",
       "range nie wlicza górnej granicy."
     ],
     "linie": {
-      "1": "Pętla po liczbach z range(1, 3).",
+      "1": "Pętla po liczbach z range(1, {{k}}).",
       "2": "Wypisuje numer piętra."
     },
-    "wyjasnienie": "range(1, 3) to tylko 1 i 2. Żeby było 3, górna granica musi być 4: range(1, 4).",
-    "pulapka": null
+    "wyjasnienie": "range(1, {{k}}) kończy się na {{= k - 1}}. Żeby było {{k}}, górna granica musi być {{= k + 1}}: range(1, {{= k + 1}}).",
+    "pulapka": null,
+    "cel": "Wypisać piętra od 1 do {{k}}.",
+    "linia_bledu": 1,
+    "poprawka": "for pietro in range(1, {{= k + 1}}):",
+    "rodzaj": "zakres",
+    "warianty": [
+      {
+        "k": "3"
+      },
+      {
+        "k": "4"
+      },
+      {
+        "k": "2"
+      }
+    ]
   },
   {
     "id": "blad-petle-02",
@@ -653,11 +1108,7 @@
     "temat": "petle",
     "poziom": 3,
     "tytul": "Za dużo wyników",
-    "cel": "Zsumować odczyty i wypisać TYLKO końcową sumę.",
-    "kod": "odczyty = [10, 20, 30]\nsuma = 0\nfor o in odczyty:\n    suma = suma + o\n    print(suma)",
-    "linia_bledu": 5,
-    "poprawka": "print(suma)",
-    "rodzaj": "wciecie",
+    "kod": "odczyty = [{{x}}, {{y}}, {{z}}]\nsuma = 0\nfor o in odczyty:\n    suma = suma + o\n    print(suma)",
     "podpowiedzi": [
       "Ile razy wykonuje się linia 5?",
       "Co jest wcięte, wykonuje się w każdym obrocie pętli."
@@ -669,8 +1120,29 @@
       "4": "Dodaje odczyt do sumy.",
       "5": "Wypisuje sumę — linia jest wcięta."
     },
-    "wyjasnienie": "print jest wcięty, więc wypisuje sumę po każdym odczycie (10, 30, 60). Bez wcięcia wykona się raz, po pętli: 60.",
-    "pulapka": null
+    "wyjasnienie": "print jest wcięty, więc wypisuje sumę po każdym odczycie ({{x}}, {{= x + y}}, {{= x + y + z}}). Bez wcięcia wykona się raz, po pętli: {{= x + y + z}}.",
+    "pulapka": null,
+    "cel": "Zsumować odczyty i wypisać TYLKO końcową sumę.",
+    "linia_bledu": 5,
+    "poprawka": "print(suma)",
+    "rodzaj": "wciecie",
+    "warianty": [
+      {
+        "x": "10",
+        "y": "20",
+        "z": "30"
+      },
+      {
+        "x": "3",
+        "y": "4",
+        "z": "5"
+      },
+      {
+        "x": "50",
+        "y": "25",
+        "z": "25"
+      }
+    ]
   },
   {
     "id": "blad-listy-01",
@@ -678,21 +1150,32 @@
     "temat": "listy",
     "poziom": 2,
     "tytul": "Pierwszy odczyt",
-    "cel": "Wypisać pierwszy odczyt z listy.",
-    "kod": "odczyty = [105, 110, 118]\nprint(odczyty[1])",
-    "linia_bledu": 2,
-    "poprawka": "print(odczyty[0])",
-    "rodzaj": "zakres",
+    "kod": "odczyty = [{{lista}}]\nprint(odczyty[1])",
     "podpowiedzi": [
       "Od jakiego numeru liczy się indeksy?",
       "Pierwszy element ma indeks 0."
     ],
     "linie": {
-      "1": "Lista trzech odczytów.",
+      "1": "Lista odczytów.",
       "2": "Wypisuje element o indeksie 1."
     },
-    "wyjasnienie": "Indeksy zaczynają się od 0, więc odczyty[1] to DRUGI element (110). Pierwszy to odczyty[0].",
-    "pulapka": null
+    "wyjasnienie": "Indeksy zaczynają się od 0, więc odczyty[1] to DRUGI element ({{= lista[1]}}). Pierwszy to odczyty[0] ({{= lista[0]}}).",
+    "pulapka": null,
+    "cel": "Wypisać pierwszy odczyt z listy.",
+    "linia_bledu": 2,
+    "poprawka": "print(odczyty[0])",
+    "rodzaj": "zakres",
+    "warianty": [
+      {
+        "lista": "105, 110, 118"
+      },
+      {
+        "lista": "7, 9, 12"
+      },
+      {
+        "lista": "300, 200"
+      }
+    ]
   },
   {
     "id": "blad-listy-02",
@@ -700,11 +1183,7 @@
     "temat": "listy",
     "poziom": 3,
     "tytul": "Zepsuty oryginał",
-    "cel": "Dopisać 4 do KOPII listy, a oryginał zostawić bez zmian.",
-    "kod": "stare = [1, 2, 3]\nnowe = stare\nnowe.append(4)\nprint(stare)",
-    "linia_bledu": 2,
-    "poprawka": "nowe = stare.copy()",
-    "rodzaj": "kopia",
+    "kod": "stare = [{{lista}}]\nnowe = stare\nnowe.append({{x}})\nprint(stare)",
     "podpowiedzi": [
       "Uruchom — czy oryginał został bez zmian?",
       "= przy liście nie robi kopii."
@@ -712,11 +1191,29 @@
     "linie": {
       "1": "Oryginalna lista.",
       "2": "Przypisuje listę stare do nazwy nowe.",
-      "3": "Dopisuje 4 do listy nowe.",
+      "3": "Dopisuje {{x}} do listy nowe.",
       "4": "Wypisuje oryginał."
     },
     "wyjasnienie": "nowe = stare to dwie nazwy jednej listy, więc append zmienia też oryginał. Kopię robi stare.copy().",
-    "pulapka": null
+    "pulapka": null,
+    "cel": "Dopisać {{x}} do KOPII listy, a oryginał zostawić bez zmian.",
+    "linia_bledu": 2,
+    "poprawka": "nowe = stare.copy()",
+    "rodzaj": "kopia",
+    "warianty": [
+      {
+        "lista": "1, 2, 3",
+        "x": "4"
+      },
+      {
+        "lista": "10, 20",
+        "x": "30"
+      },
+      {
+        "lista": "5, 6",
+        "x": "7"
+      }
+    ]
   },
   {
     "id": "blad-slowniki-01",
@@ -724,43 +1221,83 @@
     "temat": "slowniki",
     "poziom": 2,
     "tytul": "Wielka litera",
-    "cel": "Wypisać stawkę za wodę.",
-    "kod": "stawki = {\"woda\": 12.5, \"gaz\": 3.2}\nprint(stawki[\"Woda\"])",
-    "linia_bledu": 2,
-    "poprawka": "print(stawki[\"woda\"])",
-    "rodzaj": "klucz",
+    "kod": "stawki = {\"{{k}}\": {{a}}, \"{{k2}}\": {{b}}}\nprint(stawki[\"{{zly}}\"])",
     "podpowiedzi": [
       "Uruchom — jaki błąd?",
       "Porównaj zapis klucza w linii 1 i 2."
     ],
     "linie": {
       "1": "Słownik stawek.",
-      "2": "Pobiera wartość spod klucza \"Woda\"."
+      "2": "Pobiera wartość spod klucza \"{{zly}}\"."
     },
-    "wyjasnienie": "W słowniku jest klucz \"woda\", a kod szuka \"Woda\". Wielkość liter ma znaczenie → KeyError.",
-    "pulapka": null
+    "wyjasnienie": "W słowniku jest klucz \"{{k}}\", a kod szuka \"{{zly}}\". Wielkość liter ma znaczenie → KeyError.",
+    "pulapka": null,
+    "cel": "Wypisać stawkę za {{nazwa}}.",
+    "linia_bledu": 2,
+    "poprawka": "print(stawki[\"{{k}}\"])",
+    "rodzaj": "klucz",
+    "warianty": [
+      {
+        "k": "woda",
+        "k2": "gaz",
+        "zly": "Woda",
+        "a": "12.5",
+        "b": "3.2",
+        "nazwa": "wodę"
+      },
+      {
+        "k": "gaz",
+        "k2": "prad",
+        "zly": "GAZ",
+        "a": "3.2",
+        "b": "0.9",
+        "nazwa": "gaz"
+      },
+      {
+        "k": "prad",
+        "k2": "woda",
+        "zly": "Prad",
+        "a": "0.9",
+        "b": "12.5",
+        "nazwa": "prąd"
+      }
+    ]
   },
   {
     "id": "blad-slowniki-02",
     "typ": "znajdz_blad",
     "temat": "slowniki",
     "poziom": 3,
-    "tytul": "Zagnieżdżony kurs",
-    "cel": "Z odpowiedzi API wypisać kurs.",
-    "kod": "odp = {\"status\": \"ok\", \"dane\": {\"kurs\": 4.31}}\nprint(odp[\"kurs\"])",
-    "linia_bledu": 2,
-    "poprawka": "print(odp[\"dane\"][\"kurs\"])",
-    "rodzaj": "klucz",
+    "tytul": "Zagnieżdżona wartość",
+    "kod": "odp = {\"status\": \"ok\", \"dane\": {\"{{k}}\": {{w}}}}\nprint(odp[\"{{k}}\"])",
     "podpowiedzi": [
-      "Na jakim poziomie leży \"kurs\"?",
+      "Na jakim poziomie leży \"{{k}}\"?",
       "Najpierw trzeba wejść w \"dane\"."
     ],
     "linie": {
       "1": "Odpowiedź API: słownik, w którym pod \"dane\" jest kolejny słownik.",
-      "2": "Pobiera klucz \"kurs\" bezpośrednio z odp."
+      "2": "Pobiera klucz \"{{k}}\" bezpośrednio z odp."
     },
-    "wyjasnienie": "\"kurs\" jest wewnątrz \"dane\", nie na wierzchu odp → KeyError. Poprawnie: odp[\"dane\"][\"kurs\"].",
-    "pulapka": null
+    "wyjasnienie": "\"{{k}}\" jest wewnątrz \"dane\", nie na wierzchu odp → KeyError. Poprawnie: odp[\"dane\"][\"{{k}}\"].",
+    "pulapka": null,
+    "cel": "Z odpowiedzi API wypisać {{k}}.",
+    "linia_bledu": 2,
+    "poprawka": "print(odp[\"dane\"][\"{{k}}\"])",
+    "rodzaj": "klucz",
+    "warianty": [
+      {
+        "k": "kurs",
+        "w": "4.31"
+      },
+      {
+        "k": "saldo",
+        "w": "-50"
+      },
+      {
+        "k": "stawka",
+        "w": "12.5"
+      }
+    ]
   },
   {
     "id": "blad-funkcje-01",
@@ -768,11 +1305,7 @@
     "temat": "funkcje",
     "poziom": 2,
     "tytul": "Funkcja nic nie oddaje",
-    "cel": "Funkcja ma zwrócić kwotę brutto (netto × 1.23).",
-    "kod": "def brutto(netto):\n    wynik = netto * 1.23\n\nprint(brutto(100))",
-    "linia_bledu": 2,
-    "poprawka": "    return netto * 1.23",
-    "rodzaj": "return",
+    "kod": "def brutto(netto):\n    wynik = netto * 1.23\n\nprint(brutto({{n}}))",
     "podpowiedzi": [
       "Uruchom — co wypisuje? Skąd się bierze None?",
       "Czego brakuje w funkcji, żeby oddała wynik?"
@@ -784,7 +1317,22 @@
       "4": "Wywołuje funkcję i wypisuje to, co zwróci."
     },
     "wyjasnienie": "Funkcja liczy wynik, ale go nie zwraca — bez return oddaje None. Poprawka: return netto * 1.23.",
-    "pulapka": null
+    "pulapka": null,
+    "cel": "Funkcja ma zwrócić kwotę brutto (netto × 1.23).",
+    "linia_bledu": 2,
+    "poprawka": "    return netto * 1.23",
+    "rodzaj": "return",
+    "warianty": [
+      {
+        "n": "100"
+      },
+      {
+        "n": "200"
+      },
+      {
+        "n": "50"
+      }
+    ]
   },
   {
     "id": "blad-funkcje-02",
@@ -792,23 +1340,37 @@
     "temat": "funkcje",
     "poziom": 3,
     "tytul": "Zły argument",
-    "cel": "Policzyć koszt: zużycie × stawka.",
-    "kod": "def koszt(zuzycie, stawka):\n    return zuzycie * zuzycie\n\nprint(koszt(10, 3))",
-    "linia_bledu": 2,
-    "poprawka": "    return zuzycie * stawka",
-    "rodzaj": "zmienna",
+    "kod": "def koszt(zuzycie, stawka):\n    return zuzycie * zuzycie\n\nprint(koszt({{a}}, {{b}}))",
     "podpowiedzi": [
       "Którego argumentu funkcja w ogóle nie używa?",
-      "Wynik 100 = 10 × 10."
+      "Wynik {{= a * a}} = {{a}} × {{a}}."
     ],
     "linie": {
       "1": "Funkcja z argumentami zuzycie i stawka.",
       "2": "Zwraca zuzycie pomnożone przez zuzycie.",
       "3": "Pusta linia.",
-      "4": "Wywołuje koszt(10, 3) i wypisuje wynik."
+      "4": "Wywołuje koszt({{a}}, {{b}}) i wypisuje wynik."
     },
-    "wyjasnienie": "Linia 2 mnoży zuzycie przez zuzycie (10 × 10 = 100), a stawka jest pominięta. Poprawka: zuzycie * stawka = 30.",
-    "pulapka": null
+    "wyjasnienie": "Linia 2 mnoży zuzycie przez zuzycie ({{a}} × {{a}} = {{= a * a}}), a stawka jest pominięta. Poprawka: zuzycie * stawka = {{= a * b}}.",
+    "pulapka": null,
+    "cel": "Policzyć koszt: zużycie × stawka.",
+    "linia_bledu": 2,
+    "poprawka": "    return zuzycie * stawka",
+    "rodzaj": "zmienna",
+    "warianty": [
+      {
+        "a": "10",
+        "b": "3"
+      },
+      {
+        "a": "6",
+        "b": "4"
+      },
+      {
+        "a": "9",
+        "b": "2"
+      }
+    ]
   },
   {
     "id": "blad-wyjatki-01",
@@ -816,25 +1378,39 @@
     "temat": "wyjatki",
     "poziom": 2,
     "tytul": "Dzielenie przez zero",
-    "cel": "Policzyć średnią z 2 odczytów o sumie 250.",
-    "kod": "suma = 250\nile = 0\ntry:\n    print(suma / ile)\nexcept ZeroDivisionError:\n    print(\"Brak odczytów\")",
-    "linia_bledu": 2,
-    "poprawka": "ile = 2",
-    "rodzaj": "zmienna",
+    "kod": "suma = {{s}}\nile = 0\ntry:\n    print(suma / ile)\nexcept ZeroDivisionError:\n    print(\"Brak odczytów\")",
     "podpowiedzi": [
       "Obsługa błędu działa dobrze — ale dlaczego w ogóle jest błąd?",
       "Ile jest odczytów według celu?"
     ],
     "linie": {
-      "1": "Suma odczytów = 250.",
+      "1": "Suma odczytów = {{s}}.",
       "2": "Liczba odczytów = 0.",
       "3": "Spróbuj…",
       "4": "…podzielić sumę przez liczbę odczytów.",
       "5": "Gdy dzielenie przez zero…",
       "6": "…wypisz „Brak odczytów”."
     },
-    "wyjasnienie": "try/except działa poprawnie, ale ile = 0 jest złą wartością — odczyty są 2. Wtedy 250 / 2 = 125.0.",
-    "pulapka": null
+    "wyjasnienie": "try/except działa poprawnie, ale ile = 0 jest złą wartością — odczytów jest {{n}}. Wtedy {{s}} / {{n}} = {{= s / n}}.",
+    "pulapka": null,
+    "cel": "Policzyć średnią z {{n}} odczytów o sumie {{s}}.",
+    "linia_bledu": 2,
+    "poprawka": "ile = {{n}}",
+    "rodzaj": "zmienna",
+    "warianty": [
+      {
+        "s": "250",
+        "n": "2"
+      },
+      {
+        "s": "90",
+        "n": "3"
+      },
+      {
+        "s": "100",
+        "n": "4"
+      }
+    ]
   },
   {
     "id": "blad-wyjatki-02",
@@ -842,13 +1418,9 @@
     "temat": "wyjatki",
     "poziom": 3,
     "tytul": "Łapie nie ten błąd",
-    "cel": "Pominąć niepoprawny odczyt „brak” i wypisać resztę.",
-    "kod": "odczyty = [\"120\", \"brak\", \"130\"]\nfor o in odczyty:\n    try:\n        print(int(o))\n    except TypeError:\n        print(\"pomijam:\", o)",
-    "linia_bledu": 5,
-    "poprawka": "    except ValueError:",
-    "rodzaj": "wyjatek",
+    "kod": "odczyty = [{{lista}}]\nfor o in odczyty:\n    try:\n        print(int(o))\n    except TypeError:\n        print(\"pomijam:\", o)",
     "podpowiedzi": [
-      "Uruchom — jaki błąd naprawdę rzuca int(\"brak\")?",
+      "Uruchom — jaki błąd naprawdę rzuca int(\"{{= [x for x in lista if not x.isdigit()][0]}}\")?",
       "except musi łapać dokładnie ten rodzaj błędu."
     ],
     "linie": {
@@ -859,8 +1431,23 @@
       "5": "Łapie błąd TypeError.",
       "6": "Wypisuje, który odczyt pominięto."
     },
-    "wyjasnienie": "int(\"brak\") rzuca ValueError, a except łapie tylko TypeError — błąd przelatuje i program staje. Poprawka: except ValueError.",
-    "pulapka": null
+    "wyjasnienie": "int(\"{{= [x for x in lista if not x.isdigit()][0]}}\") rzuca ValueError, a except łapie tylko TypeError — błąd przelatuje i program staje. Poprawka: except ValueError.",
+    "pulapka": null,
+    "cel": "Pominąć niepoprawny odczyt i wypisać resztę.",
+    "linia_bledu": 5,
+    "poprawka": "    except ValueError:",
+    "rodzaj": "wyjatek",
+    "warianty": [
+      {
+        "lista": "\"120\", \"brak\", \"130\""
+      },
+      {
+        "lista": "\"45\", \"50\", \"b/d\""
+      },
+      {
+        "lista": "\"7\", \"?\", \"9\""
+      }
+    ]
   },
   {
     "id": "blad-zycie-01",
@@ -868,24 +1455,35 @@
     "temat": "zycie",
     "poziom": 2,
     "tytul": "Suma faktur",
-    "cel": "Zsumować wszystkie faktury.",
-    "kod": "faktury = [100, 250, 80]\nsuma = 0\nfor i in range(len(faktury) - 1):\n    suma = suma + faktury[i]\nprint(\"Suma faktur:\", suma)",
-    "linia_bledu": 3,
-    "poprawka": "for i in range(len(faktury)):",
-    "rodzaj": "zakres",
+    "kod": "faktury = [{{lista}}]\nsuma = 0\nfor i in range(len(faktury) - 1):\n    suma = suma + faktury[i]\nprint(\"Suma faktur:\", suma)",
     "podpowiedzi": [
       "Ile faktur zostało zsumowanych? Której brakuje?",
-      "len(faktury) = 3; range(3 − 1) = 0, 1."
+      "len(faktury) = {{= len(lista)}}; range({{= len(lista)}} − 1) kończy się na {{= len(lista) - 2}}."
     ],
     "linie": {
-      "1": "Lista trzech faktur.",
+      "1": "Lista faktur.",
       "2": "Suma startuje od 0.",
       "3": "Pętla po indeksach od 0 do len(faktury) − 1, bez górnej granicy.",
       "4": "Dodaje fakturę o indeksie i.",
       "5": "Wypisuje sumę."
     },
-    "wyjasnienie": "range(len(faktury) - 1) to range(2) = 0, 1 — ostatnia faktura (80) jest pominięta. range(len(faktury)) obejmuje wszystkie.",
-    "pulapka": null
+    "wyjasnienie": "range(len(faktury) - 1) pomija ostatni indeks, więc ostatnia faktura ({{= lista[-1]}}) nie jest dodana. range(len(faktury)) obejmuje wszystkie.",
+    "pulapka": null,
+    "cel": "Zsumować wszystkie faktury.",
+    "linia_bledu": 3,
+    "poprawka": "for i in range(len(faktury)):",
+    "rodzaj": "zakres",
+    "warianty": [
+      {
+        "lista": "100, 250, 80"
+      },
+      {
+        "lista": "40, 60, 20, 30"
+      },
+      {
+        "lista": "500, 120"
+      }
+    ]
   },
   {
     "id": "blad-zycie-02",
@@ -893,29 +1491,55 @@
     "temat": "zycie",
     "poziom": 3,
     "tytul": "Zaległości z API",
-    "cel": "Wypisać lokale z zaległością (saldo poniżej zera).",
-    "kod": "odp = {\n    \"lokale\": [\n        {\"nr\": 12, \"saldo\": -50},\n        {\"nr\": 14, \"saldo\": 0},\n        {\"nr\": 15, \"saldo\": -20},\n    ]\n}\nfor lokal in odp[\"lokale\"]:\n    if lokal[\"saldo\"] > 0:\n        print(\"Zaległość:\", lokal[\"nr\"])",
-    "linia_bledu": 9,
-    "poprawka": "    if lokal[\"saldo\"] < 0:",
-    "rodzaj": "warunek",
+    "kod": "odp = {\n    \"lokale\": [\n        {\"nr\": {{n1}}, \"saldo\": {{s1}}},\n        {\"nr\": {{n2}}, \"saldo\": {{s2}}},\n        {\"nr\": {{n3}}, \"saldo\": {{s3}}},\n    ]\n}\nfor lokal in odp[\"lokale\"]:\n    if lokal[\"saldo\"] > 0:\n        print(\"Zaległość:\", lokal[\"nr\"])",
     "podpowiedzi": [
-      "Uruchom — kod nic nie wypisuje. Dlaczego żaden lokal nie przechodzi warunku?",
+      "Uruchom i porównaj z oczekiwanym — które lokale są wypisywane?",
       "Zaległość = saldo UJEMNE."
     ],
     "linie": {
       "1": "Początek odpowiedzi API (słownik).",
       "2": "Pod kluczem \"lokale\" jest lista…",
-      "3": "…słowników: lokal 12, saldo −50,",
-      "4": "lokal 14, saldo 0,",
-      "5": "lokal 15, saldo −20.",
+      "3": "…słowników: lokal {{n1}}, saldo {{s1}},",
+      "4": "lokal {{n2}}, saldo {{s2}},",
+      "5": "lokal {{n3}}, saldo {{s3}}.",
       "6": "Koniec listy.",
       "7": "Koniec słownika.",
       "8": "Pętla po każdym lokalu z listy.",
       "9": "Sprawdza, czy saldo jest większe od zera.",
       "10": "Wypisuje numer lokalu."
     },
-    "wyjasnienie": "Warunek > 0 szuka dodatnich sald, a zaległość to saldo poniżej zera. Poprawka: < 0 — wtedy wypisze lokale 12 i 15.",
-    "pulapka": null
+    "wyjasnienie": "Warunek > 0 szuka dodatnich sald (nadpłat), a zaległość to saldo poniżej zera. Poprawka: < 0.",
+    "pulapka": null,
+    "cel": "Wypisać lokale z zaległością (saldo poniżej zera).",
+    "linia_bledu": 9,
+    "poprawka": "    if lokal[\"saldo\"] < 0:",
+    "rodzaj": "warunek",
+    "warianty": [
+      {
+        "n1": "12",
+        "s1": "-50",
+        "n2": "14",
+        "s2": "0",
+        "n3": "15",
+        "s3": "-20"
+      },
+      {
+        "n1": "3",
+        "s1": "40",
+        "n2": "4",
+        "s2": "-15",
+        "n3": "5",
+        "s3": "0"
+      },
+      {
+        "n1": "21",
+        "s1": "-5",
+        "n2": "22",
+        "s2": "10",
+        "n3": "23",
+        "s3": "-80"
+      }
+    ]
   },
   {
     "id": "blad-zycie-03",
@@ -923,11 +1547,7 @@
     "temat": "zycie",
     "poziom": 3,
     "tytul": "Zużycie między odczytami",
-    "cel": "Policzyć zużycie między kolejnymi odczytami licznika.",
-    "kod": "def zuzycia(odczyty):\n    wynik = []\n    for i in range(1, len(odczyty)):\n        wynik.append(odczyty[i] - odczyty[i - 1])\n        return wynik\n\nprint(zuzycia([100, 110, 125, 131]))",
-    "linia_bledu": 5,
-    "poprawka": "    return wynik",
-    "rodzaj": "wciecie",
+    "kod": "def zuzycia(odczyty):\n    wynik = []\n    for i in range(1, len(odczyty)):\n        wynik.append(odczyty[i] - odczyty[i - 1])\n        return wynik\n\nprint(zuzycia([{{lista}}]))",
     "podpowiedzi": [
       "Uruchom — ile wyników jest na liście?",
       "return kończy funkcję natychmiast. Gdzie powinien stać?"
@@ -939,10 +1559,25 @@
       "4": "Dopisuje różnicę: bieżący odczyt minus poprzedni.",
       "5": "Zwraca listę wyników — linia jest wcięta w pętli.",
       "6": "Pusta linia.",
-      "7": "Wywołuje funkcję z 4 odczytami i wypisuje wynik."
+      "7": "Wywołuje funkcję i wypisuje wynik."
     },
-    "wyjasnienie": "return jest wcięty w pętli, więc funkcja kończy się po pierwszym obrocie i zwraca [10]. Po przesunięciu return poza pętlę: [10, 15, 6].",
-    "pulapka": null
+    "wyjasnienie": "return jest wcięty w pętli, więc funkcja kończy się po pierwszym obrocie i zwraca tylko pierwszą różnicę. Po przesunięciu return poza pętlę: {{= [lista[i] - lista[i - 1] for i in range(1, len(lista))]}}.",
+    "pulapka": null,
+    "cel": "Policzyć zużycie między kolejnymi odczytami licznika.",
+    "linia_bledu": 5,
+    "poprawka": "    return wynik",
+    "rodzaj": "wciecie",
+    "warianty": [
+      {
+        "lista": "100, 110, 125, 131"
+      },
+      {
+        "lista": "50, 58, 70"
+      },
+      {
+        "lista": "200, 230, 240, 275"
+      }
+    ]
   },
   {
     "id": "blad-zycie-04",
@@ -950,27 +1585,41 @@
     "temat": "zycie",
     "poziom": 3,
     "tytul": "Kwoty z arkusza",
-    "cel": "Zsumować kwoty z arkusza (przychodzą jako tekst).",
-    "kod": "wiersze = [\n    {\"lokal\": \"A\", \"kwota\": \"120.50\"},\n    {\"lokal\": \"B\", \"kwota\": \"80.00\"},\n]\nrazem = 0\nfor w in wiersze:\n    razem = razem + w[\"kwota\"]\nprint(\"Razem:\", razem)",
-    "linia_bledu": 7,
-    "poprawka": "    razem = razem + float(w[\"kwota\"])",
-    "rodzaj": "typ",
+    "kod": "wiersze = [\n    {\"lokal\": \"A\", \"kwota\": \"{{a}}\"},\n    {\"lokal\": \"B\", \"kwota\": \"{{b}}\"},\n]\nrazem = 0\nfor w in wiersze:\n    razem = razem + w[\"kwota\"]\nprint(\"Razem:\", razem)",
     "podpowiedzi": [
       "Uruchom — jaki błąd? Jakiego typu jest kwota?",
       "Tekst z kropką zamienia się na liczbę przez float(…)."
     ],
     "linie": {
       "1": "Lista wierszy z arkusza…",
-      "2": "…lokal A, kwota \"120.50\" (tekst),",
-      "3": "lokal B, kwota \"80.00\" (tekst).",
+      "2": "…lokal A, kwota \"{{a}}\" (tekst),",
+      "3": "lokal B, kwota \"{{b}}\" (tekst).",
       "4": "Koniec listy.",
       "5": "Suma startuje od 0.",
       "6": "Pętla po wierszach.",
       "7": "Dodaje kwotę z wiersza do sumy.",
       "8": "Wypisuje sumę."
     },
-    "wyjasnienie": "Kwoty są tekstem, a 0 + \"120.50\" → TypeError. Dane z arkusza zostawiamy, a w linii 7 zamieniamy tekst na liczbę: float(w[\"kwota\"]). Wynik: 200.5.",
-    "pulapka": null
+    "wyjasnienie": "Kwoty są tekstem, a 0 + \"{{a}}\" → TypeError. Dane z arkusza zostawiamy, a w linii 7 zamieniamy tekst na liczbę: float(w[\"kwota\"]). Wynik: {{= float(a) + float(b)}}.",
+    "pulapka": null,
+    "cel": "Zsumować kwoty z arkusza (przychodzą jako tekst).",
+    "linia_bledu": 7,
+    "poprawka": "    razem = razem + float(w[\"kwota\"])",
+    "rodzaj": "typ",
+    "warianty": [
+      {
+        "a": "120.50",
+        "b": "80.00"
+      },
+      {
+        "a": "45.20",
+        "b": "10.30"
+      },
+      {
+        "a": "99.90",
+        "b": "0.10"
+      }
+    ]
   },
   {
     "id": "wyj-typy-01",
@@ -978,24 +1627,38 @@
     "temat": "typy",
     "poziom": 1,
     "tytul": "Kwota brutto",
-    "kod": "netto = 200\nvat = netto * 0.23\nbrutto = netto + vat\nprint(brutto)",
+    "kod": "netto = {{n}}\nvat = netto * {{v}}\nbrutto = netto + vat\nprint(brutto)",
     "podpowiedzi": [
-      "Co oznacza 0.23 w kontekście faktur?",
-      "Netto + 23% = …"
+      "Co oznacza {{v}} w kontekście faktur?",
+      "Netto + {{= round(v * 100)}}% = …"
     ],
     "linie": {
-      "1": "Kwota netto = 200.",
-      "2": "Liczy 23% z kwoty netto.",
+      "1": "Kwota netto = {{n}}.",
+      "2": "Liczy {{= round(v * 100)}}% z kwoty netto.",
       "3": "Dodaje tę wartość do netto.",
       "4": "Wypisuje wynik."
     },
-    "wyjasnienie": "Liczy kwotę brutto z netto 200 zł: dolicza 23% VAT i wypisuje wynik (246.0).",
+    "wyjasnienie": "Liczy kwotę brutto z netto {{n}} zł: dolicza {{= round(v * 100)}}% VAT i wypisuje wynik ({{= n + n * v}}).",
+    "pulapka": null,
     "punkty": [
-      "liczy VAT 23% od kwoty netto",
+      "liczy VAT (procent) od kwoty netto",
       "dodaje VAT do netto, czyli liczy brutto",
       "wypisuje kwotę brutto"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "n": "200",
+        "v": "0.23"
+      },
+      {
+        "n": "50",
+        "v": "0.08"
+      },
+      {
+        "n": "1000",
+        "v": "0.23"
+      }
+    ]
   },
   {
     "id": "wyj-typy-02",
@@ -1003,25 +1666,39 @@
     "temat": "typy",
     "poziom": 2,
     "tytul": "Podział kosztu",
-    "kod": "koszt = 1000\nosoby = 3\nna_osobe = koszt // osoby\nreszta = koszt % osoby\nprint(na_osobe, reszta)",
+    "kod": "koszt = {{k}}\nosoby = {{o}}\nna_osobe = koszt // osoby\nreszta = koszt % osoby\nprint(na_osobe, reszta)",
     "podpowiedzi": [
       "Co robi // a co %?",
-      "Wynik to 333 i 1."
+      "Wynik to {{= k // o}} i {{= k % o}}."
     ],
     "linie": {
-      "1": "Koszt do podziału = 1000.",
-      "2": "Liczba osób = 3.",
+      "1": "Koszt do podziału = {{k}}.",
+      "2": "Liczba osób = {{o}}.",
       "3": "Dzielenie całkowite: ile pełnych złotych na osobę.",
       "4": "Reszta z dzielenia: ile zostaje.",
       "5": "Wypisuje oba wyniki."
     },
-    "wyjasnienie": "Dzieli koszt 1000 zł między 3 osoby w pełnych złotych (po 333) i liczy, ile zostaje nierozdzielone (1). Wypisuje obie liczby.",
+    "wyjasnienie": "Dzieli koszt {{k}} zł między {{o}} osoby w pełnych złotych (po {{= k // o}}) i liczy, ile zostaje nierozdzielone ({{= k % o}}). Wypisuje obie liczby.",
+    "pulapka": null,
     "punkty": [
       "dzieli koszt między osoby w całych złotych",
       "liczy resztę, która zostaje po podziale",
       "wypisuje kwotę na osobę i resztę"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "k": "1000",
+        "o": "3"
+      },
+      {
+        "k": "500",
+        "o": "3"
+      },
+      {
+        "k": "250",
+        "o": "4"
+      }
+    ]
   },
   {
     "id": "wyj-if-01",
@@ -1029,25 +1706,36 @@
     "temat": "if",
     "poziom": 1,
     "tytul": "Zaległość",
-    "kod": "saldo = -50\nif saldo < 0:\n    print(\"Zaległość:\", -saldo)\nelse:\n    print(\"Rozliczone\")",
+    "kod": "saldo = {{s}}\nif saldo < 0:\n    print(\"Zaległość:\", -saldo)\nelse:\n    print(\"Rozliczone\")",
     "podpowiedzi": [
       "Co oznacza ujemne saldo?",
-      "-saldo zamienia −50 na 50."
+      "-saldo zamienia liczbę ujemną na dodatnią."
     ],
     "linie": {
-      "1": "Saldo lokalu = −50.",
+      "1": "Saldo lokalu = {{s}}.",
       "2": "Sprawdza, czy saldo jest ujemne.",
-      "3": "Wypisuje kwotę zaległości jako liczbę dodatnią (minus razy minus).",
+      "3": "Wypisuje kwotę zaległości jako liczbę dodatnią (minus przed liczbą ujemną daje plus).",
       "4": "W przeciwnym razie…",
       "5": "…wypisuje „Rozliczone”."
     },
-    "wyjasnienie": "Sprawdza saldo lokalu: jeśli jest ujemne, wypisuje kwotę zaległości jako liczbę dodatnią (50), a jeśli nie — „Rozliczone”.",
+    "wyjasnienie": "Sprawdza saldo lokalu: jeśli jest ujemne, wypisuje kwotę zaległości jako liczbę dodatnią, a jeśli nie — „Rozliczone”. Tu: {{= 'Zaległość: ' + str(-s) if s < 0 else 'Rozliczone'}}.",
+    "pulapka": null,
     "punkty": [
       "sprawdza, czy saldo jest ujemne",
       "przy ujemnym saldzie wypisuje kwotę zaległości",
       "w przeciwnym razie wypisuje, że jest rozliczone"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "s": "-50"
+      },
+      {
+        "s": "20"
+      },
+      {
+        "s": "-125"
+      }
+    ]
   },
   {
     "id": "wyj-if-02",
@@ -1055,26 +1743,40 @@
     "temat": "if",
     "poziom": 2,
     "tytul": "Podejrzany odczyt",
-    "kod": "zuzycie = 130\nsrednia = 100\nif zuzycie > srednia * 1.2:\n    print(\"Sprawdź odczyt\")\nelse:\n    print(\"OK\")",
+    "kod": "zuzycie = {{z}}\nsrednia = {{s}}\nif zuzycie > srednia * 1.2:\n    print(\"Sprawdź odczyt\")\nelse:\n    print(\"OK\")",
     "podpowiedzi": [
       "Co oznacza mnożenie przez 1.2?",
-      "130 > 120?"
+      "{{z}} > {{= s * 1.2}}?"
     ],
     "linie": {
-      "1": "Bieżące zużycie = 130.",
-      "2": "Średnie zużycie = 100.",
+      "1": "Bieżące zużycie = {{z}}.",
+      "2": "Średnie zużycie = {{s}}.",
       "3": "Sprawdza, czy zużycie przekracza średnią × 1.2 (czyli o ponad 20%).",
       "4": "Gdy tak — ostrzeżenie.",
       "5": "W przeciwnym razie…",
       "6": "…„OK”."
     },
-    "wyjasnienie": "Porównuje zużycie ze średnią: jeśli jest wyższe o ponad 20%, wypisuje ostrzeżenie „Sprawdź odczyt”, inaczej „OK”. Tu 130 > 120, więc ostrzeżenie.",
+    "wyjasnienie": "Porównuje zużycie ze średnią: jeśli jest wyższe o ponad 20%, wypisuje ostrzeżenie „Sprawdź odczyt”, inaczej „OK”. Tu {{z}} {{= '>' if z > s * 1.2 else '≤'}} {{= s * 1.2}}, więc {{= '„Sprawdź odczyt”' if z > s * 1.2 else '„OK”'}}.",
+    "pulapka": null,
     "punkty": [
       "porównuje zużycie ze średnią",
       "ostrzega, gdy zużycie jest o ponad 20% wyższe",
       "w innym przypadku wypisuje OK"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "z": "130",
+        "s": "100"
+      },
+      {
+        "z": "110",
+        "s": "100"
+      },
+      {
+        "z": "70",
+        "s": "50"
+      }
+    ]
   },
   {
     "id": "wyj-petle-01",
@@ -1082,7 +1784,7 @@
     "temat": "petle",
     "poziom": 1,
     "tytul": "Rachunki dla lokali",
-    "kod": "for lokal in [12, 14, 15]:\n    print(\"Wyślij rachunek do lokalu\", lokal)",
+    "kod": "for lokal in [{{lista}}]:\n    print(\"Wyślij rachunek do lokalu\", lokal)",
     "podpowiedzi": [
       "Ile razy wykona się linia 2?",
       "Każdy lokal dostaje swój komunikat."
@@ -1091,12 +1793,23 @@
       "1": "Pętla po numerach lokali.",
       "2": "Dla każdego wypisuje komunikat z numerem."
     },
-    "wyjasnienie": "Przechodzi po liście lokali (12, 14, 15) i dla każdego wypisuje komunikat o wysłaniu rachunku.",
+    "wyjasnienie": "Przechodzi po liście lokali ({{= ', '.join(str(x) for x in lista)}}) i dla każdego wypisuje komunikat o wysłaniu rachunku.",
+    "pulapka": null,
     "punkty": [
       "przechodzi po kolei po liście lokali",
       "dla każdego lokalu wypisuje komunikat o rachunku"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "lista": "12, 14, 15"
+      },
+      {
+        "lista": "3, 7"
+      },
+      {
+        "lista": "21, 22, 23, 24"
+      }
+    ]
   },
   {
     "id": "wyj-petle-02",
@@ -1104,7 +1817,7 @@
     "temat": "petle",
     "poziom": 2,
     "tytul": "Brakujące odczyty",
-    "kod": "odczyty = [120, 0, 135, 0, 150]\nbraki = 0\nfor o in odczyty:\n    if o == 0:\n        braki = braki + 1\nprint(\"Braki:\", braki)",
+    "kod": "odczyty = [{{lista}}]\nbraki = 0\nfor o in odczyty:\n    if o == 0:\n        braki = braki + 1\nprint(\"Braki:\", braki)",
     "podpowiedzi": [
       "Co jest zliczane w zmiennej braki?",
       "Kiedy braki rośnie o 1?"
@@ -1117,13 +1830,24 @@
       "5": "Jeśli tak — zwiększa licznik o 1.",
       "6": "Po pętli wypisuje liczbę braków."
     },
-    "wyjasnienie": "Liczy, ile odczytów na liście ma wartość 0 (czyli ile brakuje), i wypisuje tę liczbę (Braki: 2).",
+    "wyjasnienie": "Liczy, ile odczytów na liście ma wartość 0 (czyli ile brakuje), i wypisuje tę liczbę (Braki: {{= list(lista).count(0)}}).",
+    "pulapka": null,
     "punkty": [
       "przechodzi po wszystkich odczytach",
       "liczy odczyty równe 0 (brakujące)",
       "wypisuje liczbę braków"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "lista": "120, 0, 135, 0, 150"
+      },
+      {
+        "lista": "0, 40, 42"
+      },
+      {
+        "lista": "7, 8, 0, 0, 0"
+      }
+    ]
   },
   {
     "id": "wyj-listy-01",
@@ -1131,23 +1855,37 @@
     "temat": "listy",
     "poziom": 2,
     "tytul": "Nowa faktura",
-    "kod": "faktury = [300, 120, 450]\nfaktury.append(80)\nprint(len(faktury), faktury[-1])",
+    "kod": "faktury = [{{lista}}]\nfaktury.append({{x}})\nprint(len(faktury), faktury[-1])",
     "podpowiedzi": [
       "Co robi append?",
       "[-1] to ostatni element."
     ],
     "linie": {
       "1": "Lista kwot faktur.",
-      "2": "Dodaje fakturę 80 na koniec listy.",
+      "2": "Dodaje fakturę {{x}} na koniec listy.",
       "3": "Wypisuje liczbę faktur i ostatnią fakturę."
     },
-    "wyjasnienie": "Dopisuje nową fakturę (80) na koniec listy, a potem wypisuje, ile jest faktur (4) i jaka jest ostatnia (80).",
+    "wyjasnienie": "Dopisuje nową fakturę ({{x}}) na koniec listy, a potem wypisuje, ile jest faktur ({{= len(lista) + 1}}) i jaka jest ostatnia ({{x}}).",
+    "pulapka": null,
     "punkty": [
       "dodaje nową fakturę na koniec listy",
       "wypisuje liczbę faktur",
       "wypisuje ostatnią (dodaną) fakturę"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "lista": "300, 120, 450",
+        "x": "80"
+      },
+      {
+        "lista": "50, 60",
+        "x": "999"
+      },
+      {
+        "lista": "10, 20, 30, 40",
+        "x": "5"
+      }
+    ]
   },
   {
     "id": "wyj-listy-02",
@@ -1155,7 +1893,7 @@
     "temat": "listy",
     "poziom": 3,
     "tytul": "Duże kwoty",
-    "kod": "kwoty = [120, 80, 300, 45]\nduze = []\nfor k in kwoty:\n    if k >= 100:\n        duze.append(k)\nprint(duze)",
+    "kod": "kwoty = [{{lista}}]\nduze = []\nfor k in kwoty:\n    if k >= {{p}}:\n        duze.append(k)\nprint(duze)",
     "podpowiedzi": [
       "Które kwoty trafiają do listy duze?",
       "To tzw. filtrowanie listy."
@@ -1164,17 +1902,31 @@
       "1": "Lista kwot.",
       "2": "Pusta lista na wyniki.",
       "3": "Pętla po kwotach.",
-      "4": "Sprawdza, czy kwota to co najmniej 100.",
+      "4": "Sprawdza, czy kwota to co najmniej {{p}}.",
       "5": "Jeśli tak — dodaje ją do listy duze.",
       "6": "Wypisuje listę duze."
     },
-    "wyjasnienie": "Wybiera z listy kwoty równe lub większe od 100 i zbiera je w nowej liście, którą wypisuje ([120, 300]).",
+    "wyjasnienie": "Wybiera z listy kwoty równe lub większe od {{p}} i zbiera je w nowej liście, którą wypisuje ({{= [k for k in lista if k >= p]}}).",
+    "pulapka": null,
     "punkty": [
       "przechodzi po wszystkich kwotach",
-      "wybiera kwoty od 100 w górę do nowej listy",
+      "wybiera kwoty od progu w górę do nowej listy",
       "wypisuje listę wybranych kwot"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "lista": "120, 80, 300, 45",
+        "p": "100"
+      },
+      {
+        "lista": "5, 50, 500",
+        "p": "50"
+      },
+      {
+        "lista": "20, 35, 10, 40",
+        "p": "30"
+      }
+    ]
   },
   {
     "id": "wyj-slowniki-01",
@@ -1182,7 +1934,7 @@
     "temat": "slowniki",
     "poziom": 2,
     "tytul": "Telefon najemcy",
-    "kod": "najemca = {\"imie\": \"Anna\", \"lokal\": 12}\nnajemca[\"telefon\"] = \"600100200\"\nprint(najemca[\"imie\"], najemca[\"telefon\"])",
+    "kod": "najemca = {\"imie\": \"{{imie}}\", \"lokal\": {{l}}}\nnajemca[\"telefon\"] = \"{{t}}\"\nprint(najemca[\"imie\"], najemca[\"telefon\"])",
     "podpowiedzi": [
       "Czy klucz „telefon” istniał wcześniej?",
       "Przypisanie do nowego klucza go dodaje."
@@ -1192,12 +1944,29 @@
       "2": "Dodaje nowy klucz „telefon” z numerem.",
       "3": "Wypisuje imię i telefon."
     },
-    "wyjasnienie": "Dopisuje do danych najemcy numer telefonu (nowy klucz w słowniku), a potem wypisuje imię i telefon.",
+    "wyjasnienie": "Dopisuje do danych najemcy numer telefonu (nowy klucz w słowniku), a potem wypisuje imię i telefon ({{imie}} {{t}}).",
+    "pulapka": null,
     "punkty": [
       "dodaje numer telefonu do danych najemcy",
       "wypisuje imię i telefon najemcy"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "imie": "Anna",
+        "l": "12",
+        "t": "600100200"
+      },
+      {
+        "imie": "Jan",
+        "l": "3",
+        "t": "511222333"
+      },
+      {
+        "imie": "Ola",
+        "l": "8",
+        "t": "700800900"
+      }
+    ]
   },
   {
     "id": "wyj-slowniki-02",
@@ -1205,10 +1974,10 @@
     "temat": "slowniki",
     "poziom": 3,
     "tytul": "Koszt mediów",
-    "kod": "stawki = {\"woda\": 12.5, \"gaz\": 3.2}\nzuzycie = {\"woda\": 4, \"gaz\": 30}\nsuma = 0\nfor medium in stawki:\n    suma = suma + stawki[medium] * zuzycie[medium]\nprint(suma)",
+    "kod": "stawki = {\"woda\": {{sw}}, \"gaz\": {{sg}}}\nzuzycie = {\"woda\": {{zw}}, \"gaz\": {{zg}}}\nsuma = 0\nfor medium in stawki:\n    suma = suma + stawki[medium] * zuzycie[medium]\nprint(suma)",
     "podpowiedzi": [
       "Pętla po słowniku daje jego klucze: \"woda\", \"gaz\".",
-      "12.5 × 4 + 3.2 × 30."
+      "{{sw}} × {{zw}} + {{sg}} × {{zg}}."
     ],
     "linie": {
       "1": "Stawki za jednostkę dla każdego medium.",
@@ -1218,13 +1987,33 @@
       "5": "Dodaje stawkę × zużycie danego medium.",
       "6": "Wypisuje łączny koszt."
     },
-    "wyjasnienie": "Dla każdego medium mnoży stawkę przez zużycie i sumuje koszty, a na końcu wypisuje łączny koszt mediów (146.0).",
+    "wyjasnienie": "Dla każdego medium mnoży stawkę przez zużycie i sumuje koszty, a na końcu wypisuje łączny koszt mediów ({{= sw * zw + sg * zg}}).",
+    "pulapka": null,
     "punkty": [
       "dla każdego medium mnoży stawkę przez zużycie",
       "sumuje koszty wszystkich mediów",
       "wypisuje łączny koszt"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "sw": "12.5",
+        "sg": "3.2",
+        "zw": "4",
+        "zg": "30"
+      },
+      {
+        "sw": "10",
+        "sg": "2",
+        "zw": "6",
+        "zg": "50"
+      },
+      {
+        "sw": "15",
+        "sg": "4",
+        "zw": "2",
+        "zg": "10"
+      }
+    ]
   },
   {
     "id": "wyj-funkcje-01",
@@ -1232,25 +2021,39 @@
     "temat": "funkcje",
     "poziom": 2,
     "tytul": "Brutto z różnym VAT",
-    "kod": "def brutto(netto, vat=0.23):\n    return netto * (1 + vat)\n\nprint(brutto(100))\nprint(brutto(100, 0.08))",
+    "kod": "def brutto(netto, vat=0.23):\n    return netto * (1 + vat)\n\nprint(brutto({{n}}))\nprint(brutto({{n}}, {{v2}}))",
     "podpowiedzi": [
       "Co się dzieje, gdy nie podamy drugiego argumentu?",
-      "Wyniki: 123.0 i 108.0."
+      "Pierwsze wywołanie używa 23%, drugie {{= round(v2 * 100)}}%."
     ],
     "linie": {
       "1": "Funkcja z argumentami netto i vat; vat ma wartość domyślną 0.23, używaną, gdy go nie podamy.",
       "2": "Zwraca netto powiększone o VAT.",
       "3": "Pusta linia.",
       "4": "Wywołanie bez podania VAT — użyje 23%.",
-      "5": "Wywołanie z VAT 8%."
+      "5": "Wywołanie z VAT {{= round(v2 * 100)}}%."
     },
-    "wyjasnienie": "Definiuje funkcję liczącą brutto z netto i stawki VAT (domyślnie 23%). Wypisuje brutto dla 100 zł przy 23% (123.0) i przy 8% (108.0).",
+    "wyjasnienie": "Definiuje funkcję liczącą brutto z netto i stawki VAT (domyślnie 23%). Wypisuje brutto dla {{n}} zł przy 23% i przy {{= round(v2 * 100)}}%.",
+    "pulapka": null,
     "punkty": [
       "funkcja liczy kwotę brutto z netto i stawki VAT",
       "domyślna stawka to 23%",
-      "wypisuje wyniki dla dwóch stawek: 23% i 8%"
+      "wypisuje wyniki dla dwóch stawek"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "n": "100",
+        "v2": "0.08"
+      },
+      {
+        "n": "200",
+        "v2": "0.05"
+      },
+      {
+        "n": "50",
+        "v2": "0.08"
+      }
+    ]
   },
   {
     "id": "wyj-funkcje-02",
@@ -1258,7 +2061,7 @@
     "temat": "funkcje",
     "poziom": 3,
     "tytul": "Lista zaległości",
-    "kod": "def zaleglosci(salda):\n    wynik = []\n    for nr in salda:\n        if salda[nr] < 0:\n            wynik.append(nr)\n    return wynik\n\nprint(zaleglosci({\"12\": -50, \"14\": 0}))",
+    "kod": "def zaleglosci(salda):\n    wynik = []\n    for nr in salda:\n        if salda[nr] < 0:\n            wynik.append(nr)\n    return wynik\n\nprint(zaleglosci({\"{{n1}}\": {{s1}}, \"{{n2}}\": {{s2}}}))",
     "podpowiedzi": [
       "Co jest w słowniku salda: klucz i wartość?",
       "Funkcja zwraca numery lokali, nie kwoty."
@@ -1273,13 +2076,33 @@
       "7": "Pusta linia.",
       "8": "Wywołuje funkcję dla dwóch lokali i wypisuje wynik."
     },
-    "wyjasnienie": "Funkcja przyjmuje salda lokali i zwraca listę numerów lokali z ujemnym saldem (zaległością). Tu wypisuje ['12'].",
+    "wyjasnienie": "Funkcja przyjmuje salda lokali i zwraca listę numerów lokali z ujemnym saldem (zaległością). Tu wypisuje {{= [n for n, s in ((str(n1), s1), (str(n2), s2)) if s < 0]}}.",
+    "pulapka": null,
     "punkty": [
       "przyjmuje salda lokali (numer → saldo)",
       "wybiera lokale z ujemnym saldem",
       "zwraca listę numerów tych lokali"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "n1": "12",
+        "s1": "-50",
+        "n2": "14",
+        "s2": "0"
+      },
+      {
+        "n1": "3",
+        "s1": "10",
+        "n2": "4",
+        "s2": "-5"
+      },
+      {
+        "n1": "7",
+        "s1": "-1",
+        "n2": "8",
+        "s2": "-2"
+      }
+    ]
   },
   {
     "id": "wyj-wyjatki-01",
@@ -1287,26 +2110,37 @@
     "temat": "wyjatki",
     "poziom": 2,
     "tytul": "Przecinek zamiast kropki",
-    "kod": "tekst = \"12,5\"\ntry:\n    wartosc = float(tekst)\nexcept ValueError:\n    wartosc = float(tekst.replace(\",\", \".\"))\nprint(wartosc)",
+    "kod": "tekst = \"{{txt}}\"\ntry:\n    wartosc = float(tekst)\nexcept ValueError:\n    wartosc = float(tekst.replace(\",\", \".\"))\nprint(wartosc)",
     "podpowiedzi": [
-      "Dlaczego float(\"12,5\") się nie uda?",
+      "Czy float(\"{{txt}}\") się uda? Czy jest tam przecinek?",
       "replace(\",\", \".\") zamienia przecinek na kropkę."
     ],
     "linie": {
-      "1": "Liczba zapisana jako tekst, z przecinkiem.",
+      "1": "Liczba zapisana jako tekst.",
       "2": "Spróbuj…",
       "3": "…zamienić tekst na liczbę.",
       "4": "Gdy się nie uda (zły format)…",
       "5": "…zamień przecinek na kropkę (replace) i spróbuj jeszcze raz.",
       "6": "Wypisuje liczbę."
     },
-    "wyjasnienie": "Zamienia tekst na liczbę. Jeśli się nie da, bo jest przecinek zamiast kropki (polski zapis), podmienia przecinek na kropkę i próbuje jeszcze raz. Wypisuje 12.5.",
+    "wyjasnienie": "Zamienia tekst na liczbę. Jeśli się nie da, bo jest przecinek zamiast kropki (polski zapis), podmienia przecinek na kropkę i próbuje jeszcze raz. Tu „{{txt}}” → {{= float(txt.replace(',', '.'))}}.",
+    "pulapka": null,
     "punkty": [
       "zamienia tekst na liczbę",
       "obsługuje polski zapis z przecinkiem (zamienia go na kropkę)",
       "wypisuje liczbę"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "txt": "12,5"
+      },
+      {
+        "txt": "7.25"
+      },
+      {
+        "txt": "100,10"
+      }
+    ]
   },
   {
     "id": "wyj-wyjatki-02",
@@ -1314,7 +2148,7 @@
     "temat": "wyjatki",
     "poziom": 3,
     "tytul": "Brak danych",
-    "kod": "dane = {\"woda\": 120, \"gaz\": 80}\nfor klucz in [\"woda\", \"prad\", \"gaz\"]:\n    try:\n        print(klucz, dane[klucz])\n    except KeyError:\n        print(klucz, \"brak danych\")",
+    "kod": "dane = {\"woda\": {{w}}, \"gaz\": {{g}}}\nfor klucz in [\"woda\", \"{{brak}}\", \"gaz\"]:\n    try:\n        print(klucz, dane[klucz])\n    except KeyError:\n        print(klucz, \"brak danych\")",
     "podpowiedzi": [
       "Którego medium nie ma w słowniku?",
       "except KeyError chroni przed przerwaniem pętli."
@@ -1327,13 +2161,30 @@
       "5": "Gdy brak klucza w słowniku…",
       "6": "…wypisz „brak danych” zamiast przerywać program."
     },
-    "wyjasnienie": "Wypisuje odczyty kolejnych mediów. Gdy dla któregoś (prąd) nie ma danych, zamiast błędu wypisuje „brak danych” i działa dalej.",
+    "wyjasnienie": "Wypisuje odczyty kolejnych mediów. Gdy dla któregoś ({{brak}}) nie ma danych, zamiast błędu wypisuje „brak danych” i działa dalej.",
+    "pulapka": null,
     "punkty": [
       "wypisuje odczyt dla każdego medium z listy",
       "gdy brakuje danych, wypisuje „brak danych”",
       "program nie przerywa się przy brakującym kluczu"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "w": "120",
+        "g": "80",
+        "brak": "prad"
+      },
+      {
+        "w": "15",
+        "g": "300",
+        "brak": "cieplo"
+      },
+      {
+        "w": "42",
+        "g": "7",
+        "brak": "smieci"
+      }
+    ]
   },
   {
     "id": "wyj-zycie-01",
@@ -1341,7 +2192,7 @@
     "temat": "zycie",
     "poziom": 3,
     "tytul": "Zużycie między odczytami",
-    "kod": "def zuzycia(odczyty):\n    wynik = []\n    for i in range(1, len(odczyty)):\n        wynik.append(odczyty[i] - odczyty[i - 1])\n    return wynik\n\nprint(zuzycia([100, 110, 125, 131]))",
+    "kod": "def zuzycia(odczyty):\n    wynik = []\n    for i in range(1, len(odczyty)):\n        wynik.append(odczyty[i] - odczyty[i - 1])\n    return wynik\n\nprint(zuzycia([{{lista}}]))",
     "podpowiedzi": [
       "Co oznacza różnica dwóch kolejnych odczytów licznika?",
       "Dlaczego pętla startuje od 1?"
@@ -1353,15 +2204,26 @@
       "4": "Dopisuje różnicę: bieżący odczyt minus poprzedni.",
       "5": "Po pętli zwraca listę różnic.",
       "6": "Pusta linia.",
-      "7": "Wywołuje funkcję dla 4 odczytów i wypisuje wynik."
+      "7": "Wywołuje funkcję dla odczytów i wypisuje wynik."
     },
-    "wyjasnienie": "Funkcja liczy zużycie w kolejnych okresach jako różnice między kolejnymi odczytami licznika i zwraca je jako listę. Tu wypisuje [10, 15, 6].",
+    "wyjasnienie": "Funkcja liczy zużycie w kolejnych okresach jako różnice między kolejnymi odczytami licznika i zwraca je jako listę. Tu wypisuje {{= [lista[i] - lista[i - 1] for i in range(1, len(lista))]}}.",
+    "pulapka": null,
     "punkty": [
       "liczy różnice między kolejnymi odczytami licznika",
       "czyli zużycie w każdym okresie",
       "zwraca listę tych zużyć"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "lista": "100, 110, 125, 131"
+      },
+      {
+        "lista": "50, 58, 70"
+      },
+      {
+        "lista": "200, 230, 240, 275"
+      }
+    ]
   },
   {
     "id": "wyj-zycie-02",
@@ -1369,15 +2231,15 @@
     "temat": "zycie",
     "poziom": 3,
     "tytul": "Do odzyskania",
-    "kod": "odp = {\"lokale\": [\n    {\"nr\": 12, \"saldo\": -50},\n    {\"nr\": 14, \"saldo\": 0},\n]}\nrazem = 0\nfor l in odp[\"lokale\"]:\n    if l[\"saldo\"] < 0:\n        razem = razem - l[\"saldo\"]\nprint(\"Do odzyskania:\", razem)",
+    "kod": "odp = {\"lokale\": [\n    {\"nr\": {{n1}}, \"saldo\": {{s1}}},\n    {\"nr\": {{n2}}, \"saldo\": {{s2}}},\n]}\nrazem = 0\nfor l in odp[\"lokale\"]:\n    if l[\"saldo\"] < 0:\n        razem = razem - l[\"saldo\"]\nprint(\"Do odzyskania:\", razem)",
     "podpowiedzi": [
       "Dlaczego razem - saldo, a nie razem + saldo?",
       "Minus razy minus daje plus."
     ],
     "linie": {
       "1": "Początek odpowiedzi API: lista lokali…",
-      "2": "…lokal 12 z saldem −50,",
-      "3": "…lokal 14 z saldem 0.",
+      "2": "…lokal {{n1}} z saldem {{s1}},",
+      "3": "…lokal {{n2}} z saldem {{s2}}.",
       "4": "Koniec danych.",
       "5": "Suma startuje od 0.",
       "6": "Pętla po lokalach z odpowiedzi.",
@@ -1385,12 +2247,480 @@
       "8": "Odejmuje ujemne saldo, czyli dodaje kwotę zaległości.",
       "9": "Wypisuje łączną kwotę."
     },
-    "wyjasnienie": "Przechodzi po lokalach z odpowiedzi API i sumuje zaległości (ujemne salda) jako kwotę dodatnią. Wypisuje łączną kwotę do odzyskania (50).",
+    "wyjasnienie": "Przechodzi po lokalach z odpowiedzi API i sumuje zaległości (ujemne salda) jako kwotę dodatnią. Wypisuje łączną kwotę do odzyskania ({{= -sum(s for s in (s1, s2) if s < 0)}}).",
+    "pulapka": null,
     "punkty": [
       "przechodzi po lokalach z odpowiedzi API",
       "sumuje tylko ujemne salda (zaległości)",
       "wypisuje łączną kwotę do odzyskania"
     ],
-    "pulapka": null
+    "warianty": [
+      {
+        "n1": "12",
+        "s1": "-50",
+        "n2": "14",
+        "s2": "0"
+      },
+      {
+        "n1": "3",
+        "s1": "-20",
+        "n2": "4",
+        "s2": "-30"
+      },
+      {
+        "n1": "8",
+        "s1": "15",
+        "n2": "9",
+        "s2": "-60"
+      }
+    ]
+  },
+  {
+    "id": "sl-typy-01",
+    "typ": "sledz",
+    "temat": "typy",
+    "poziom": 2,
+    "tytul": "Zamiana wartości",
+    "kod": "a = {{a}}\nb = {{b}}\na = a + b\nb = a - b",
+    "podpowiedzi": [
+      "W linii 4 a ma już wartość z linii 3.",
+      "Każda linia korzysta z aktualnych wartości."
+    ],
+    "linie": {
+      "1": "a = {{a}}.",
+      "2": "b = {{b}}.",
+      "3": "Nowe a = stare a + b.",
+      "4": "Nowe b = (już nowe!) a − b."
+    },
+    "wyjasnienie": "Linia 3: a = {{a}} + {{b}} = {{= a + b}}. Linia 4 używa NOWEGO a: b = {{= a + b}} − {{b}} = {{a}}. Kolejność linii ma znaczenie.",
+    "pulapka": null,
+    "sledz": [
+      "a",
+      "b"
+    ],
+    "warianty": [
+      {
+        "a": "5",
+        "b": "3"
+      },
+      {
+        "a": "10",
+        "b": "4"
+      },
+      {
+        "a": "2",
+        "b": "7"
+      }
+    ]
+  },
+  {
+    "id": "sl-if-01",
+    "typ": "sledz",
+    "temat": "if",
+    "poziom": 2,
+    "tytul": "Status salda",
+    "kod": "saldo = {{s}}\nstatus = \"ok\"\nif saldo < 0:\n    status = \"zaległość\"\n    saldo = 0",
+    "podpowiedzi": [
+      "Czy linie 4–5 w ogóle się wykonają?",
+      "Wcięte linie działają tylko przy prawdziwym warunku."
+    ],
+    "linie": {
+      "1": "Saldo lokalu.",
+      "2": "Domyślny status.",
+      "3": "Czy saldo jest ujemne?",
+      "4": "Jeśli tak — zmiana statusu…",
+      "5": "…i wyzerowanie salda."
+    },
+    "wyjasnienie": "{{= 'Saldo ' + str(s) + ' jest ujemne, więc wykonują się linie 4–5: status = \"zaległość\", saldo = 0.' if s < 0 else 'Saldo ' + str(s) + ' nie jest ujemne — linie 4–5 są pomijane, zmienne zostają bez zmian.'}}",
+    "pulapka": null,
+    "sledz": [
+      "saldo",
+      "status"
+    ],
+    "warianty": [
+      {
+        "s": "-50"
+      },
+      {
+        "s": "30"
+      },
+      {
+        "s": "-5"
+      }
+    ]
+  },
+  {
+    "id": "sl-petle-01",
+    "typ": "sledz",
+    "temat": "petle",
+    "poziom": 1,
+    "tytul": "Suma w pętli",
+    "kod": "odczyty = [{{lista}}]\nsuma = 0\nfor o in odczyty:\n    suma = suma + o\nprint(suma)",
+    "podpowiedzi": [
+      "Najpierw zmienia się o (linia 3), potem suma (linia 4).",
+      "Suma po każdym obrocie: poprzednia suma + o."
+    ],
+    "linie": {
+      "1": "Lista odczytów.",
+      "2": "Suma startuje od 0.",
+      "3": "W każdym obrocie o dostaje kolejny odczyt.",
+      "4": "Dodaje o do sumy.",
+      "5": "Wypisuje wynik po pętli."
+    },
+    "wyjasnienie": "o przyjmuje kolejno {{= ', '.join(str(x) for x in lista)}}, a suma rośnie: {{= ', '.join(str(sum(lista[:i + 1])) for i in range(len(lista)))}}.",
+    "pulapka": null,
+    "sledz": [
+      "o",
+      "suma"
+    ],
+    "warianty": [
+      {
+        "lista": "10, 20, 30"
+      },
+      {
+        "lista": "5, 7, 9"
+      },
+      {
+        "lista": "100, 1, 10"
+      }
+    ]
+  },
+  {
+    "id": "sl-petle-02",
+    "typ": "sledz",
+    "temat": "petle",
+    "poziom": 2,
+    "tytul": "Licznik z range",
+    "kod": "licznik = 0\nfor i in range(1, {{n}}):\n    licznik = licznik + i",
+    "podpowiedzi": [
+      "range(1, {{n}}) kończy się na {{= n - 1}}.",
+      "licznik po każdym obrocie = poprzedni + i."
+    ],
+    "linie": {
+      "1": "Licznik startuje od 0.",
+      "2": "i przyjmuje liczby od 1 do {{= n - 1}}.",
+      "3": "Dodaje i do licznika."
+    },
+    "wyjasnienie": "i = {{= ', '.join(str(i) for i in range(1, n))}}; licznik rośnie: {{= ', '.join(str(sum(range(1, i + 1))) for i in range(1, n))}}.",
+    "pulapka": null,
+    "sledz": [
+      "i",
+      "licznik"
+    ],
+    "warianty": [
+      {
+        "n": "4"
+      },
+      {
+        "n": "3"
+      },
+      {
+        "n": "5"
+      }
+    ]
+  },
+  {
+    "id": "sl-listy-01",
+    "typ": "sledz",
+    "temat": "listy",
+    "poziom": 2,
+    "tytul": "Filtrowanie",
+    "kod": "lista = []\nfor x in [{{lista}}]:\n    if x > {{p}}:\n        lista.append(x)",
+    "podpowiedzi": [
+      "Lista zmienia się tylko, gdy warunek jest prawdziwy.",
+      "Wartość listy wpisz w nawiasach kwadratowych, np. [5, 8]."
+    ],
+    "linie": {
+      "1": "Pusta lista.",
+      "2": "x przyjmuje kolejne wartości.",
+      "3": "Czy x jest większe od {{p}}?",
+      "4": "Jeśli tak — dopisuje x do listy."
+    },
+    "wyjasnienie": "Do listy trafiają tylko wartości większe od {{p}}: {{= [x for x in lista if x > p]}}.",
+    "pulapka": null,
+    "sledz": [
+      "x",
+      "lista"
+    ],
+    "warianty": [
+      {
+        "lista": "3, 8, 1, 9",
+        "p": "5"
+      },
+      {
+        "lista": "10, 20, 30",
+        "p": "15"
+      },
+      {
+        "lista": "7, 2, 6",
+        "p": "4"
+      }
+    ]
+  },
+  {
+    "id": "sl-listy-02",
+    "typ": "sledz",
+    "temat": "listy",
+    "poziom": 3,
+    "tytul": "Dwie nazwy, jedna lista",
+    "kod": "a = [{{lista}}]\nb = a\nb.append({{x}})",
+    "podpowiedzi": [
+      "Czy po linii 3 zmienia się tylko b?",
+      "a i b wskazują tę samą listę."
+    ],
+    "linie": {
+      "1": "Lista a.",
+      "2": "b to druga nazwa TEJ SAMEJ listy.",
+      "3": "Dopisuje {{x}} — przez b, ale lista jest jedna."
+    },
+    "wyjasnienie": "Po linii 3 obie nazwy pokazują {{= list(lista) + [x]}} — bo to jedna lista.",
+    "pulapka": null,
+    "sledz": [
+      "a",
+      "b"
+    ],
+    "warianty": [
+      {
+        "lista": "1, 2",
+        "x": "3"
+      },
+      {
+        "lista": "10, 11",
+        "x": "20"
+      },
+      {
+        "lista": "5, 6, 7",
+        "x": "8"
+      }
+    ]
+  },
+  {
+    "id": "sl-slowniki-01",
+    "typ": "sledz",
+    "temat": "slowniki",
+    "poziom": 2,
+    "tytul": "Stan liczników",
+    "kod": "stan = {\"woda\": {{w}}}\nstan[\"gaz\"] = {{g}}\nstan[\"woda\"] = stan[\"woda\"] + {{d}}",
+    "podpowiedzi": [
+      "Słownik wpisz w nawiasach klamrowych, np. {'woda': 1}.",
+      "Kolejność kluczy: w kolejności dodania."
+    ],
+    "linie": {
+      "1": "Słownik z jednym kluczem.",
+      "2": "Dodaje klucz \"gaz\".",
+      "3": "Zwiększa wartość pod \"woda\" o {{d}}."
+    },
+    "wyjasnienie": "Po linii 2: {{= {'woda': w, 'gaz': g} }}. Po linii 3: {{= {'woda': w + d, 'gaz': g} }}.",
+    "pulapka": null,
+    "sledz": [
+      "stan"
+    ],
+    "warianty": [
+      {
+        "w": "100",
+        "g": "40",
+        "d": "5"
+      },
+      {
+        "w": "7",
+        "g": "3",
+        "d": "10"
+      },
+      {
+        "w": "50",
+        "g": "50",
+        "d": "1"
+      }
+    ]
+  },
+  {
+    "id": "sl-slowniki-02",
+    "typ": "sledz",
+    "temat": "slowniki",
+    "poziom": 3,
+    "tytul": "Zliczanie",
+    "kod": "ile = {}\nfor m in [{{lista}}]:\n    ile[m] = ile.get(m, 0) + 1",
+    "podpowiedzi": [
+      "get(m, 0) zwraca 0 przy pierwszym wystąpieniu.",
+      "Teksty w słowniku pisz w cudzysłowach, np. {'woda': 2}."
+    ],
+    "linie": {
+      "1": "Pusty słownik na liczniki.",
+      "2": "m przyjmuje kolejne nazwy.",
+      "3": "Zwiększa licznik dla m (get daje 0, gdy klucza jeszcze nie ma)."
+    },
+    "wyjasnienie": "Słownik zlicza, ile razy wystąpiło każde medium. Na końcu: {{= {m: list(lista).count(m) for m in dict.fromkeys(lista)} }}.",
+    "pulapka": null,
+    "sledz": [
+      "m",
+      "ile"
+    ],
+    "warianty": [
+      {
+        "lista": "\"woda\", \"gaz\", \"woda\""
+      },
+      {
+        "lista": "\"prad\", \"prad\", \"gaz\""
+      },
+      {
+        "lista": "\"gaz\", \"woda\", \"gaz\""
+      }
+    ]
+  },
+  {
+    "id": "sl-funkcje-01",
+    "typ": "sledz",
+    "temat": "funkcje",
+    "poziom": 2,
+    "tytul": "Funkcja dwa razy",
+    "kod": "def podwoj(x):\n    wynik = x * 2\n    return wynik\n\na = podwoj({{n}})\nb = podwoj(a)",
+    "podpowiedzi": [
+      "Krok „linia 1” to moment wywołania — x dostaje argument.",
+      "Drugie wywołanie dostaje a jako x."
+    ],
+    "linie": {
+      "1": "Wywołanie funkcji: x dostaje wartość argumentu.",
+      "2": "Liczy wynik.",
+      "3": "Oddaje wynik.",
+      "4": "Pusta linia.",
+      "5": "a = wynik pierwszego wywołania.",
+      "6": "b = wynik drugiego wywołania (z a)."
+    },
+    "wyjasnienie": "Pierwsze wywołanie: x = {{n}}, wynik = {{= n * 2}}, a = {{= n * 2}}. Drugie: x = {{= n * 2}}, wynik = {{= n * 4}}, b = {{= n * 4}}.",
+    "pulapka": null,
+    "sledz": [
+      "x",
+      "wynik",
+      "a",
+      "b"
+    ],
+    "warianty": [
+      {
+        "n": "3"
+      },
+      {
+        "n": "5"
+      },
+      {
+        "n": "10"
+      }
+    ]
+  },
+  {
+    "id": "sl-wyjatki-01",
+    "typ": "sledz",
+    "temat": "wyjatki",
+    "poziom": 3,
+    "tytul": "Zamiana z zabezpieczeniem",
+    "kod": "wyniki = []\nfor t in [{{lista}}]:\n    try:\n        wyniki.append(int(t))\n    except ValueError:\n        wyniki.append(0)",
+    "podpowiedzi": [
+      "int(\"abc\") rzuca ValueError.",
+      "Teksty pisz w cudzysłowach, np. '12'."
+    ],
+    "linie": {
+      "1": "Pusta lista wyników.",
+      "2": "t przyjmuje kolejne teksty.",
+      "3": "Spróbuj…",
+      "4": "…zamienić na liczbę i dopisać.",
+      "5": "Gdy się nie da…",
+      "6": "…dopisz 0."
+    },
+    "wyjasnienie": "Liczby zamieniają się normalnie, a tekst bez cyfr daje 0. Na końcu: {{= [int(t) if t.isdigit() else 0 for t in lista]}}.",
+    "pulapka": null,
+    "sledz": [
+      "t",
+      "wyniki"
+    ],
+    "warianty": [
+      {
+        "lista": "\"12\", \"x\", \"7\""
+      },
+      {
+        "lista": "\"5\", \"6\", \"brak\""
+      },
+      {
+        "lista": "\"?\", \"40\", \"2\""
+      }
+    ]
+  },
+  {
+    "id": "sl-zycie-01",
+    "typ": "sledz",
+    "temat": "zycie",
+    "poziom": 3,
+    "tytul": "Zużycia",
+    "kod": "odczyty = [{{lista}}]\nzuzycia = []\nfor i in range(1, len(odczyty)):\n    zuzycia.append(odczyty[i] - odczyty[i - 1])",
+    "podpowiedzi": [
+      "i zaczyna od 1, bo odejmujemy poprzedni odczyt (i − 1).",
+      "Pierwsza różnica: {{= lista[1]}} − {{= lista[0]}}."
+    ],
+    "linie": {
+      "1": "Kolejne odczyty licznika.",
+      "2": "Pusta lista zużyć.",
+      "3": "i od 1 do ostatniego indeksu.",
+      "4": "Dopisuje różnicę: bieżący − poprzedni."
+    },
+    "wyjasnienie": "Kolejne różnice: {{= [lista[i] - lista[i - 1] for i in range(1, len(lista))]}}.",
+    "pulapka": null,
+    "sledz": [
+      "i",
+      "zuzycia"
+    ],
+    "warianty": [
+      {
+        "lista": "100, 110, 125, 131"
+      },
+      {
+        "lista": "50, 58, 70"
+      },
+      {
+        "lista": "200, 230, 240"
+      }
+    ]
+  },
+  {
+    "id": "sl-zycie-02",
+    "typ": "sledz",
+    "temat": "zycie",
+    "poziom": 3,
+    "tytul": "Dług lokali",
+    "kod": "salda = {\"{{n1}}\": {{s1}}, \"{{n2}}\": {{s2}}}\ndlug = 0\nfor nr in salda:\n    if salda[nr] < 0:\n        dlug = dlug - salda[nr]",
+    "podpowiedzi": [
+      "Pętla po słowniku daje klucze — numery jako tekst, np. '12'.",
+      "dlug zmienia się tylko przy ujemnym saldzie."
+    ],
+    "linie": {
+      "1": "Salda lokali (numer → saldo).",
+      "2": "Dług startuje od 0.",
+      "3": "nr przyjmuje kolejne numery lokali (klucze).",
+      "4": "Czy saldo ujemne?",
+      "5": "Odejmuje ujemne saldo = dodaje dług."
+    },
+    "wyjasnienie": "Dług to suma ujemnych sald jako kwota dodatnia: {{= -sum(s for s in (s1, s2) if s < 0)}}.",
+    "pulapka": null,
+    "sledz": [
+      "nr",
+      "dlug"
+    ],
+    "warianty": [
+      {
+        "n1": "12",
+        "s1": "-50",
+        "n2": "14",
+        "s2": "-20"
+      },
+      {
+        "n1": "3",
+        "s1": "10",
+        "n2": "4",
+        "s2": "-30"
+      },
+      {
+        "n1": "7",
+        "s1": "-5",
+        "n2": "8",
+        "s2": "0"
+      }
+    ]
   }
 ]

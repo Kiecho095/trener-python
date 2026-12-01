@@ -1,8 +1,14 @@
 // worker.js — działa w tle (Web Worker), żeby zawieszony kod nie zablokował strony.
-// Ładuje Pythona (Pyodide), uruchamia kod ćwiczenia i odsyła: co zostało wypisane + ewentualny błąd.
+// Ładuje Pythona (Pyodide) i wykonuje trzy rodzaje zadań:
+//   uruchom  — wykonaj kod ćwiczenia, odeślij wypisany tekst + ewentualny błąd,
+//   wypelnij — wstaw wartości wariantu do ćwiczenia (py/warianty.py),
+//   sledz    — wykonaj kod linia po linii i zapisz wartości zmiennych (py/sledzenie.py).
 
 const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
 importScripts(PYODIDE_URL + "pyodide.js");
+
+// Pliki Pythona z folderu py/ — te same, których używają testy na Macu.
+const PLIKI_PY = ["warianty.py", "sledzenie.py"];
 
 // Funkcja w Pythonie, która uruchamia kod ćwiczenia w czystym środowisku
 // i przechwytuje wszystko, co wypisze print().
@@ -28,10 +34,23 @@ def _uruchom(zrodlo):
     finally:
         sys.stdout = stary_stdout
     return json.dumps({"wyjscie": bufor.getvalue(), "blad": blad})
+
+import warianty, sledzenie
+
+def _wypelnij(cwiczenie_json, nr):
+    return json.dumps(warianty.wypelnij_cwiczenie(json.loads(cwiczenie_json), nr), ensure_ascii=False)
+
+def _sledz(zrodlo, zmienne_json):
+    return json.dumps(sledzenie.sledz(zrodlo, json.loads(zmienne_json)), ensure_ascii=False)
 `;
 
 async function przygotuj() {
-  const pyodide = await loadPyodide({ indexURL: PYODIDE_URL });
+  const [pyodide, ...teksty] = await Promise.all([
+    loadPyodide({ indexURL: PYODIDE_URL }),
+    ...PLIKI_PY.map((p) => fetch("py/" + p).then((r) => { if (!r.ok) throw new Error("Brak py/" + p); return r.text(); })),
+  ]);
+  // Zapisujemy pliki w wirtualnym dysku Pyodide, żeby działało zwykłe "import".
+  PLIKI_PY.forEach((p, i) => pyodide.FS.writeFile("/home/pyodide/" + p, teksty[i]));
   pyodide.runPython(PY_HELPER);
   return pyodide;
 }
@@ -41,15 +60,24 @@ const gotowy = przygotuj().then(
   (err) => { self.postMessage({ rodzaj: "blad_ladowania", komunikat: String(err) }); throw err; }
 );
 
+// Wywołuje funkcję Pythona po nazwie z argumentami-tekstami i zwraca odczytany JSON.
+function wywolaj(pyodide, nazwa, ...argumenty) {
+  const funkcja = pyodide.globals.get(nazwa);
+  try { return JSON.parse(funkcja(...argumenty)); }
+  finally { funkcja.destroy(); }
+}
+
 self.onmessage = async (event) => {
-  const { id, kod } = event.data;
+  const { id, zadanie } = event.data;
   try {
     const pyodide = await gotowy;
-    const uruchom = pyodide.globals.get("_uruchom");
-    const wynik = JSON.parse(uruchom(kod));
-    uruchom.destroy();
-    self.postMessage({ rodzaj: "wynik", id, ...wynik });
+    let wynik;
+    if (zadanie.rodzaj === "uruchom") wynik = wywolaj(pyodide, "_uruchom", zadanie.kod);
+    else if (zadanie.rodzaj === "wypelnij") wynik = { cwiczenie: wywolaj(pyodide, "_wypelnij", JSON.stringify(zadanie.cwiczenie), zadanie.nr) };
+    else if (zadanie.rodzaj === "sledz") wynik = wywolaj(pyodide, "_sledz", zadanie.kod, JSON.stringify(zadanie.zmienne));
+    else throw new Error("Nieznane zadanie: " + zadanie.rodzaj);
+    self.postMessage({ rodzaj: "wynik", id, wynik });
   } catch (err) {
-    self.postMessage({ rodzaj: "wynik", id, wyjscie: "", blad: { typ: "BladAplikacji", komunikat: String(err), linia: null } });
+    self.postMessage({ rodzaj: "wynik", id, wynik: { wyjscie: "", blad: { typ: "BladAplikacji", komunikat: String(err), linia: null } } });
   }
 };
