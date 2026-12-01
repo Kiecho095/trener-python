@@ -17,6 +17,7 @@
 <script src="compare.js"></script>
 <script src="storage.js"></script>
 <script src="runner.js"></script>
+<script src="ai.js"></script>
 <script>
 // Każdy test to: nazwa + funkcja, która rzuca błąd, jeśli coś jest nie tak.
 const log = document.getElementById("log");
@@ -85,6 +86,62 @@ async function main() {
     m.ustawTryb("znajdz_blad");
     sprawdz(new Magazyn("trener.test").dane.tryb === "znajdz_blad", "tryb nie zapisany");
     m.wyczysc();
+  });
+
+  // --- tryb „Wyjaśnij": moduł AI z udawanym serwerem (bez wydawania pieniędzy) ---
+  const cwW = { kod: "print(1)", punkty: ["wypisuje", "jedynkę"], wyjasnienie: "Wypisuje liczbę 1." };
+  const udawanyFetch = (status, cialo) => async () => ({ ok: status >= 200 && status < 300, status, json: async () => cialo });
+  const ust = { kluczApi: "sk-test", model: "test/model" };
+
+  await test("ocenaZPunktow", () => {
+    sprawdz(ocenaZPunktow([true, true]) === "dobrze", "wszystkie");
+    sprawdz(ocenaZPunktow([true, false]) === "czesciowo", "część");
+    sprawdz(ocenaZPunktow([false, false]) === "zle", "żaden");
+  });
+  await test("parsujOcene: czysty JSON i JSON w ```", () => {
+    const a = parsujOcene('{"punkty":[{"nr":1,"spelniony":true},{"nr":2,"spelniony":false}],"wskazowka":"Dobrze"}', 2);
+    sprawdz(a.punkty[0] === true && a.punkty[1] === false && a.wskazowka === "Dobrze", JSON.stringify(a));
+    const b = parsujOcene('Oto ocena:\n```json\n{"punkty":[{"nr":2,"spelniony":true},{"nr":1,"spelniony":"true"}]}\n```', 2);
+    sprawdz(b.punkty[0] === true && b.punkty[1] === true, JSON.stringify(b));
+  });
+  await test("parsujOcene: bełkot daje czytelny błąd", () => {
+    let komunikat = "";
+    try { parsujOcene("Nie wiem, co powiedzieć", 2); } catch (e) { komunikat = e.message; }
+    sprawdz(komunikat.includes("formacie"), "komunikat: " + komunikat);
+  });
+  await test("prompt zawiera kod, punkty i odpowiedź ucznia", () => {
+    const w = wiadomosciOceny(cwW, "kod wypisuje jeden");
+    const t = w.map((x) => x.content).join("\n");
+    sprawdz(t.includes("print(1)") && t.includes("2. jedynkę") && t.includes("kod wypisuje jeden"), "brakuje elementów");
+    sprawdz(tekstDoCzatu(cwW, "abc").includes("Punkt 1"), "tekst do czatu bez formatu");
+  });
+  await test("ocenAI: poprawna odpowiedź serwera", async () => {
+    let wyslane = null;
+    const f = async (url, opcje) => { wyslane = { url, opcje }; return udawanyFetch(200, { choices: [{ message: { content: '{"punkty":[{"nr":1,"spelniony":true},{"nr":2,"spelniony":true}],"wskazowka":"Super"}' } }] })(); };
+    const w = await ocenAI(cwW, "wypisuje jedynkę", ust, f);
+    sprawdz(w.ocena === "dobrze" && w.wskazowka === "Super", JSON.stringify(w));
+    sprawdz(wyslane.url.includes("openrouter.ai") && wyslane.opcje.headers.Authorization === "Bearer sk-test", "złe zapytanie");
+    sprawdz(JSON.parse(wyslane.opcje.body).model === "test/model", "zły model w zapytaniu");
+  });
+  for (const [status, fragment] of [[401, "Klucz"], [402, "środków"], [429, "Limit"], [503, "Serwer"]]) {
+    await test(`ocenAI: błąd ${status} po polsku`, async () => {
+      let komunikat = "";
+      try { await ocenAI(cwW, "x", ust, udawanyFetch(status, { error: { message: "err" } })); } catch (e) { komunikat = e.message; }
+      sprawdz(komunikat.includes(fragment), "komunikat: " + komunikat);
+    });
+  }
+  await test("ocenAI: brak sieci", async () => {
+    let komunikat = "";
+    try { await ocenAI(cwW, "x", ust, async () => { throw new TypeError("Failed to fetch"); }); } catch (e) { komunikat = e.message; }
+    sprawdz(komunikat.includes("połączenia"), "komunikat: " + komunikat);
+  });
+  await test("klucz API nie trafia do eksportu postępu", () => {
+    const u = new Ustawienia("trener.test.ust");
+    u.kluczApi = "sk-tajny"; u.zapisz();
+    const m = new Magazyn("trener.test");
+    sprawdz(!m.eksportujTekst().includes("sk-tajny"), "klucz w eksporcie!");
+    sprawdz(new Ustawienia("trener.test.ust").kluczApi === "sk-tajny", "klucz nie zapisany");
+    localStorage.removeItem("trener.test.ust"); m.wyczysc();
   });
 
   // --- zapis postępu ---

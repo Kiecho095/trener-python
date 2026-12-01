@@ -971,5 +971,426 @@
     },
     "wyjasnienie": "Kwoty są tekstem, a 0 + \"120.50\" → TypeError. Dane z arkusza zostawiamy, a w linii 7 zamieniamy tekst na liczbę: float(w[\"kwota\"]). Wynik: 200.5.",
     "pulapka": null
+  },
+  {
+    "id": "wyj-typy-01",
+    "typ": "wyjasnij",
+    "temat": "typy",
+    "poziom": 1,
+    "tytul": "Kwota brutto",
+    "kod": "netto = 200\nvat = netto * 0.23\nbrutto = netto + vat\nprint(brutto)",
+    "podpowiedzi": [
+      "Co oznacza 0.23 w kontekście faktur?",
+      "Netto + 23% = …"
+    ],
+    "linie": {
+      "1": "Kwota netto = 200.",
+      "2": "Liczy 23% z kwoty netto.",
+      "3": "Dodaje tę wartość do netto.",
+      "4": "Wypisuje wynik."
+    },
+    "wyjasnienie": "Liczy kwotę brutto z netto 200 zł: dolicza 23% VAT i wypisuje wynik (246.0).",
+    "punkty": [
+      "liczy VAT 23% od kwoty netto",
+      "dodaje VAT do netto, czyli liczy brutto",
+      "wypisuje kwotę brutto"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-typy-02",
+    "typ": "wyjasnij",
+    "temat": "typy",
+    "poziom": 2,
+    "tytul": "Podział kosztu",
+    "kod": "koszt = 1000\nosoby = 3\nna_osobe = koszt // osoby\nreszta = koszt % osoby\nprint(na_osobe, reszta)",
+    "podpowiedzi": [
+      "Co robi // a co %?",
+      "Wynik to 333 i 1."
+    ],
+    "linie": {
+      "1": "Koszt do podziału = 1000.",
+      "2": "Liczba osób = 3.",
+      "3": "Dzielenie całkowite: ile pełnych złotych na osobę.",
+      "4": "Reszta z dzielenia: ile zostaje.",
+      "5": "Wypisuje oba wyniki."
+    },
+    "wyjasnienie": "Dzieli koszt 1000 zł między 3 osoby w pełnych złotych (po 333) i liczy, ile zostaje nierozdzielone (1). Wypisuje obie liczby.",
+    "punkty": [
+      "dzieli koszt między osoby w całych złotych",
+      "liczy resztę, która zostaje po podziale",
+      "wypisuje kwotę na osobę i resztę"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-if-01",
+    "typ": "wyjasnij",
+    "temat": "if",
+    "poziom": 1,
+    "tytul": "Zaległość",
+    "kod": "saldo = -50\nif saldo < 0:\n    print(\"Zaległość:\", -saldo)\nelse:\n    print(\"Rozliczone\")",
+    "podpowiedzi": [
+      "Co oznacza ujemne saldo?",
+      "-saldo zamienia −50 na 50."
+    ],
+    "linie": {
+      "1": "Saldo lokalu = −50.",
+      "2": "Sprawdza, czy saldo jest ujemne.",
+      "3": "Wypisuje kwotę zaległości jako liczbę dodatnią (minus razy minus).",
+      "4": "W przeciwnym razie…",
+      "5": "…wypisuje „Rozliczone”."
+    },
+    "wyjasnienie": "Sprawdza saldo lokalu: jeśli jest ujemne, wypisuje kwotę zaległości jako liczbę dodatnią (50), a jeśli nie — „Rozliczone”.",
+    "punkty": [
+      "sprawdza, czy saldo jest ujemne",
+      "przy ujemnym saldzie wypisuje kwotę zaległości",
+      "w przeciwnym razie wypisuje, że jest rozliczone"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-if-02",
+    "typ": "wyjasnij",
+    "temat": "if",
+    "poziom": 2,
+    "tytul": "Podejrzany odczyt",
+    "kod": "zuzycie = 130\nsrednia = 100\nif zuzycie > srednia * 1.2:\n    print(\"Sprawdź odczyt\")\nelse:\n    print(\"OK\")",
+    "podpowiedzi": [
+      "Co oznacza mnożenie przez 1.2?",
+      "130 > 120?"
+    ],
+    "linie": {
+      "1": "Bieżące zużycie = 130.",
+      "2": "Średnie zużycie = 100.",
+      "3": "Sprawdza, czy zużycie przekracza średnią × 1.2 (czyli o ponad 20%).",
+      "4": "Gdy tak — ostrzeżenie.",
+      "5": "W przeciwnym razie…",
+      "6": "…„OK”."
+    },
+    "wyjasnienie": "Porównuje zużycie ze średnią: jeśli jest wyższe o ponad 20%, wypisuje ostrzeżenie „Sprawdź odczyt”, inaczej „OK”. Tu 130 > 120, więc ostrzeżenie.",
+    "punkty": [
+      "porównuje zużycie ze średnią",
+      "ostrzega, gdy zużycie jest o ponad 20% wyższe",
+      "w innym przypadku wypisuje OK"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-petle-01",
+    "typ": "wyjasnij",
+    "temat": "petle",
+    "poziom": 1,
+    "tytul": "Rachunki dla lokali",
+    "kod": "for lokal in [12, 14, 15]:\n    print(\"Wyślij rachunek do lokalu\", lokal)",
+    "podpowiedzi": [
+      "Ile razy wykona się linia 2?",
+      "Każdy lokal dostaje swój komunikat."
+    ],
+    "linie": {
+      "1": "Pętla po numerach lokali.",
+      "2": "Dla każdego wypisuje komunikat z numerem."
+    },
+    "wyjasnienie": "Przechodzi po liście lokali (12, 14, 15) i dla każdego wypisuje komunikat o wysłaniu rachunku.",
+    "punkty": [
+      "przechodzi po kolei po liście lokali",
+      "dla każdego lokalu wypisuje komunikat o rachunku"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-petle-02",
+    "typ": "wyjasnij",
+    "temat": "petle",
+    "poziom": 2,
+    "tytul": "Brakujące odczyty",
+    "kod": "odczyty = [120, 0, 135, 0, 150]\nbraki = 0\nfor o in odczyty:\n    if o == 0:\n        braki = braki + 1\nprint(\"Braki:\", braki)",
+    "podpowiedzi": [
+      "Co jest zliczane w zmiennej braki?",
+      "Kiedy braki rośnie o 1?"
+    ],
+    "linie": {
+      "1": "Lista odczytów; 0 oznacza brak odczytu.",
+      "2": "Licznik braków startuje od 0.",
+      "3": "Pętla po odczytach.",
+      "4": "Sprawdza, czy odczyt to 0.",
+      "5": "Jeśli tak — zwiększa licznik o 1.",
+      "6": "Po pętli wypisuje liczbę braków."
+    },
+    "wyjasnienie": "Liczy, ile odczytów na liście ma wartość 0 (czyli ile brakuje), i wypisuje tę liczbę (Braki: 2).",
+    "punkty": [
+      "przechodzi po wszystkich odczytach",
+      "liczy odczyty równe 0 (brakujące)",
+      "wypisuje liczbę braków"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-listy-01",
+    "typ": "wyjasnij",
+    "temat": "listy",
+    "poziom": 2,
+    "tytul": "Nowa faktura",
+    "kod": "faktury = [300, 120, 450]\nfaktury.append(80)\nprint(len(faktury), faktury[-1])",
+    "podpowiedzi": [
+      "Co robi append?",
+      "[-1] to ostatni element."
+    ],
+    "linie": {
+      "1": "Lista kwot faktur.",
+      "2": "Dodaje fakturę 80 na koniec listy.",
+      "3": "Wypisuje liczbę faktur i ostatnią fakturę."
+    },
+    "wyjasnienie": "Dopisuje nową fakturę (80) na koniec listy, a potem wypisuje, ile jest faktur (4) i jaka jest ostatnia (80).",
+    "punkty": [
+      "dodaje nową fakturę na koniec listy",
+      "wypisuje liczbę faktur",
+      "wypisuje ostatnią (dodaną) fakturę"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-listy-02",
+    "typ": "wyjasnij",
+    "temat": "listy",
+    "poziom": 3,
+    "tytul": "Duże kwoty",
+    "kod": "kwoty = [120, 80, 300, 45]\nduze = []\nfor k in kwoty:\n    if k >= 100:\n        duze.append(k)\nprint(duze)",
+    "podpowiedzi": [
+      "Które kwoty trafiają do listy duze?",
+      "To tzw. filtrowanie listy."
+    ],
+    "linie": {
+      "1": "Lista kwot.",
+      "2": "Pusta lista na wyniki.",
+      "3": "Pętla po kwotach.",
+      "4": "Sprawdza, czy kwota to co najmniej 100.",
+      "5": "Jeśli tak — dodaje ją do listy duze.",
+      "6": "Wypisuje listę duze."
+    },
+    "wyjasnienie": "Wybiera z listy kwoty równe lub większe od 100 i zbiera je w nowej liście, którą wypisuje ([120, 300]).",
+    "punkty": [
+      "przechodzi po wszystkich kwotach",
+      "wybiera kwoty od 100 w górę do nowej listy",
+      "wypisuje listę wybranych kwot"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-slowniki-01",
+    "typ": "wyjasnij",
+    "temat": "slowniki",
+    "poziom": 2,
+    "tytul": "Telefon najemcy",
+    "kod": "najemca = {\"imie\": \"Anna\", \"lokal\": 12}\nnajemca[\"telefon\"] = \"600100200\"\nprint(najemca[\"imie\"], najemca[\"telefon\"])",
+    "podpowiedzi": [
+      "Czy klucz „telefon” istniał wcześniej?",
+      "Przypisanie do nowego klucza go dodaje."
+    ],
+    "linie": {
+      "1": "Dane najemcy w słowniku.",
+      "2": "Dodaje nowy klucz „telefon” z numerem.",
+      "3": "Wypisuje imię i telefon."
+    },
+    "wyjasnienie": "Dopisuje do danych najemcy numer telefonu (nowy klucz w słowniku), a potem wypisuje imię i telefon.",
+    "punkty": [
+      "dodaje numer telefonu do danych najemcy",
+      "wypisuje imię i telefon najemcy"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-slowniki-02",
+    "typ": "wyjasnij",
+    "temat": "slowniki",
+    "poziom": 3,
+    "tytul": "Koszt mediów",
+    "kod": "stawki = {\"woda\": 12.5, \"gaz\": 3.2}\nzuzycie = {\"woda\": 4, \"gaz\": 30}\nsuma = 0\nfor medium in stawki:\n    suma = suma + stawki[medium] * zuzycie[medium]\nprint(suma)",
+    "podpowiedzi": [
+      "Pętla po słowniku daje jego klucze: \"woda\", \"gaz\".",
+      "12.5 × 4 + 3.2 × 30."
+    ],
+    "linie": {
+      "1": "Stawki za jednostkę dla każdego medium.",
+      "2": "Zużycie każdego medium.",
+      "3": "Suma kosztów startuje od 0.",
+      "4": "Pętla po nazwach mediów (kluczach słownika).",
+      "5": "Dodaje stawkę × zużycie danego medium.",
+      "6": "Wypisuje łączny koszt."
+    },
+    "wyjasnienie": "Dla każdego medium mnoży stawkę przez zużycie i sumuje koszty, a na końcu wypisuje łączny koszt mediów (146.0).",
+    "punkty": [
+      "dla każdego medium mnoży stawkę przez zużycie",
+      "sumuje koszty wszystkich mediów",
+      "wypisuje łączny koszt"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-funkcje-01",
+    "typ": "wyjasnij",
+    "temat": "funkcje",
+    "poziom": 2,
+    "tytul": "Brutto z różnym VAT",
+    "kod": "def brutto(netto, vat=0.23):\n    return netto * (1 + vat)\n\nprint(brutto(100))\nprint(brutto(100, 0.08))",
+    "podpowiedzi": [
+      "Co się dzieje, gdy nie podamy drugiego argumentu?",
+      "Wyniki: 123.0 i 108.0."
+    ],
+    "linie": {
+      "1": "Funkcja z argumentami netto i vat; vat ma wartość domyślną 0.23, używaną, gdy go nie podamy.",
+      "2": "Zwraca netto powiększone o VAT.",
+      "3": "Pusta linia.",
+      "4": "Wywołanie bez podania VAT — użyje 23%.",
+      "5": "Wywołanie z VAT 8%."
+    },
+    "wyjasnienie": "Definiuje funkcję liczącą brutto z netto i stawki VAT (domyślnie 23%). Wypisuje brutto dla 100 zł przy 23% (123.0) i przy 8% (108.0).",
+    "punkty": [
+      "funkcja liczy kwotę brutto z netto i stawki VAT",
+      "domyślna stawka to 23%",
+      "wypisuje wyniki dla dwóch stawek: 23% i 8%"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-funkcje-02",
+    "typ": "wyjasnij",
+    "temat": "funkcje",
+    "poziom": 3,
+    "tytul": "Lista zaległości",
+    "kod": "def zaleglosci(salda):\n    wynik = []\n    for nr in salda:\n        if salda[nr] < 0:\n            wynik.append(nr)\n    return wynik\n\nprint(zaleglosci({\"12\": -50, \"14\": 0}))",
+    "podpowiedzi": [
+      "Co jest w słowniku salda: klucz i wartość?",
+      "Funkcja zwraca numery lokali, nie kwoty."
+    ],
+    "linie": {
+      "1": "Funkcja przyjmuje słownik: numer lokalu → saldo.",
+      "2": "Pusta lista na wyniki.",
+      "3": "Pętla po numerach lokali.",
+      "4": "Sprawdza, czy saldo lokalu jest ujemne.",
+      "5": "Jeśli tak — dopisuje numer lokalu.",
+      "6": "Zwraca listę numerów.",
+      "7": "Pusta linia.",
+      "8": "Wywołuje funkcję dla dwóch lokali i wypisuje wynik."
+    },
+    "wyjasnienie": "Funkcja przyjmuje salda lokali i zwraca listę numerów lokali z ujemnym saldem (zaległością). Tu wypisuje ['12'].",
+    "punkty": [
+      "przyjmuje salda lokali (numer → saldo)",
+      "wybiera lokale z ujemnym saldem",
+      "zwraca listę numerów tych lokali"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-wyjatki-01",
+    "typ": "wyjasnij",
+    "temat": "wyjatki",
+    "poziom": 2,
+    "tytul": "Przecinek zamiast kropki",
+    "kod": "tekst = \"12,5\"\ntry:\n    wartosc = float(tekst)\nexcept ValueError:\n    wartosc = float(tekst.replace(\",\", \".\"))\nprint(wartosc)",
+    "podpowiedzi": [
+      "Dlaczego float(\"12,5\") się nie uda?",
+      "replace(\",\", \".\") zamienia przecinek na kropkę."
+    ],
+    "linie": {
+      "1": "Liczba zapisana jako tekst, z przecinkiem.",
+      "2": "Spróbuj…",
+      "3": "…zamienić tekst na liczbę.",
+      "4": "Gdy się nie uda (zły format)…",
+      "5": "…zamień przecinek na kropkę (replace) i spróbuj jeszcze raz.",
+      "6": "Wypisuje liczbę."
+    },
+    "wyjasnienie": "Zamienia tekst na liczbę. Jeśli się nie da, bo jest przecinek zamiast kropki (polski zapis), podmienia przecinek na kropkę i próbuje jeszcze raz. Wypisuje 12.5.",
+    "punkty": [
+      "zamienia tekst na liczbę",
+      "obsługuje polski zapis z przecinkiem (zamienia go na kropkę)",
+      "wypisuje liczbę"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-wyjatki-02",
+    "typ": "wyjasnij",
+    "temat": "wyjatki",
+    "poziom": 3,
+    "tytul": "Brak danych",
+    "kod": "dane = {\"woda\": 120, \"gaz\": 80}\nfor klucz in [\"woda\", \"prad\", \"gaz\"]:\n    try:\n        print(klucz, dane[klucz])\n    except KeyError:\n        print(klucz, \"brak danych\")",
+    "podpowiedzi": [
+      "Którego medium nie ma w słowniku?",
+      "except KeyError chroni przed przerwaniem pętli."
+    ],
+    "linie": {
+      "1": "Odczyty dla dwóch mediów.",
+      "2": "Pętla po trzech nazwach mediów.",
+      "3": "Spróbuj…",
+      "4": "…wypisać nazwę i odczyt.",
+      "5": "Gdy brak klucza w słowniku…",
+      "6": "…wypisz „brak danych” zamiast przerywać program."
+    },
+    "wyjasnienie": "Wypisuje odczyty kolejnych mediów. Gdy dla któregoś (prąd) nie ma danych, zamiast błędu wypisuje „brak danych” i działa dalej.",
+    "punkty": [
+      "wypisuje odczyt dla każdego medium z listy",
+      "gdy brakuje danych, wypisuje „brak danych”",
+      "program nie przerywa się przy brakującym kluczu"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-zycie-01",
+    "typ": "wyjasnij",
+    "temat": "zycie",
+    "poziom": 3,
+    "tytul": "Zużycie między odczytami",
+    "kod": "def zuzycia(odczyty):\n    wynik = []\n    for i in range(1, len(odczyty)):\n        wynik.append(odczyty[i] - odczyty[i - 1])\n    return wynik\n\nprint(zuzycia([100, 110, 125, 131]))",
+    "podpowiedzi": [
+      "Co oznacza różnica dwóch kolejnych odczytów licznika?",
+      "Dlaczego pętla startuje od 1?"
+    ],
+    "linie": {
+      "1": "Funkcja przyjmuje listę kolejnych odczytów licznika.",
+      "2": "Pusta lista na wyniki.",
+      "3": "Pętla po indeksach od 1 do końca.",
+      "4": "Dopisuje różnicę: bieżący odczyt minus poprzedni.",
+      "5": "Po pętli zwraca listę różnic.",
+      "6": "Pusta linia.",
+      "7": "Wywołuje funkcję dla 4 odczytów i wypisuje wynik."
+    },
+    "wyjasnienie": "Funkcja liczy zużycie w kolejnych okresach jako różnice między kolejnymi odczytami licznika i zwraca je jako listę. Tu wypisuje [10, 15, 6].",
+    "punkty": [
+      "liczy różnice między kolejnymi odczytami licznika",
+      "czyli zużycie w każdym okresie",
+      "zwraca listę tych zużyć"
+    ],
+    "pulapka": null
+  },
+  {
+    "id": "wyj-zycie-02",
+    "typ": "wyjasnij",
+    "temat": "zycie",
+    "poziom": 3,
+    "tytul": "Do odzyskania",
+    "kod": "odp = {\"lokale\": [\n    {\"nr\": 12, \"saldo\": -50},\n    {\"nr\": 14, \"saldo\": 0},\n]}\nrazem = 0\nfor l in odp[\"lokale\"]:\n    if l[\"saldo\"] < 0:\n        razem = razem - l[\"saldo\"]\nprint(\"Do odzyskania:\", razem)",
+    "podpowiedzi": [
+      "Dlaczego razem - saldo, a nie razem + saldo?",
+      "Minus razy minus daje plus."
+    ],
+    "linie": {
+      "1": "Początek odpowiedzi API: lista lokali…",
+      "2": "…lokal 12 z saldem −50,",
+      "3": "…lokal 14 z saldem 0.",
+      "4": "Koniec danych.",
+      "5": "Suma startuje od 0.",
+      "6": "Pętla po lokalach z odpowiedzi.",
+      "7": "Sprawdza, czy saldo jest ujemne.",
+      "8": "Odejmuje ujemne saldo, czyli dodaje kwotę zaległości.",
+      "9": "Wypisuje łączną kwotę."
+    },
+    "wyjasnienie": "Przechodzi po lokalach z odpowiedzi API i sumuje zaległości (ujemne salda) jako kwotę dodatnią. Wypisuje łączną kwotę do odzyskania (50).",
+    "punkty": [
+      "przechodzi po lokalach z odpowiedzi API",
+      "sumuje tylko ujemne salda (zaległości)",
+      "wypisuje łączną kwotę do odzyskania"
+    ],
+    "pulapka": null
   }
 ]

@@ -7,12 +7,20 @@ const $ = (id) => document.getElementById(id);
 const TRYBY = {
   przewidz: { nazwa: "Przewidź wynik", opis: "Czytasz kod i zgadujesz, co wypisze. Zacznij od góry — tematy idą od najłatwiejszych." },
   znajdz_blad: { nazwa: "Znajdź błąd", opis: "Kod ma jeden błąd. Uruchom go, porównaj z celem, wskaż błędną linię i rodzaj błędu." },
+  wyjasnij: { nazwa: "Wyjaśnij", opis: "Opisz własnymi słowami, co robi kod i po co. Ocenia AI (klucz w ⚙️) albo ty sam według kluczowych punktów." },
+};
+
+const OCENY = {
+  dobrze: { klasa: "ok", tekst: "✔ Dobrze!" },
+  czesciowo: { klasa: "czesciowo", tekst: "🟡 Częściowo" },
+  zle: { klasa: "zle", tekst: "✘ Jeszcze nie" },
 };
 
 const stan = {
   cwiczenia: [],      // wszystkie ćwiczenia z exercises.json
   lekcje: null,       // { tematy, slowniczek, recenzent, rodzaje_bledow }
   magazyn: new Magazyn(),
+  ustawienia: new Ustawienia(),
   runner: null,
   tryb: "przewidz",
   temat: null,        // id bieżącego tematu
@@ -70,8 +78,8 @@ async function start() {
   // Python ładuje się w tle od razu — zanim użytkownik dojdzie do „Sprawdź".
   stan.runner = new Runner("worker.js");
   stan.runner.gotowy.then(
-    () => { $("status-pythona").textContent = "Python gotowy"; $("status-pythona").classList.add("gotowy"); },
-    () => { $("status-pythona").textContent = "Brak Pythona — sprawdź internet"; }
+    () => { $("status-pythona").textContent = "🟢 Python"; $("status-pythona").classList.add("gotowy"); },
+    () => { $("status-pythona").textContent = "🔴 Brak sieci"; }
   );
 
   podepnijZdarzenia();
@@ -82,7 +90,11 @@ async function start() {
 
 function podepnijZdarzenia() {
   document.querySelectorAll("[data-idz]").forEach((b) =>
-    b.addEventListener("click", () => (b.dataset.idz === "statystyki" ? pokazStatystyki() : pokazTematy())));
+    b.addEventListener("click", () => {
+      if (b.dataset.idz === "statystyki") pokazStatystyki();
+      else if (b.dataset.idz === "ustawienia") pokazUstawienia();
+      else pokazTematy();
+    }));
   document.querySelectorAll(".tryb").forEach((b) => b.addEventListener("click", () => {
     stan.tryb = b.dataset.tryb;
     stan.magazyn.ustawTryb(stan.tryb);
@@ -108,6 +120,25 @@ function podepnijZdarzenia() {
   // Tryb „znajdz_blad"
   $("cw-uruchom").addEventListener("click", uruchomKodBledu);
   $("cw-sprawdz-blad").addEventListener("click", sprawdzBlad);
+
+  // Tryb „wyjasnij"
+  $("cw-wyj-uruchom").addEventListener("click", uruchomKodWyj);
+  $("cw-ocen-ai").addEventListener("click", ocenWyjasnienieAI);
+  $("cw-samoocena").addEventListener("click", () => { if (tekstWyjasnienia()) pokazSamoocene(""); }); // najpierw własne wyjaśnienie
+  $("cw-kopiuj").addEventListener("click", kopiujDoCzatu);
+  // Ustawienia
+  $("ust-model").innerHTML = MODELE.map((m) => `<option value="${m.id}">${esc(m.nazwa)}</option>`).join("") +
+    `<option value="">Inny (wpisz niżej)</option>`;
+  $("ust-pokaz").addEventListener("change", () => ($("ust-klucz").type = $("ust-pokaz").checked ? "text" : "password"));
+  $("ust-zapisz").addEventListener("click", zapiszUstawienia);
+  $("ust-test").addEventListener("click", testujUstawienia);
+  $("ust-usun").addEventListener("click", () => {
+    if (!confirm("Usunąć klucz API z tego urządzenia?")) return;
+    stan.ustawienia.kluczApi = "";
+    stan.ustawienia.zapisz();
+    pokazUstawienia();
+    $("ust-wynik").textContent = "Klucz usunięty.";
+  });
 
   $("koniec-nastepny").addEventListener("click", nastepnyTemat);
 
@@ -205,6 +236,7 @@ function pokazSciagawke(sciagawka, poKliknieciu, etykieta) {
 function pokazCwiczenie() {
   const c = stan.lista[stan.indeks];
   const blad = c.typ === "znajdz_blad";
+  const wyj = c.typ === "wyjasnij";
   stan.sesja = {
     cw: c, start: Date.now(), podpowiedzi: 0, linie: new Set(), proba: 1, zakonczone: false,
     wynikKodu: null, wybranaLinia: null, uruchomil: false,
@@ -212,10 +244,12 @@ function pokazCwiczenie() {
 
   $("cw-licznik").textContent = `${nazwaTematu(c.temat)} · ${stan.indeks + 1} z ${stan.lista.length}`;
   $("cw-poziom").textContent = "●".repeat(c.poziom) + "○".repeat(3 - c.poziom);
-  $("cw-tytul").textContent = c.tytul;
+  $("cw-tytul").textContent = wyj ? "Co robi ten kod?" : c.tytul; // w „Wyjaśnij" tytuł zdradzałby odpowiedź
   $("cw-polecenie").innerHTML = blad
     ? `Znajdź linię z błędem. <span class="maly">Dotknij jej, żeby ją zaznaczyć.</span>`
-    : `Co wypisze ten kod? <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`;
+    : wyj
+      ? `Przeczytaj kod i opisz, co robi i po co. <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`
+      : `Co wypisze ten kod? <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`;
 
   // Kod: każda linia to przycisk.
   $("cw-kod").innerHTML = c.kod.split("\n").map((linia, i) =>
@@ -238,9 +272,11 @@ function pokazCwiczenie() {
   stan.sesja.obietnicaWyniku = stan.runner.uruchom(c.kod);
 
   $("cw-cel").hidden = !blad;
-  $("cw-odpowiedz-blok").hidden = blad;
+  $("cw-odpowiedz-blok").hidden = blad || wyj;
   $("cw-blad-blok").hidden = !blad;
+  $("cw-wyj-blok").hidden = !wyj;
   if (blad) przygotujBlad(c);
+  else if (wyj) przygotujWyjasnij();
   else przygotujPrzewidz();
 
   pokazEkran("cwiczenie");
@@ -276,18 +312,21 @@ function zapiszIPokaz(poprawnie, html, dodatkowe = {}) {
   });
 
   // Podświetl linię, w której Python zgłosił błąd (przewidz) albo linię z błędem (znajdz_blad).
-  const nrBledu = s.cw.typ === "znajdz_blad" ? s.cw.linia_bledu : s.wynikKodu.blad && s.wynikKodu.blad.linia;
+  const nrBledu = s.cw.typ === "znajdz_blad" ? s.cw.linia_bledu
+    : s.cw.typ === "przewidz" && s.wynikKodu && s.wynikKodu.blad ? s.wynikKodu.blad.linia : null;
   if (nrBledu) {
     const el = $("cw-kod").querySelector(`.linia[data-nr="${nrBledu}"]`);
     if (el) el.classList.add("z-bledem");
   }
 
-  html += `<div class="wyjasnienie"><b>Wyjaśnienie</b><br>${zPojeciami(s.cw.wyjasnienie)}</div>`;
+  const etykieta = s.cw.typ === "wyjasnij" ? `Wzorcowe wyjaśnienie — „${esc(s.cw.tytul)}”` : "Wyjaśnienie";
+  html += `<div class="wyjasnienie"><b>${etykieta}</b><br>${zPojeciami(s.cw.wyjasnienie)}</div>`;
   if (s.cw.pulapka) html += `<div class="pulapka">⚠️ <b>Pułapka:</b> ${zPojeciami(s.cw.pulapka)}</div>`;
   html += `<button id="cw-dalej" class="glowny">Dalej</button>`;
 
   $("cw-odpowiedz-blok").hidden = true;
   $("cw-blad-blok").hidden = true;
+  $("cw-wyj-blok").hidden = true;
   $("cw-wynik").innerHTML = html;
   $("cw-wynik").hidden = false;
   $("cw-dalej").addEventListener("click", dalej);
@@ -477,6 +516,178 @@ async function zakonczBlad(poprawnie, ocena, odp) {
     <tr><td><pre class="brak-margin">${esc(opisWyniku(s.wynikKodu))}</pre></td><td><pre class="brak-margin">${esc(opisWyniku(oczekiwany))}</pre></td></tr></table>`;
 
   zapiszIPokaz(poprawnie, html, { linia_ok: ocena.liniaOk, rodzaj_ok: ocena.rodzajOk, uruchomil: s.uruchomil });
+}
+
+// ---------- Tryb „Wyjaśnij" ----------
+
+function przygotujWyjasnij() {
+  $("cw-wyj-tekst").value = "";
+  $("cw-wyj-tekst").disabled = false;
+  $("cw-wyj-wynik").hidden = true;
+  $("cw-wyj-uruchom").hidden = false;
+  $("cw-kopia-reczna").hidden = true;
+  $("cw-samoocena").hidden = false;
+  $("cw-kopiuj").hidden = false;
+  const maKlucz = stan.ustawienia.maKlucz();
+  $("cw-ocen-ai").hidden = !maKlucz;
+  $("cw-ocen-ai").disabled = false;
+  $("cw-ocen-ai").textContent = "🤖 Oceń z AI";
+  $("cw-wyj-info").innerHTML = maKlucz ? "" :
+    `Bez klucza AI: oceń sam albo skopiuj do darmowego czatu. Klucz dodasz w <button class="pojecie" id="cw-do-ustawien">⚙️ Ustawieniach</button>.`;
+  const link = $("cw-do-ustawien");
+  if (link) link.addEventListener("click", pokazUstawienia);
+}
+
+async function uruchomKodWyj() {
+  const s = stan.sesja;
+  s.uruchomil = true;
+  s.wynikKodu = await s.obietnicaWyniku;
+  $("cw-wyj-wynik").textContent = opisWyniku(s.wynikKodu);
+  $("cw-wyj-wynik").hidden = false;
+  $("cw-wyj-uruchom").hidden = true;
+}
+
+function tekstWyjasnienia() {
+  const t = $("cw-wyj-tekst").value.trim();
+  if (t.length < 10) {
+    $("cw-wynik").innerHTML = `<div class="werdykt zle">Napisz trochę więcej.<span class="maly">Wystarczą 1–2 zdania: co kod robi i po co.</span></div>`;
+    $("cw-wynik").hidden = false;
+    return null;
+  }
+  return t;
+}
+
+async function ocenWyjasnienieAI() {
+  const s = stan.sesja;
+  const tekst = tekstWyjasnienia();
+  if (!tekst) return;
+  const przycisk = $("cw-ocen-ai");
+  przycisk.disabled = true;
+  przycisk.textContent = "🤖 Oceniam…";
+  $("cw-wynik").hidden = true;
+  try {
+    const wynik = await ocenAI(s.cw, tekst, stan.ustawienia);
+    if (stan.sesja !== s) return; // użytkownik przeszedł dalej w trakcie
+    pokazOceneWyj(wynik, "ai", tekst);
+  } catch (e) {
+    $("cw-wynik").innerHTML = `<div class="werdykt zle">Nie udało się ocenić.<span class="maly">${esc(e.message)} Możesz też ocenić sam.</span></div>`;
+    $("cw-wynik").hidden = false;
+  } finally {
+    przycisk.disabled = false;
+    przycisk.textContent = s.proba === 2 ? "🤖 Oceń ponownie" : "🤖 Oceń z AI";
+  }
+}
+
+// Wynik oceny AI: punkty, wskazówka i — jeśli nie wszystko — druga szansa.
+function pokazOceneWyj(wynik, sposob, tekst) {
+  const s = stan.sesja;
+  const c = s.cw;
+  const o = OCENY[wynik.ocena];
+  const lista = c.punkty.map((p, i) => `<li>${wynik.punkty[i] ? "✔" : "✘"} <span>${esc(p)}</span></li>`).join("");
+  const html = `<div class="werdykt ${o.klasa}">${o.tekst}
+      ${wynik.wskazowka ? `<span class="maly">${esc(wynik.wskazowka)}</span>` : ""}</div>
+    <div class="wyjasnienie"><b>Kluczowe punkty</b><ul class="lista-punktow">${lista}</ul></div>`;
+
+  if (wynik.ocena !== "dobrze" && s.proba === 1) {
+    s.proba = 2;
+    $("cw-wynik").innerHTML = html + `
+      <p class="opis maly">Popraw wyjaśnienie (dopisz brakujące punkty) i oceń jeszcze raz — albo zobacz wzorzec.</p>
+      <button id="cw-pokaz-wzorzec" class="poboczny pelny">Pokaż wzorcowe wyjaśnienie</button>`;
+    $("cw-wynik").hidden = false;
+    $("cw-pokaz-wzorzec").addEventListener("click", () => zakonczWyj(wynik, sposob, html));
+    return;
+  }
+  zakonczWyj(wynik, sposob, html);
+}
+
+function zakonczWyj(wynik, sposob, html) {
+  const s = stan.sesja;
+  const prefix = wynik.ocena === "dobrze" && s.proba === 2
+    ? html.replace("✔ Dobrze!", "✔ Dobrze! (za drugim podejściem)") : html;
+  zapiszIPokaz(wynik.ocena === "dobrze", prefix, {
+    ocena: wynik.ocena, sposob, punkty_ok: wynik.punkty.filter(Boolean).length, uruchomil: s.uruchomil,
+  });
+}
+
+// Samoocena: pokazujemy wzorzec i punkty, użytkownik zaznacza, które ujął.
+function pokazSamoocene(info) {
+  const s = stan.sesja;
+  const c = s.cw;
+  $("cw-wyj-tekst").disabled = true;
+  $("cw-ocen-ai").hidden = true;
+  $("cw-samoocena").hidden = true;
+  $("cw-kopiuj").hidden = true;
+  $("cw-wynik").innerHTML = `
+    ${info ? `<p class="opis maly">${info}</p>` : ""}
+    <div class="wyjasnienie"><b>Wzorcowe wyjaśnienie</b><br>${zPojeciami(c.wyjasnienie)}</div>
+    <div class="wyjasnienie"><b>Zaznacz punkty, które ująłeś</b>
+      <ul class="lista-punktow">${c.punkty.map((p, i) =>
+        `<li><input type="checkbox" id="sam-${i}"><label for="sam-${i}">${esc(p)}</label></li>`).join("")}</ul></div>
+    <button id="cw-zapisz-samoocene" class="glowny">Zapisz ocenę</button>`;
+  $("cw-wynik").hidden = false;
+  $("cw-zapisz-samoocene").addEventListener("click", () => {
+    const punkty = c.punkty.map((_, i) => $("sam-" + i).checked);
+    const ocena = ocenaZPunktow(punkty);
+    const o = OCENY[ocena];
+    zapiszIPokaz(ocena === "dobrze", `<div class="werdykt ${o.klasa}">${o.tekst}
+      <span class="maly">Samoocena: ${punkty.filter(Boolean).length} z ${punkty.length} punktów.</span></div>`,
+      { ocena, sposob: "samoocena", punkty_ok: punkty.filter(Boolean).length, uruchomil: s.uruchomil });
+  });
+}
+
+async function kopiujDoCzatu() {
+  const tekst = tekstWyjasnienia();
+  if (!tekst) return;
+  const doCzatu = tekstDoCzatu(stan.sesja.cw, tekst);
+  try {
+    await navigator.clipboard.writeText(doCzatu);
+    pokazSamoocene("📋 Skopiowane. Wklej w Claude albo ChatGPT, a potem zaznacz tu punkty, które czat uznał.");
+  } catch (e) {
+    // Gdy przeglądarka nie pozwala kopiować — pokazujemy tekst do ręcznego zaznaczenia.
+    $("cw-kopia-reczna").value = doCzatu;
+    $("cw-kopia-reczna").hidden = false;
+    $("cw-kopia-reczna").select();
+    pokazSamoocene("Nie udało się skopiować automatycznie — zaznacz tekst powyżej i skopiuj ręcznie.");
+  }
+}
+
+// ---------- Ustawienia ----------
+
+function pokazUstawienia() {
+  const u = stan.ustawienia;
+  $("ust-klucz").value = u.kluczApi;
+  $("ust-klucz").type = "password";
+  $("ust-pokaz").checked = false;
+  const znany = MODELE.some((m) => m.id === u.model);
+  $("ust-model").value = znany ? u.model : "";
+  $("ust-model-inny").value = znany ? "" : u.model;
+  $("ust-wynik").textContent = u.maKlucz() ? "Klucz zapisany na tym urządzeniu." : "Brak klucza.";
+  pokazEkran("ustawienia");
+}
+
+function odczytajFormularz() {
+  const u = stan.ustawienia;
+  u.kluczApi = $("ust-klucz").value.trim();
+  u.model = $("ust-model-inny").value.trim() || $("ust-model").value || MODELE[0].id;
+}
+
+function zapiszUstawienia() {
+  odczytajFormularz();
+  stan.ustawienia.zapisz();
+  $("ust-wynik").textContent = "✔ Zapisano.";
+}
+
+async function testujUstawienia() {
+  odczytajFormularz();
+  if (!stan.ustawienia.maKlucz()) { $("ust-wynik").textContent = "Najpierw wklej klucz."; return; }
+  $("ust-wynik").textContent = "Łączę się…";
+  try {
+    const odp = await testujPolaczenie(stan.ustawienia);
+    stan.ustawienia.zapisz();
+    $("ust-wynik").textContent = `✔ Działa (model odpowiedział: „${odp}”). Zapisano.`;
+  } catch (e) {
+    $("ust-wynik").textContent = "✘ " + e.message;
+  }
 }
 
 // ---------- Nawigacja między ćwiczeniami ----------

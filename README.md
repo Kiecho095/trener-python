@@ -1,6 +1,6 @@
 # Trener Python
 
-Etap 1: „Przewidź wynik” · Etap 2: „Znajdź błąd”
+Etap 1: „Przewidź wynik” · Etap 2: „Znajdź błąd” · Etap 3: „Wyjaśnij”
 
 Aplikacja w przeglądarce do nauki czytania kodu Python. Python działa w przeglądarce (Pyodide),
 postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa offline.
@@ -16,7 +16,8 @@ postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa off
 | `worker.js` | Ładuje Pythona (Pyodide) i wykonuje kod ćwiczenia |
 | `compare.js` | Ocena odpowiedzi: porównanie wyniku (tryb 1), linia i rodzaj błędu (tryb 2) |
 | `storage.js` | Zapis postępu + eksport/import do pliku |
-| `data/exercises.json` | 24 ćwiczenia „Przewidź wynik” + 20 „Znajdź błąd” (pole `typ`) |
+| `ai.js` | Ocena wyjaśnień przez OpenRouter, tekst do darmowego czatu, ustawienia (klucz, model) |
+| `data/exercises.json` | 24 „Przewidź wynik” + 20 „Znajdź błąd” + 16 „Wyjaśnij” (pole `typ`) |
 | `data/lessons.json` | Ściągawki do 9 tematów, „Jak szukać błędów”, rodzaje błędów, słowniczek |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Działanie offline i ikona na ekranie iPhone'a |
 | `tests/test_exercises.py` | Test treści ćwiczeń (na Macu) |
@@ -37,7 +38,7 @@ Potem w przeglądarce: <http://localhost:8765>. Zatrzymanie serwera: `Ctrl+C`.
 python3 tests/test_exercises.py      # treść ćwiczeń
 ```
 Testy w przeglądarce: przy działającym serwerze otwórz <http://localhost:8765/tests.html>
-i poczekaj ~30 s — na górze ma się pojawić „KONIEC: zaliczone 20, oblane 0”.
+i poczekaj ~30 s — na górze ma się pojawić „KONIEC: zaliczone 31, oblane 0” (AI testowane na udawanym serwerze — bez kosztów).
 
 ## Publikacja na GitHub Pages
 Adres: <https://kiecho095.github.io/trener-python/>. Po każdej zmianie:
@@ -49,13 +50,21 @@ git commit -m "Opis zmiany"     # zapisz punkt w historii
 git push                        # wyślij na GitHuba — strona odświeży się po ~1 min
 ```
 
+## Klucz OpenRouter (do oceny w „Wyjaśnij”)
+1. Załóż konto na <https://openrouter.ai>.
+2. **Keys → Create key**, nazwa np. „Trener Python”, ustaw **limit** (np. 2 $).
+3. W aplikacji: ⚙️ → wklej klucz → **Testuj połączenie** → Zapisz.
+4. Darmowy model wystarczy na start; przy limitach doładuj konto i wybierz Claude Haiku 5.5 (ok. 0,1 gr za ocenę).
+
+Klucz zostaje tylko w przeglądarce, na której go wpisałeś (telefon i Mac osobno).
+
 ## Instalacja na iPhonie
 1. Otwórz adres aplikacji w **Safari** (nie w Chrome).
-2. Poczekaj, aż u góry pojawi się „Python gotowy”.
+2. Poczekaj, aż u góry pojawi się „🟢 Python”.
 3. Przycisk **Udostępnij** (kwadrat ze strzałką) → **Do ekranu początkowego** → Dodaj.
 
 ## Lista kontrolna na telefonie
-- [ ] Ekran tematów pokazuje 8 tematów, u góry po chwili „Python gotowy”.
+- [ ] Ekran tematów pokazuje 8 tematów, u góry po chwili „🟢 Python”.
 - [ ] Wejście w „Start” pokazuje ściągawkę, przy drugim wejściu już nie.
 - [ ] Dotknięcie linii kodu pokazuje jej opis pod kodem.
 - [ ] Niebieskie podkreślone słowo otwiera słowniczek od dołu ekranu.
@@ -77,6 +86,16 @@ git push                        # wyślij na GitHuba — strona odświeży się 
 - [ ] Wynik: linia przed (czerwona) i po poprawce (zielona) + oba wyniki obok siebie.
 - [ ] Po zamknięciu i otwarciu aplikacji zostaje ostatnio wybrany tryb.
 - [ ] Postęp z etapu 1 nadal jest widoczny w „Postęp”.
+
+## Lista kontrolna — etap 3 („Wyjaśnij”)
+- [ ] Trzy zakładki trybów mieszczą się w jednej linii; „Wyjaśnij” pokazuje 8 tematów.
+- [ ] Bez klucza: brak przycisku „Oceń z AI”, jest informacja z linkiem do ⚙️.
+- [ ] „Oceń sam” i „Kopiuj do czatu” przy pustym polu proszą o wyjaśnienie (nie zdradzają wzorca).
+- [ ] „Kopiuj do czatu” → wklejenie w Claude/ChatGPT działa, potem zaznaczasz punkty.
+- [ ] ⚙️ → klucz → „Testuj połączenie” pokazuje ✔ Działa.
+- [ ] „Oceń z AI”: ocena, punkty ✔/✘, wskazówka; przy „Częściowo” można poprawić i ocenić ponownie.
+- [ ] Na końcu widać wzorcowe wyjaśnienie z tytułem ćwiczenia.
+- [ ] „Zapisz do pliku” w Postępie — plik NIE zawiera klucza.
 
 ## 3 ćwiczenia do ręcznego sprawdzenia
 - **if-03 „Kolejność elif”** — wynik `średnie`, mimo że 120 > 100.

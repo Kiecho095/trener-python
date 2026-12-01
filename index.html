@@ -15,16 +15,18 @@
 
 <header class="pasek">
   <button class="pasek-tytul" data-idz="tematy">🐍 Trener Python</button>
-  <span id="status-pythona" class="status">Ładuję Pythona…</span>
+  <span id="status-pythona" class="status" title="Stan Pythona">⏳ Python</span>
   <button class="pasek-przycisk" data-idz="statystyki">Postęp</button>
+  <button class="pasek-przycisk ikona" data-idz="ustawienia" aria-label="Ustawienia">⚙️</button>
 </header>
 
 <main>
   <!-- EKRAN: lista tematów -->
   <section id="ekran-tematy" class="ekran">
     <div class="tryby" role="tablist">
-      <button class="tryb" data-tryb="przewidz" role="tab">🔮 Przewidź wynik</button>
-      <button class="tryb" data-tryb="znajdz_blad" role="tab">🔍 Znajdź błąd</button>
+      <button class="tryb" data-tryb="przewidz" role="tab">🔮 Wynik</button>
+      <button class="tryb" data-tryb="znajdz_blad" role="tab">🔍 Błąd</button>
+      <button class="tryb" data-tryb="wyjasnij" role="tab">✍️ Wyjaśnij</button>
     </div>
     <p id="tryb-opis" class="opis"></p>
     <div id="lista-tematow"></div>
@@ -90,6 +92,20 @@
       <button id="cw-sprawdz-blad" class="glowny">Sprawdź</button>
     </div>
 
+    <div id="cw-wyj-blok" hidden>
+      <button id="cw-wyj-uruchom" class="poboczny pelny">▶️ Zobacz, co wypisuje</button>
+      <pre id="cw-wyj-wynik" class="kod-prosty wynik" hidden></pre>
+      <label for="cw-wyj-tekst" class="etykieta">Co robi ten kod i po co? (1–3 zdania, własnymi słowami)</label>
+      <textarea id="cw-wyj-tekst" class="zwykly" rows="4"></textarea>
+      <button id="cw-ocen-ai" class="glowny">🤖 Oceń z AI</button>
+      <p id="cw-wyj-info" class="opis maly"></p>
+      <div class="rzad">
+        <button id="cw-samoocena" class="poboczny">✋ Oceń sam</button>
+        <button id="cw-kopiuj" class="poboczny">📋 Kopiuj do czatu</button>
+      </div>
+      <textarea id="cw-kopia-reczna" class="zwykly" rows="6" readonly hidden></textarea>
+    </div>
+
     <div id="cw-wynik" hidden></div>
   </section>
 
@@ -117,6 +133,24 @@
   </section>
 </main>
 
+<!-- EKRAN: ustawienia AI -->
+<section id="ekran-ustawienia" class="ekran ustawienia" hidden>
+  <h1>Ustawienia AI</h1>
+  <p class="opis">Klucz jest potrzebny tylko do oceny w trybie „Wyjaśnij”. Bez niego możesz oceniać sam albo kopiować tekst do darmowego czatu.</p>
+  <label class="etykieta" for="ust-klucz">Klucz API OpenRouter</label>
+  <input id="ust-klucz" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="sk-or-…">
+  <label class="przelacznik"><input type="checkbox" id="ust-pokaz"> Pokaż klucz</label>
+  <label class="etykieta" for="ust-model">Model</label>
+  <select id="ust-model"></select>
+  <label class="etykieta" for="ust-model-inny">Albo inny model (identyfikator z openrouter.ai/models)</label>
+  <input id="ust-model-inny" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="np. deepseek/deepseek-v4.1-flash">
+  <button id="ust-zapisz" class="glowny">Zapisz</button>
+  <button id="ust-test" class="poboczny pelny">Testuj połączenie</button>
+  <p id="ust-wynik" class="opis"></p>
+  <p class="opis maly">🔒 Klucz jest zapisany tylko w tej przeglądarce. Nie trafia do pliku z postępem ani nigdzie poza OpenRouter. W OpenRouter ustaw limit wydatków dla tego klucza.</p>
+  <button id="ust-usun" class="tekstowy">Usuń klucz z tego urządzenia</button>
+</section>
+
 <!-- Wysuwany panel ze słowniczkiem -->
 <div id="panel" class="panel" hidden>
   <div class="panel-tresc">
@@ -129,6 +163,7 @@
 <script src="compare.js"></script>
 <script src="storage.js"></script>
 <script src="runner.js"></script>
+<script src="ai.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ LEKCJE = json.loads((FOLDER / "data" / "lessons.json").read_text(encoding="utf-8
 
 WYMAGANE_POLA = ["id", "typ", "temat", "poziom", "tytul", "kod", "podpowiedzi", "linie", "wyjasnienie", "pulapka"]
 POLA_BLEDU = ["cel", "linia_bledu", "poprawka", "rodzaj"]
-TYPY = ("przewidz", "znajdz_blad")
+TYPY = ("przewidz", "znajdz_blad", "wyjasnij")
 BLEDY = [c for c in CWICZENIA if c["typ"] == "znajdz_blad"]
 
 
@@ -54,6 +54,10 @@ def test_pola_i_unikalne_id():
         if c["typ"] == "znajdz_blad":
             for pole in POLA_BLEDU:
                 assert pole in c, f"{c['id']}: brak pola {pole}"
+        if c["typ"] == "wyjasnij":
+            assert isinstance(c.get("punkty"), list) and 2 <= len(c["punkty"]) <= 4, f"{c['id']}: 2–4 punkty kluczowe"
+            assert all(p.strip() for p in c["punkty"]), f"{c['id']}: pusty punkt"
+            assert len(c["wyjasnienie"]) >= 30, f"{c['id']}: za krótkie wzorcowe wyjaśnienie"
         assert c["poziom"] in (1, 2, 3), c["id"]
         assert len(c["podpowiedzi"]) == 2, f"{c['id']}: mają być 2 podpowiedzi"
 
