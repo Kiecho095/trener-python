@@ -1,15 +1,22 @@
-// app.js — ekrany i przebieg ćwiczenia.
-// Kolejność: tematy → (ściągawka przy pierwszym wejściu) → ćwiczenia → koniec tematu.
+// app.js — ekrany i przebieg ćwiczeń.
+// Dwa tryby: „przewidz" (co wypisze kod) i „znajdz_blad" (która linia jest błędna i dlaczego).
+// Kolejność: tematy → (ściągawki przy pierwszym wejściu) → ćwiczenia → koniec tematu.
 
 const $ = (id) => document.getElementById(id);
 
+const TRYBY = {
+  przewidz: { nazwa: "Przewidź wynik", opis: "Czytasz kod i zgadujesz, co wypisze. Zacznij od góry — tematy idą od najłatwiejszych." },
+  znajdz_blad: { nazwa: "Znajdź błąd", opis: "Kod ma jeden błąd. Uruchom go, porównaj z celem, wskaż błędną linię i rodzaj błędu." },
+};
+
 const stan = {
   cwiczenia: [],      // wszystkie ćwiczenia z exercises.json
-  lekcje: null,       // { tematy: [...], slowniczek: {...} }
+  lekcje: null,       // { tematy, slowniczek, recenzent, rodzaje_bledow }
   magazyn: new Magazyn(),
   runner: null,
+  tryb: "przewidz",
   temat: null,        // id bieżącego tematu
-  lista: [],          // ćwiczenia bieżącego tematu
+  lista: [],          // ćwiczenia bieżącego tematu w bieżącym trybie
   indeks: 0,          // które ćwiczenie z listy
   sesja: null,        // dane bieżącego podejścia (podpowiedzi, czas, próby…)
 };
@@ -27,6 +34,14 @@ function zPojeciami(tekst) {
     (_, klucz, etykieta) => `<button class="pojecie" data-pojecie="${klucz}">${etykieta || klucz}</button>`);
 }
 
+// Tekst do pokazania jako „co wypisał kod" — łącznie z błędem na końcu.
+function opisWyniku(w) {
+  if (w.przekroczonoCzas) return "(przerwano po 5 s)";
+  let t = w.wyjscie.replace(/\n$/, "");
+  if (w.blad) t += (t ? "\n" : "") + `${w.blad.typ}${w.blad.linia ? ` (linia ${w.blad.linia})` : ""}`;
+  return t || "(nic nie wypisuje)";
+}
+
 function pokazEkran(nazwa) {
   document.querySelectorAll(".ekran").forEach((e) => (e.hidden = e.id !== "ekran-" + nazwa));
   window.scrollTo(0, 0);
@@ -35,6 +50,10 @@ function pokazEkran(nazwa) {
 function nazwaTematu(id) {
   const t = stan.lekcje.tematy.find((t) => t.id === id);
   return t ? t.nazwa : id;
+}
+
+function rodzajBledu(id) {
+  return stan.lekcje.rodzaje_bledow.find((r) => r.id === id);
 }
 
 // ---------- Start ----------
@@ -46,6 +65,7 @@ async function start() {
   ]);
   stan.cwiczenia = cw;
   stan.lekcje = lek;
+  stan.tryb = TRYBY[stan.magazyn.dane.tryb] ? stan.magazyn.dane.tryb : "przewidz";
 
   // Python ładuje się w tle od razu — zanim użytkownik dojdzie do „Sprawdź".
   stan.runner = new Runner("worker.js");
@@ -63,6 +83,11 @@ async function start() {
 function podepnijZdarzenia() {
   document.querySelectorAll("[data-idz]").forEach((b) =>
     b.addEventListener("click", () => (b.dataset.idz === "statystyki" ? pokazStatystyki() : pokazTematy())));
+  document.querySelectorAll(".tryb").forEach((b) => b.addEventListener("click", () => {
+    stan.tryb = b.dataset.tryb;
+    stan.magazyn.ustawTryb(stan.tryb);
+    pokazTematy();
+  }));
 
   // Kliknięcie w pojęcie gdziekolwiek na stronie otwiera słowniczek.
   document.body.addEventListener("click", (e) => {
@@ -73,9 +98,17 @@ function podepnijZdarzenia() {
   $("panel").addEventListener("click", (e) => { if (e.target.id === "panel") $("panel").hidden = true; });
 
   $("cw-podpowiedz").addEventListener("click", pokazPodpowiedz);
-  $("cw-sciagawka").addEventListener("click", () => pokazSciagawke(stan.temat, true));
+  $("cw-sciagawka").addEventListener("click", () => pokazSciagawke(tematLekcji(stan.temat), () => pokazEkran("cwiczenie"), "Wróć do ćwiczenia"));
+  $("cw-jak-szukac").addEventListener("click", () => pokazSciagawke(stan.lekcje.recenzent, () => pokazEkran("cwiczenie"), "Wróć do ćwiczenia"));
+  $("cw-co-robi").addEventListener("click", coRobiLinia);
+
+  // Tryb „przewidz"
   $("cw-czy-blad").addEventListener("change", przelaczBlad);
-  $("cw-sprawdz").addEventListener("click", sprawdz);
+  $("cw-sprawdz").addEventListener("click", sprawdzPrzewidz);
+  // Tryb „znajdz_blad"
+  $("cw-uruchom").addEventListener("click", uruchomKodBledu);
+  $("cw-sprawdz-blad").addEventListener("click", sprawdzBlad);
+
   $("koniec-nastepny").addEventListener("click", nastepnyTemat);
 
   $("stat-eksport").addEventListener("click", eksportuj);
@@ -84,8 +117,11 @@ function podepnijZdarzenia() {
     if (confirm("Na pewno usunąć cały postęp? Tego nie da się cofnąć.")) { stan.magazyn.wyczysc(); pokazStatystyki(); }
   });
 
-  // Lista rodzajów błędów do wyboru.
+  // Listy wyboru: wyjątki (przewidz) i rodzaje błędów (znajdz_blad).
   $("cw-rodzaj-bledu").innerHTML = RODZAJE_BLEDOW.map((r) => `<option value="${r.typ}">${r.typ} — ${esc(r.opis)}</option>`).join("");
+  $("cw-rodzaj").innerHTML = `<option value="">— wybierz —</option>` +
+    stan.lekcje.rodzaje_bledow.map((r) => `<option value="${r.id}">${esc(r.nazwa)}</option>`).join("");
+  $("cw-rodzaj").addEventListener("change", pokazOpisRodzaju);
 }
 
 function pokazPojecie(klucz) {
@@ -96,18 +132,29 @@ function pokazPojecie(klucz) {
   $("panel").hidden = false;
 }
 
+function tematLekcji(id) {
+  return stan.lekcje.tematy.find((t) => t.id === id);
+}
+
 // ---------- Tematy ----------
 
-function cwiczeniaTematu(id) {
-  return stan.cwiczenia.filter((c) => c.temat === id).sort((a, b) => a.poziom - b.poziom);
+function cwiczeniaTematu(id, tryb = stan.tryb) {
+  return stan.cwiczenia.filter((c) => c.temat === id && c.typ === tryb).sort((a, b) => a.poziom - b.poziom);
+}
+
+function tematyTrybu(tryb = stan.tryb) {
+  return stan.lekcje.tematy.filter((t) => cwiczeniaTematu(t.id, tryb).length > 0);
 }
 
 function pokazTematy() {
+  document.querySelectorAll(".tryb").forEach((b) => b.classList.toggle("aktywny", b.dataset.tryb === stan.tryb));
+  $("tryb-opis").textContent = TRYBY[stan.tryb].opis;
+
   const ostatnie = stan.magazyn.ostatnieWyniki();
-  $("lista-tematow").innerHTML = stan.lekcje.tematy.map((t) => {
+  $("lista-tematow").innerHTML = tematyTrybu().map((t) => {
     const lista = cwiczeniaTematu(t.id);
     const dobre = lista.filter((c) => ostatnie[c.id] && ostatnie[c.id].poprawnie).length;
-    const proc = lista.length ? Math.round((dobre / lista.length) * 100) : 0;
+    const proc = Math.round((dobre / lista.length) * 100);
     return `<button class="temat" data-temat="${t.id}">
       <div class="temat-nazwa">${esc(t.nazwa)}</div>
       <div class="temat-info">${lista.length} ćwiczenia · poprawnie ${dobre}/${lista.length}</div>
@@ -126,56 +173,75 @@ function wejdzWTemat(id) {
   const pierwszeNiezrobione = stan.lista.findIndex((c) => !(ostatnie[c.id] && ostatnie[c.id].poprawnie));
   stan.indeks = pierwszeNiezrobione === -1 ? 0 : pierwszeNiezrobione;
 
-  if (!stan.magazyn.widzialSciagawke(id)) pokazSciagawke(id, false);
-  else pokazCwiczenie();
+  // Ściągawki, których użytkownik jeszcze nie widział — po kolei, potem ćwiczenie.
+  const doPokazania = [];
+  if (stan.tryb === "znajdz_blad" && !stan.magazyn.widzialSciagawke("recenzent")) doPokazania.push(stan.lekcje.recenzent);
+  if (!stan.magazyn.widzialSciagawke(id)) doPokazania.push(tematLekcji(id));
+  const pokazKolejna = () => {
+    const s = doPokazania.shift();
+    if (s) pokazSciagawke(s, pokazKolejna, doPokazania.length ? "Dalej" : "Zaczynamy");
+    else pokazCwiczenie();
+  };
+  pokazKolejna();
 }
 
-// zCwiczenia = true: otwarta przyciskiem w trakcie ćwiczenia, więc „Wróć do ćwiczenia" bez resetu.
-function pokazSciagawke(id, zCwiczenia) {
-  const t = stan.lekcje.tematy.find((t) => t.id === id);
-  $("sciagawka-tytul").textContent = t.nazwa;
-  $("sciagawka-punkty").innerHTML = t.punkty.map((p) => `<li>${zPojeciami(p)}</li>`).join("");
-  $("sciagawka-przyklad").textContent = t.przyklad;
-  $("sciagawka-wynik").textContent = t.wynik;
-  stan.magazyn.oznaczSciagawke(id);
-  const przycisk = $("sciagawka-dalej");
-  przycisk.textContent = zCwiczenia ? "Wróć do ćwiczenia" : "Zaczynamy";
-  przycisk.onclick = zCwiczenia ? () => pokazEkran("cwiczenie") : () => pokazCwiczenie();
+// Pokazuje ściągawkę (tematu albo „Jak szukać błędów"). Przycisk na dole wywołuje poKliknieciu.
+function pokazSciagawke(sciagawka, poKliknieciu, etykieta) {
+  $("sciagawka-tytul").textContent = sciagawka.nazwa;
+  $("sciagawka-punkty").innerHTML = sciagawka.punkty.map((p) => `<li>${zPojeciami(p)}</li>`).join("");
+  $("sciagawka-przyklad-blok").hidden = !sciagawka.przyklad;
+  if (sciagawka.przyklad) {
+    $("sciagawka-przyklad").textContent = sciagawka.przyklad;
+    $("sciagawka-wynik").textContent = sciagawka.wynik;
+  }
+  stan.magazyn.oznaczSciagawke(sciagawka.id);
+  $("sciagawka-dalej").textContent = etykieta;
+  $("sciagawka-dalej").onclick = poKliknieciu;
   pokazEkran("sciagawka");
 }
 
-// ---------- Ćwiczenie ----------
+// ---------- Ćwiczenie: część wspólna ----------
 
 function pokazCwiczenie() {
   const c = stan.lista[stan.indeks];
-  stan.sesja = { cw: c, start: Date.now(), podpowiedzi: 0, linie: new Set(), proba: 1, zakonczone: false, wynikKodu: null };
+  const blad = c.typ === "znajdz_blad";
+  stan.sesja = {
+    cw: c, start: Date.now(), podpowiedzi: 0, linie: new Set(), proba: 1, zakonczone: false,
+    wynikKodu: null, wybranaLinia: null, uruchomil: false,
+  };
 
   $("cw-licznik").textContent = `${nazwaTematu(c.temat)} · ${stan.indeks + 1} z ${stan.lista.length}`;
   $("cw-poziom").textContent = "●".repeat(c.poziom) + "○".repeat(3 - c.poziom);
   $("cw-tytul").textContent = c.tytul;
+  $("cw-polecenie").innerHTML = blad
+    ? `Znajdź linię z błędem. <span class="maly">Dotknij jej, żeby ją zaznaczyć.</span>`
+    : `Co wypisze ten kod? <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`;
 
-  // Kod: każda linia to przycisk — dotknięcie pokazuje opis linii.
+  // Kod: każda linia to przycisk.
   $("cw-kod").innerHTML = c.kod.split("\n").map((linia, i) =>
     `<button class="linia" data-nr="${i + 1}" role="listitem">
        <span class="linia-nr">${i + 1}</span><span class="linia-tekst">${esc(linia) || " "}</span>
      </button>`).join("");
-  $("cw-kod").querySelectorAll(".linia").forEach((b) => b.addEventListener("click", () => objasnijLinie(b.dataset.nr)));
+  $("cw-kod").querySelectorAll(".linia").forEach((b) =>
+    b.addEventListener("click", () => (blad ? zaznaczLinie(b.dataset.nr) : objasnijLinie(b.dataset.nr))));
 
   $("cw-objasnienie").hidden = true;
   $("cw-podpowiedzi").innerHTML = "";
   $("cw-podpowiedz").hidden = false;
   $("cw-podpowiedz").textContent = "💡 Podpowiedź 1";
-  $("cw-odpowiedz").value = "";
-  $("cw-czy-blad").checked = false;
-  przelaczBlad();
-  $("cw-odpowiedz-blok").hidden = false;
-  $("cw-sprawdz").disabled = false;
-  $("cw-sprawdz").textContent = "Sprawdź";
+  $("cw-co-robi").hidden = !blad;
+  $("cw-jak-szukac").hidden = !blad;
   $("cw-wynik").hidden = true;
   $("cw-wynik").innerHTML = "";
 
-  // Prawdziwy wynik liczymy od razu w tle, żeby „Sprawdź" działało natychmiast.
+  // Prawdziwy wynik liczymy od razu w tle, żeby „Sprawdź" i „Uruchom" działały natychmiast.
   stan.sesja.obietnicaWyniku = stan.runner.uruchom(c.kod);
+
+  $("cw-cel").hidden = !blad;
+  $("cw-odpowiedz-blok").hidden = blad;
+  $("cw-blad-blok").hidden = !blad;
+  if (blad) przygotujBlad(c);
+  else przygotujPrzewidz();
 
   pokazEkran("cwiczenie");
 }
@@ -198,6 +264,58 @@ function pokazPodpowiedz() {
   else $("cw-podpowiedz").hidden = true;
 }
 
+// Zapis wyniku + przycisk „Dalej" — wspólne dla obu trybów.
+function zapiszIPokaz(poprawnie, html, dodatkowe = {}) {
+  const s = stan.sesja;
+  if (s.zakonczone) return;
+  s.zakonczone = true;
+  stan.magazyn.dodajWynik({
+    cwiczenie: s.cw.id, typ: s.cw.typ, poprawnie, podejscie: s.proba,
+    podpowiedzi: s.podpowiedzi, objasnienia_linii: s.linie.size,
+    czas_s: Math.round((Date.now() - s.start) / 1000), ...dodatkowe,
+  });
+
+  // Podświetl linię, w której Python zgłosił błąd (przewidz) albo linię z błędem (znajdz_blad).
+  const nrBledu = s.cw.typ === "znajdz_blad" ? s.cw.linia_bledu : s.wynikKodu.blad && s.wynikKodu.blad.linia;
+  if (nrBledu) {
+    const el = $("cw-kod").querySelector(`.linia[data-nr="${nrBledu}"]`);
+    if (el) el.classList.add("z-bledem");
+  }
+
+  html += `<div class="wyjasnienie"><b>Wyjaśnienie</b><br>${zPojeciami(s.cw.wyjasnienie)}</div>`;
+  if (s.cw.pulapka) html += `<div class="pulapka">⚠️ <b>Pułapka:</b> ${zPojeciami(s.cw.pulapka)}</div>`;
+  html += `<button id="cw-dalej" class="glowny">Dalej</button>`;
+
+  $("cw-odpowiedz-blok").hidden = true;
+  $("cw-blad-blok").hidden = true;
+  $("cw-wynik").innerHTML = html;
+  $("cw-wynik").hidden = false;
+  $("cw-dalej").addEventListener("click", dalej);
+  $("cw-wynik").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Pierwsza błędna odpowiedź: bez zdradzania rozwiązania, zachęta do drugiej próby.
+function drugaSzansa(wskazowka, pokazRozwiazanie) {
+  stan.sesja.proba = 2;
+  $("cw-wynik").innerHTML = `
+    <div class="werdykt zle">Jeszcze nie — spróbuj raz jeszcze.
+      <span class="maly">${wskazowka}</span>
+    </div>
+    <button id="cw-pokaz-rozwiazanie" class="poboczny pelny">Pokaż rozwiązanie</button>`;
+  $("cw-wynik").hidden = false;
+  $("cw-pokaz-rozwiazanie").addEventListener("click", pokazRozwiazanie);
+}
+
+// ---------- Tryb „Przewidź wynik" ----------
+
+function przygotujPrzewidz() {
+  $("cw-odpowiedz").value = "";
+  $("cw-czy-blad").checked = false;
+  przelaczBlad();
+  $("cw-sprawdz").disabled = false;
+  $("cw-sprawdz").textContent = "Sprawdź";
+}
+
 function przelaczBlad() {
   const blad = $("cw-czy-blad").checked;
   $("cw-rodzaj-bledu").hidden = !blad;
@@ -206,56 +324,32 @@ function przelaczBlad() {
     : "Twoja odpowiedź (każda linia wyniku w osobnej linii)";
 }
 
-async function sprawdz() {
+function odpowiedzPrzewidz() {
+  return { tekst: $("cw-odpowiedz").value, blad: $("cw-czy-blad").checked ? $("cw-rodzaj-bledu").value : null };
+}
+
+async function sprawdzPrzewidz() {
   const s = stan.sesja;
-  const przycisk = $("cw-sprawdz");
-  przycisk.disabled = true;
-  przycisk.textContent = "Uruchamiam kod…";
+  $("cw-sprawdz").disabled = true;
+  $("cw-sprawdz").textContent = "Uruchamiam kod…";
 
   s.wynikKodu = await s.obietnicaWyniku;
-  const odpowiedz = { tekst: $("cw-odpowiedz").value, blad: $("cw-czy-blad").checked ? $("cw-rodzaj-bledu").value : null };
-  const ocena = porownaj(odpowiedz, s.wynikKodu);
+  const ocena = porownaj(odpowiedzPrzewidz(), s.wynikKodu);
 
-  if (ocena.poprawnie) return zakoncz(true, ocena);
-  if (s.proba === 1) return drugaSzansa();
-  return zakoncz(false, ocena);
-}
-
-// Pierwsza błędna odpowiedź: bez zdradzania rozwiązania, zachęta do drugiej próby.
-function drugaSzansa() {
-  stan.sesja.proba = 2;
-  $("cw-wynik").innerHTML = `
-    <div class="werdykt zle">Jeszcze nie — spróbuj raz jeszcze.
-      <span class="maly">Dotknij linii, żeby zobaczyć, co robią, albo weź podpowiedź. To normalne — tak się uczy czytania kodu.</span>
-    </div>
-    <button id="cw-pokaz-rozwiazanie" class="poboczny pelny">Pokaż rozwiązanie</button>`;
-  $("cw-wynik").hidden = false;
-  $("cw-pokaz-rozwiazanie").addEventListener("click", () => {
-    const odp = { tekst: $("cw-odpowiedz").value, blad: $("cw-czy-blad").checked ? $("cw-rodzaj-bledu").value : null };
-    zakoncz(false, porownaj(odp, stan.sesja.wynikKodu));
-  });
-  $("cw-sprawdz").disabled = false;
-  $("cw-sprawdz").textContent = "Sprawdź ponownie";
-}
-
-function zakoncz(poprawnie, ocena) {
-  const s = stan.sesja;
-  if (s.zakonczone) return;
-  s.zakonczone = true;
-  const c = s.cw;
-  const w = s.wynikKodu;
-
-  stan.magazyn.dodajWynik({
-    cwiczenie: c.id, typ: c.typ, poprawnie, podejscie: s.proba,
-    podpowiedzi: s.podpowiedzi, objasnienia_linii: s.linie.size,
-    czas_s: Math.round((Date.now() - s.start) / 1000),
-  });
-
-  // Podświetl linię, w której wystąpił błąd.
-  if (w.blad && w.blad.linia) {
-    const el = $("cw-kod").querySelector(`.linia[data-nr="${w.blad.linia}"]`);
-    if (el) el.classList.add("z-bledem");
+  if (ocena.poprawnie) return zakonczPrzewidz(true, ocena);
+  if (s.proba === 1) {
+    drugaSzansa("Dotknij linii, żeby zobaczyć, co robią, albo weź podpowiedź. To normalne — tak się uczy czytania kodu.",
+      () => zakonczPrzewidz(false, porownaj(odpowiedzPrzewidz(), s.wynikKodu)));
+    $("cw-sprawdz").disabled = false;
+    $("cw-sprawdz").textContent = "Sprawdź ponownie";
+    return;
   }
+  zakonczPrzewidz(false, ocena);
+}
+
+function zakonczPrzewidz(poprawnie, ocena) {
+  const s = stan.sesja;
+  const w = s.wynikKodu;
 
   let html = poprawnie
     ? `<div class="werdykt ok">✔ Dobrze!${s.proba === 2 ? ' <span class="maly">Za drugim podejściem — też się liczy.</span>' : ""}</div>`
@@ -279,17 +373,113 @@ function zakoncz(poprawnie, ocena) {
   } else if (ocena.bladTwoj) {
     html += `<div class="pulapka">Przewidziałeś błąd ${esc(ocena.bladTwoj)}, ale kod działa bez błędu.</div>`;
   }
-
-  html += `<div class="wyjasnienie"><b>Wyjaśnienie</b><br>${zPojeciami(c.wyjasnienie)}</div>`;
-  if (c.pulapka) html += `<div class="pulapka">⚠️ <b>Pułapka:</b> ${zPojeciami(c.pulapka)}</div>`;
-  html += `<button id="cw-dalej" class="glowny">Dalej</button>`;
-
-  $("cw-odpowiedz-blok").hidden = true;
-  $("cw-wynik").innerHTML = html;
-  $("cw-wynik").hidden = false;
-  $("cw-dalej").addEventListener("click", dalej);
-  $("cw-wynik").scrollIntoView({ behavior: "smooth", block: "start" });
+  zapiszIPokaz(poprawnie, html);
 }
+
+// ---------- Tryb „Znajdź błąd" ----------
+
+function przygotujBlad(c) {
+  const s = stan.sesja;
+  $("cw-cel-tekst").innerHTML = zPojeciami(c.cel);
+  $("cw-oczekiwany").textContent = "liczę…";
+  s.obietnicaOczekiwanego = stan.runner.uruchom(kodPoprawiony(c));
+  s.obietnicaOczekiwanego.then((w) => {
+    if (stan.sesja === s) $("cw-oczekiwany").textContent = opisWyniku(w);
+  });
+  $("cw-uruchomiony").hidden = true;
+  $("cw-uruchom").hidden = false;
+  $("cw-wybrana-linia").textContent = "Krok 1: dotknij linii z błędem";
+  $("cw-rodzaj").value = "";
+  pokazOpisRodzaju();
+  $("cw-sprawdz-blad").textContent = "Sprawdź";
+}
+
+// Pod listą pokazujemy przykład wybranego rodzaju błędu (na telefonie nie mieści się w liście).
+function pokazOpisRodzaju() {
+  const r = rodzajBledu($("cw-rodzaj").value);
+  $("cw-rodzaj-opis").textContent = r ? "Np. " + r.opis : "";
+}
+
+function zaznaczLinie(nr) {
+  const s = stan.sesja;
+  if (s.zakonczone) return;
+  s.wybranaLinia = Number(nr);
+  $("cw-kod").querySelectorAll(".linia").forEach((b) => b.classList.toggle("wybrana", b.dataset.nr === nr));
+  $("cw-wybrana-linia").textContent = `Krok 1: wybrana linia ${nr} ✔`;
+  $("cw-objasnienie").hidden = true;
+}
+
+function coRobiLinia() {
+  const s = stan.sesja;
+  if (!s.wybranaLinia) {
+    $("cw-objasnienie").innerHTML = "Najpierw dotknij linii w kodzie — potem pokażę, co robi.";
+  } else {
+    const nr = String(s.wybranaLinia);
+    s.linie.add(nr);
+    $("cw-objasnienie").innerHTML = `<b>Linia ${nr}:</b> ${zPojeciami(s.cw.linie[nr])}`;
+  }
+  $("cw-objasnienie").hidden = false;
+}
+
+async function uruchomKodBledu() {
+  const s = stan.sesja;
+  s.uruchomil = true;
+  $("cw-uruchom").textContent = "Uruchamiam…";
+  s.wynikKodu = await s.obietnicaWyniku;
+  $("cw-prawdziwy").textContent = opisWyniku(s.wynikKodu);
+  $("cw-uruchomiony").hidden = false;
+  $("cw-uruchom").hidden = true;
+}
+
+async function sprawdzBlad() {
+  const s = stan.sesja;
+  const odp = { linia: s.wybranaLinia, rodzaj: $("cw-rodzaj").value };
+  if (!odp.linia || !odp.rodzaj) {
+    $("cw-wynik").innerHTML = `<div class="werdykt zle">Brakuje odpowiedzi.<span class="maly">${!odp.linia ? "Dotknij linii z błędem w kodzie." : "Wybierz rodzaj błędu z listy."}</span></div>`;
+    $("cw-wynik").hidden = false;
+    return;
+  }
+  s.wynikKodu = await s.obietnicaWyniku;
+  const ocena = ocenBlad(odp, s.cw);
+
+  if (ocena.poprawnie) return zakonczBlad(true, ocena, odp);
+  if (s.proba === 1) {
+    const wsk = ocena.liniaOk ? "Linia jest dobra, ale rodzaj błędu nie." :
+      ocena.rodzajOk ? "Rodzaj błędu się zgadza, ale błąd jest w innej linii." :
+      "Uruchom kod i porównaj z oczekiwanym wynikiem — albo weź podpowiedź.";
+    drugaSzansa(wsk, () => {
+      const teraz = { linia: s.wybranaLinia, rodzaj: $("cw-rodzaj").value };
+      zakonczBlad(false, ocenBlad(teraz, s.cw), teraz);
+    });
+    $("cw-sprawdz-blad").textContent = "Sprawdź ponownie";
+    return;
+  }
+  zakonczBlad(false, ocena, odp);
+}
+
+async function zakonczBlad(poprawnie, ocena, odp) {
+  const s = stan.sesja;
+  const c = s.cw;
+  const oczekiwany = await s.obietnicaOczekiwanego;
+  const rodzaj = rodzajBledu(c.rodzaj);
+  const staraLinia = c.kod.split("\n")[c.linia_bledu - 1];
+
+  let html = poprawnie
+    ? `<div class="werdykt ok">✔ Dobrze!${s.proba === 2 ? ' <span class="maly">Za drugim podejściem — też się liczy.</span>' : ""}</div>`
+    : `<div class="werdykt zle">✘ Tym razem nie.
+         <span class="maly">${ocena.liniaOk ? "Linię wskazałeś dobrze." : `Wskazałeś linię ${odp.linia || "—"}.`}
+         ${ocena.rodzajOk ? "Rodzaj błędu dobry." : ""}</span></div>`;
+
+  html += `<div class="wyjasnienie"><b>Błąd: linia ${c.linia_bledu}</b> — ${esc(rodzaj ? rodzaj.nazwa : c.rodzaj)}
+    <div class="poprawka"><div class="minus">- ${esc(staraLinia)}</div><div class="plus">+ ${esc(c.poprawka)}</div></div></div>`;
+
+  html += `<table class="roznice"><tr><th>Z błędem wypisuje</th><th>Po poprawce</th></tr>
+    <tr><td><pre class="brak-margin">${esc(opisWyniku(s.wynikKodu))}</pre></td><td><pre class="brak-margin">${esc(opisWyniku(oczekiwany))}</pre></td></tr></table>`;
+
+  zapiszIPokaz(poprawnie, html, { linia_ok: ocena.liniaOk, rodzaj_ok: ocena.rodzajOk, uruchomil: s.uruchomil });
+}
+
+// ---------- Nawigacja między ćwiczeniami ----------
 
 function dalej() {
   if (stan.indeks + 1 < stan.lista.length) {
@@ -300,21 +490,19 @@ function dalej() {
   }
 }
 
-// ---------- Koniec tematu ----------
-
 function pokazKoniecTematu() {
   const ostatnie = stan.magazyn.ostatnieWyniki();
   const dobre = stan.lista.filter((c) => ostatnie[c.id] && ostatnie[c.id].poprawnie).length;
   $("koniec-podsumowanie").textContent = `${nazwaTematu(stan.temat)}: poprawnie ${dobre} z ${stan.lista.length}.` +
     (dobre < stan.lista.length ? " Błędne ćwiczenia możesz powtórzyć, wchodząc w temat jeszcze raz." : "");
-  const tematy = stan.lekcje.tematy;
+  const tematy = tematyTrybu();
   const i = tematy.findIndex((t) => t.id === stan.temat);
   $("koniec-nastepny").hidden = i + 1 >= tematy.length;
   pokazEkran("koniec");
 }
 
 function nastepnyTemat() {
-  const tematy = stan.lekcje.tematy;
+  const tematy = tematyTrybu();
   const i = tematy.findIndex((t) => t.id === stan.temat);
   if (i + 1 < tematy.length) wejdzWTemat(tematy[i + 1].id);
 }
@@ -323,11 +511,14 @@ function nastepnyTemat() {
 
 function pokazStatystyki() {
   const ostatnie = stan.magazyn.ostatnieWyniki();
-  $("stat-tematy").innerHTML = stan.lekcje.tematy.map((t) => {
-    const lista = cwiczeniaTematu(t.id);
-    const dobre = lista.filter((c) => ostatnie[c.id] && ostatnie[c.id].poprawnie).length;
-    return `<div class="stat-wiersz"><span>${esc(t.nazwa)}</span><span>${dobre}/${lista.length}</span></div>`;
-  }).join("");
+  $("stat-tematy").innerHTML = Object.entries(TRYBY).map(([tryb, info]) =>
+    `<p class="etykieta">${esc(info.nazwa)}</p>` +
+    tematyTrybu(tryb).map((t) => {
+      const lista = cwiczeniaTematu(t.id, tryb);
+      const dobre = lista.filter((c) => ostatnie[c.id] && ostatnie[c.id].poprawnie).length;
+      return `<div class="stat-wiersz"><span>${esc(t.nazwa)}</span><span>${dobre}/${lista.length}</span></div>`;
+    }).join("")
+  ).join("");
 
   // Ile razy każde ćwiczenie było źle — top 5.
   const bledy = {};
@@ -336,7 +527,8 @@ function pokazStatystyki() {
   $("stat-mylone").innerHTML = top.length
     ? top.map(([id, ile]) => {
         const c = stan.cwiczenia.find((c) => c.id === id);
-        return `<div class="stat-wiersz"><span>${esc(c ? c.tytul : id)}</span><span>${ile}× źle</span></div>`;
+        const tryb = c ? (c.typ === "znajdz_blad" ? "🔍 " : "🔮 ") : "";
+        return `<div class="stat-wiersz"><span>${tryb}${esc(c ? c.tytul : id)}</span><span>${ile}× źle</span></div>`;
       }).join("")
     : `<p class="opis">Na razie nic — tak trzymaj.</p>`;
   pokazEkran("statystyki");
@@ -357,6 +549,7 @@ function importuj(e) {
   plik.text().then((tekst) => {
     try {
       stan.magazyn.importujTekst(tekst);
+      stan.tryb = stan.magazyn.dane.tryb;
       alert("Postęp wczytany.");
       pokazStatystyki();
     } catch (err) {

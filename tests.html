@@ -67,6 +67,26 @@ async function main() {
     sprawdz(!w.poprawnie, "powinno być błędnie");
   });
 
+  // --- tryb „Znajdź błąd" (bez Pythona) ---
+  const przyklad = { kod: "a = 1\nprint(b)", linia_bledu: 2, poprawka: "print(a)", rodzaj: "zmienna" };
+  await test("kodPoprawiony podmienia jedną linię", () => {
+    sprawdz(kodPoprawiony(przyklad) === "a = 1\nprint(a)", "dostałem: " + kodPoprawiony(przyklad));
+    sprawdz(przyklad.kod === "a = 1\nprint(b)", "oryginał został zmieniony");
+  });
+  await test("ocenBlad: linia i rodzaj", () => {
+    sprawdz(ocenBlad({ linia: "2", rodzaj: "zmienna" }, przyklad).poprawnie, "dobra odpowiedź nie uznana");
+    const zlaLinia = ocenBlad({ linia: 1, rodzaj: "zmienna" }, przyklad);
+    sprawdz(!zlaLinia.poprawnie && !zlaLinia.liniaOk && zlaLinia.rodzajOk, "zła linia źle oceniona");
+    const zlyRodzaj = ocenBlad({ linia: 2, rodzaj: "typ" }, przyklad);
+    sprawdz(!zlyRodzaj.poprawnie && zlyRodzaj.liniaOk && !zlyRodzaj.rodzajOk, "zły rodzaj źle oceniony");
+  });
+  await test("zapamiętuje wybrany tryb", () => {
+    const m = new Magazyn("trener.test");
+    m.ustawTryb("znajdz_blad");
+    sprawdz(new Magazyn("trener.test").dane.tryb === "znajdz_blad", "tryb nie zapisany");
+    m.wyczysc();
+  });
+
   // --- zapis postępu ---
   await test("zapis i odczyt postępu", () => {
     const klucz = "trener.test";
@@ -131,6 +151,18 @@ async function main() {
       if (a.przekroczonoCzas) problemy.push(c.id + ": przekroczony czas");
       else if (a.blad && a.blad.typ === "SyntaxError") problemy.push(c.id + ": błąd składni");
       else if (JSON.stringify(a) !== JSON.stringify(b)) problemy.push(c.id + ": różne wyniki");
+    }
+    sprawdz(problemy.length === 0, problemy.join("; "));
+  });
+
+  const bledy = cwiczenia.filter((c) => c.typ === "znajdz_blad");
+  await test(`ćwiczenia z błędem (${bledy.length}): poprawka działa i zmienia wynik`, async () => {
+    const problemy = [];
+    for (const c of bledy) {
+      const zle = await runner.uruchom(c.kod);
+      const dobre = await runner.uruchom(kodPoprawiony(c));
+      if (dobre.blad || dobre.przekroczonoCzas) problemy.push(c.id + ": poprawiony kod nie działa");
+      else if (JSON.stringify(zle) === JSON.stringify(dobre)) problemy.push(c.id + ": ten sam wynik");
     }
     sprawdz(problemy.length === 0, problemy.join("; "));
   });

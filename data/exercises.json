@@ -481,5 +481,495 @@
     },
     "wyjasnienie": "Pierwsza kwota dodaje się (suma = 100), nic nie jest wypisywane. Druga to tekst \"50\" — 100 + \"50\" rzuca TypeError. except łapie tylko ValueError, więc błąd nie jest złapany i program staje w linii 4. Wynik: sam TypeError.",
     "pulapka": "except łapie tylko wskazany rodzaj błędu — inny przechodzi dalej."
+  },
+  {
+    "id": "blad-start-01",
+    "typ": "znajdz_blad",
+    "temat": "start",
+    "poziom": 1,
+    "tytul": "Literówka w nazwie",
+    "cel": "Wypisać imię najemcy.",
+    "kod": "imie = \"Anna\"\nprint(\"Najemca:\", Imie)",
+    "linia_bledu": 2,
+    "poprawka": "print(\"Najemca:\", imie)",
+    "rodzaj": "zmienna",
+    "podpowiedzi": [
+      "Uruchom kod — jaki błąd się pojawia?",
+      "Porównaj nazwę zmiennej w linii 1 i 2, litera po literze."
+    ],
+    "linie": {
+      "1": "Tworzy zmienną imie z tekstem \"Anna\".",
+      "2": "Wypisuje tekst „Najemca:” i wartość zmiennej Imie."
+    },
+    "wyjasnienie": "W linii 2 jest Imie (wielka litera), a zmienna nazywa się imie. Dla Pythona to dwie różne nazwy → NameError. Poprawka: imie.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-start-02",
+    "typ": "znajdz_blad",
+    "temat": "start",
+    "poziom": 1,
+    "tytul": "Nie ta zmienna",
+    "cel": "Wypisać zużycie (nowy odczyt minus stary).",
+    "kod": "stary = 80\nnowy = 120\nzuzycie = nowy - stary\nprint(\"Zużycie:\", stary)",
+    "linia_bledu": 4,
+    "poprawka": "print(\"Zużycie:\", zuzycie)",
+    "rodzaj": "zmienna",
+    "podpowiedzi": [
+      "Obliczenie w linii 3 jest dobre — sprawdź, co jest wypisywane.",
+      "Linia 4 wypisuje inną zmienną niż ta z wynikiem."
+    ],
+    "linie": {
+      "1": "Zmienna stary = 80.",
+      "2": "Zmienna nowy = 120.",
+      "3": "Liczy różnicę 120 − 80 i zapisuje w zuzycie.",
+      "4": "Wypisuje tekst „Zużycie:” i wartość zmiennej stary."
+    },
+    "wyjasnienie": "Linia 3 dobrze liczy zużycie (40), ale linia 4 wypisuje zmienną stary (80). Poprawka: wypisać zuzycie.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-typy-01",
+    "typ": "znajdz_blad",
+    "temat": "typy",
+    "poziom": 2,
+    "tytul": "Liczba jako tekst",
+    "cel": "Wypisać sumę dwóch faktur.",
+    "kod": "faktura_1 = 100\nfaktura_2 = \"50\"\nprint(faktura_1 + faktura_2)",
+    "linia_bledu": 2,
+    "poprawka": "faktura_2 = 50",
+    "rodzaj": "typ",
+    "podpowiedzi": [
+      "Uruchom — Python nie potrafi czegoś dodać. Czego?",
+      "Cudzysłowy zamieniają liczbę w tekst."
+    ],
+    "linie": {
+      "1": "Zmienna faktura_1 = 100 (liczba).",
+      "2": "Zmienna faktura_2 = \"50\" (w cudzysłowach).",
+      "3": "Wypisuje faktura_1 + faktura_2."
+    },
+    "wyjasnienie": "W linii 2 kwota jest w cudzysłowach, więc to tekst. Liczba + tekst → TypeError w linii 3, ale przyczyna jest w linii 2. Poprawka: faktura_2 = 50.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-typy-02",
+    "typ": "znajdz_blad",
+    "temat": "typy",
+    "poziom": 2,
+    "tytul": "Ucięta średnia",
+    "cel": "Policzyć średnią z 4 odczytów (suma 50).",
+    "kod": "suma = 50\nile = 4\nsrednia = suma // ile\nprint(srednia)",
+    "linia_bledu": 3,
+    "poprawka": "srednia = suma / ile",
+    "rodzaj": "operator",
+    "podpowiedzi": [
+      "Porównaj wynik z oczekiwanym — czego brakuje?",
+      "// obcina część po przecinku."
+    ],
+    "linie": {
+      "1": "Suma odczytów = 50.",
+      "2": "Liczba odczytów = 4.",
+      "3": "Dzieli sumę przez liczbę odczytów operatorem //.",
+      "4": "Wypisuje średnią."
+    },
+    "wyjasnienie": "// to dzielenie całkowite: 50 // 4 = 12. Średnia ma być 12.5, więc potrzebne jest zwykłe dzielenie /.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-if-01",
+    "typ": "znajdz_blad",
+    "temat": "if",
+    "poziom": 2,
+    "tytul": "Granica progu",
+    "cel": "Zużycie 200 i więcej oznaczyć jako „Wysokie”.",
+    "kod": "zuzycie = 200\nif zuzycie > 200:\n    print(\"Wysokie\")\nelse:\n    print(\"Normalne\")",
+    "linia_bledu": 2,
+    "poprawka": "if zuzycie >= 200:",
+    "rodzaj": "warunek",
+    "podpowiedzi": [
+      "Czy 200 > 200?",
+      "Cel mówi „200 i więcej” — jaki znak porównania to oznacza?"
+    ],
+    "linie": {
+      "1": "zuzycie = 200.",
+      "2": "Sprawdza, czy zuzycie jest większe od 200.",
+      "3": "Wypisuje „Wysokie”, gdy warunek prawdziwy.",
+      "4": "W przeciwnym razie…",
+      "5": "…wypisuje „Normalne”."
+    },
+    "wyjasnienie": "200 > 200 to fałsz, więc wypisuje się „Normalne”. Cel to „200 i więcej”, czyli >=. Poprawka: if zuzycie >= 200:",
+    "pulapka": null
+  },
+  {
+    "id": "blad-if-02",
+    "typ": "znajdz_blad",
+    "temat": "if",
+    "poziom": 3,
+    "tytul": "Dane z formularza",
+    "cel": "Wybrano mieszkanie 5 (formularz przysyła tekst) — wypisać „Mieszkanie 5”.",
+    "kod": "wybor = \"5\"\nif wybor == 5:\n    print(\"Mieszkanie 5\")\nelse:\n    print(\"Nie znaleziono\")",
+    "linia_bledu": 2,
+    "poprawka": "if int(wybor) == 5:",
+    "rodzaj": "typ",
+    "podpowiedzi": [
+      "Linia 1 jest poprawna — tak przychodzą dane. Gdzie trzeba je przerobić?",
+      "Tekst trzeba zamienić na liczbę: int(…)."
+    ],
+    "linie": {
+      "1": "wybor to tekst \"5\" — tak przychodzi z formularza.",
+      "2": "Porównuje wybor z liczbą 5.",
+      "3": "Wypisuje, gdy równe.",
+      "4": "W przeciwnym razie…",
+      "5": "…wypisuje „Nie znaleziono”."
+    },
+    "wyjasnienie": "Tekst \"5\" nigdy nie jest równy liczbie 5. Danych z linii 1 nie zmieniamy (tak przychodzą), więc w linii 2 zamieniamy tekst na liczbę: int(wybor) == 5.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-petle-01",
+    "typ": "znajdz_blad",
+    "temat": "petle",
+    "poziom": 2,
+    "tytul": "Brakujące piętro",
+    "cel": "Wypisać piętra 1, 2 i 3.",
+    "kod": "for pietro in range(1, 3):\n    print(\"Piętro\", pietro)",
+    "linia_bledu": 1,
+    "poprawka": "for pietro in range(1, 4):",
+    "rodzaj": "zakres",
+    "podpowiedzi": [
+      "Uruchom — którego piętra brakuje?",
+      "range nie wlicza górnej granicy."
+    ],
+    "linie": {
+      "1": "Pętla po liczbach z range(1, 3).",
+      "2": "Wypisuje numer piętra."
+    },
+    "wyjasnienie": "range(1, 3) to tylko 1 i 2. Żeby było 3, górna granica musi być 4: range(1, 4).",
+    "pulapka": null
+  },
+  {
+    "id": "blad-petle-02",
+    "typ": "znajdz_blad",
+    "temat": "petle",
+    "poziom": 3,
+    "tytul": "Za dużo wyników",
+    "cel": "Zsumować odczyty i wypisać TYLKO końcową sumę.",
+    "kod": "odczyty = [10, 20, 30]\nsuma = 0\nfor o in odczyty:\n    suma = suma + o\n    print(suma)",
+    "linia_bledu": 5,
+    "poprawka": "print(suma)",
+    "rodzaj": "wciecie",
+    "podpowiedzi": [
+      "Ile razy wykonuje się linia 5?",
+      "Co jest wcięte, wykonuje się w każdym obrocie pętli."
+    ],
+    "linie": {
+      "1": "Lista odczytów.",
+      "2": "Suma startuje od 0.",
+      "3": "Pętla po odczytach.",
+      "4": "Dodaje odczyt do sumy.",
+      "5": "Wypisuje sumę — linia jest wcięta."
+    },
+    "wyjasnienie": "print jest wcięty, więc wypisuje sumę po każdym odczycie (10, 30, 60). Bez wcięcia wykona się raz, po pętli: 60.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-listy-01",
+    "typ": "znajdz_blad",
+    "temat": "listy",
+    "poziom": 2,
+    "tytul": "Pierwszy odczyt",
+    "cel": "Wypisać pierwszy odczyt z listy.",
+    "kod": "odczyty = [105, 110, 118]\nprint(odczyty[1])",
+    "linia_bledu": 2,
+    "poprawka": "print(odczyty[0])",
+    "rodzaj": "zakres",
+    "podpowiedzi": [
+      "Od jakiego numeru liczy się indeksy?",
+      "Pierwszy element ma indeks 0."
+    ],
+    "linie": {
+      "1": "Lista trzech odczytów.",
+      "2": "Wypisuje element o indeksie 1."
+    },
+    "wyjasnienie": "Indeksy zaczynają się od 0, więc odczyty[1] to DRUGI element (110). Pierwszy to odczyty[0].",
+    "pulapka": null
+  },
+  {
+    "id": "blad-listy-02",
+    "typ": "znajdz_blad",
+    "temat": "listy",
+    "poziom": 3,
+    "tytul": "Zepsuty oryginał",
+    "cel": "Dopisać 4 do KOPII listy, a oryginał zostawić bez zmian.",
+    "kod": "stare = [1, 2, 3]\nnowe = stare\nnowe.append(4)\nprint(stare)",
+    "linia_bledu": 2,
+    "poprawka": "nowe = stare.copy()",
+    "rodzaj": "kopia",
+    "podpowiedzi": [
+      "Uruchom — czy oryginał został bez zmian?",
+      "= przy liście nie robi kopii."
+    ],
+    "linie": {
+      "1": "Oryginalna lista.",
+      "2": "Przypisuje listę stare do nazwy nowe.",
+      "3": "Dopisuje 4 do listy nowe.",
+      "4": "Wypisuje oryginał."
+    },
+    "wyjasnienie": "nowe = stare to dwie nazwy jednej listy, więc append zmienia też oryginał. Kopię robi stare.copy().",
+    "pulapka": null
+  },
+  {
+    "id": "blad-slowniki-01",
+    "typ": "znajdz_blad",
+    "temat": "slowniki",
+    "poziom": 2,
+    "tytul": "Wielka litera",
+    "cel": "Wypisać stawkę za wodę.",
+    "kod": "stawki = {\"woda\": 12.5, \"gaz\": 3.2}\nprint(stawki[\"Woda\"])",
+    "linia_bledu": 2,
+    "poprawka": "print(stawki[\"woda\"])",
+    "rodzaj": "klucz",
+    "podpowiedzi": [
+      "Uruchom — jaki błąd?",
+      "Porównaj zapis klucza w linii 1 i 2."
+    ],
+    "linie": {
+      "1": "Słownik stawek.",
+      "2": "Pobiera wartość spod klucza \"Woda\"."
+    },
+    "wyjasnienie": "W słowniku jest klucz \"woda\", a kod szuka \"Woda\". Wielkość liter ma znaczenie → KeyError.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-slowniki-02",
+    "typ": "znajdz_blad",
+    "temat": "slowniki",
+    "poziom": 3,
+    "tytul": "Zagnieżdżony kurs",
+    "cel": "Z odpowiedzi API wypisać kurs.",
+    "kod": "odp = {\"status\": \"ok\", \"dane\": {\"kurs\": 4.31}}\nprint(odp[\"kurs\"])",
+    "linia_bledu": 2,
+    "poprawka": "print(odp[\"dane\"][\"kurs\"])",
+    "rodzaj": "klucz",
+    "podpowiedzi": [
+      "Na jakim poziomie leży \"kurs\"?",
+      "Najpierw trzeba wejść w \"dane\"."
+    ],
+    "linie": {
+      "1": "Odpowiedź API: słownik, w którym pod \"dane\" jest kolejny słownik.",
+      "2": "Pobiera klucz \"kurs\" bezpośrednio z odp."
+    },
+    "wyjasnienie": "\"kurs\" jest wewnątrz \"dane\", nie na wierzchu odp → KeyError. Poprawnie: odp[\"dane\"][\"kurs\"].",
+    "pulapka": null
+  },
+  {
+    "id": "blad-funkcje-01",
+    "typ": "znajdz_blad",
+    "temat": "funkcje",
+    "poziom": 2,
+    "tytul": "Funkcja nic nie oddaje",
+    "cel": "Funkcja ma zwrócić kwotę brutto (netto × 1.23).",
+    "kod": "def brutto(netto):\n    wynik = netto * 1.23\n\nprint(brutto(100))",
+    "linia_bledu": 2,
+    "poprawka": "    return netto * 1.23",
+    "rodzaj": "return",
+    "podpowiedzi": [
+      "Uruchom — co wypisuje? Skąd się bierze None?",
+      "Czego brakuje w funkcji, żeby oddała wynik?"
+    ],
+    "linie": {
+      "1": "Definicja funkcji brutto z argumentem netto.",
+      "2": "Liczy netto × 1.23 i zapisuje w zmiennej wynik.",
+      "3": "Pusta linia.",
+      "4": "Wywołuje funkcję i wypisuje to, co zwróci."
+    },
+    "wyjasnienie": "Funkcja liczy wynik, ale go nie zwraca — bez return oddaje None. Poprawka: return netto * 1.23.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-funkcje-02",
+    "typ": "znajdz_blad",
+    "temat": "funkcje",
+    "poziom": 3,
+    "tytul": "Zły argument",
+    "cel": "Policzyć koszt: zużycie × stawka.",
+    "kod": "def koszt(zuzycie, stawka):\n    return zuzycie * zuzycie\n\nprint(koszt(10, 3))",
+    "linia_bledu": 2,
+    "poprawka": "    return zuzycie * stawka",
+    "rodzaj": "zmienna",
+    "podpowiedzi": [
+      "Którego argumentu funkcja w ogóle nie używa?",
+      "Wynik 100 = 10 × 10."
+    ],
+    "linie": {
+      "1": "Funkcja z argumentami zuzycie i stawka.",
+      "2": "Zwraca zuzycie pomnożone przez zuzycie.",
+      "3": "Pusta linia.",
+      "4": "Wywołuje koszt(10, 3) i wypisuje wynik."
+    },
+    "wyjasnienie": "Linia 2 mnoży zuzycie przez zuzycie (10 × 10 = 100), a stawka jest pominięta. Poprawka: zuzycie * stawka = 30.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-wyjatki-01",
+    "typ": "znajdz_blad",
+    "temat": "wyjatki",
+    "poziom": 2,
+    "tytul": "Dzielenie przez zero",
+    "cel": "Policzyć średnią z 2 odczytów o sumie 250.",
+    "kod": "suma = 250\nile = 0\ntry:\n    print(suma / ile)\nexcept ZeroDivisionError:\n    print(\"Brak odczytów\")",
+    "linia_bledu": 2,
+    "poprawka": "ile = 2",
+    "rodzaj": "zmienna",
+    "podpowiedzi": [
+      "Obsługa błędu działa dobrze — ale dlaczego w ogóle jest błąd?",
+      "Ile jest odczytów według celu?"
+    ],
+    "linie": {
+      "1": "Suma odczytów = 250.",
+      "2": "Liczba odczytów = 0.",
+      "3": "Spróbuj…",
+      "4": "…podzielić sumę przez liczbę odczytów.",
+      "5": "Gdy dzielenie przez zero…",
+      "6": "…wypisz „Brak odczytów”."
+    },
+    "wyjasnienie": "try/except działa poprawnie, ale ile = 0 jest złą wartością — odczyty są 2. Wtedy 250 / 2 = 125.0.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-wyjatki-02",
+    "typ": "znajdz_blad",
+    "temat": "wyjatki",
+    "poziom": 3,
+    "tytul": "Łapie nie ten błąd",
+    "cel": "Pominąć niepoprawny odczyt „brak” i wypisać resztę.",
+    "kod": "odczyty = [\"120\", \"brak\", \"130\"]\nfor o in odczyty:\n    try:\n        print(int(o))\n    except TypeError:\n        print(\"pomijam:\", o)",
+    "linia_bledu": 5,
+    "poprawka": "    except ValueError:",
+    "rodzaj": "wyjatek",
+    "podpowiedzi": [
+      "Uruchom — jaki błąd naprawdę rzuca int(\"brak\")?",
+      "except musi łapać dokładnie ten rodzaj błędu."
+    ],
+    "linie": {
+      "1": "Lista odczytów jako teksty.",
+      "2": "Pętla po odczytach.",
+      "3": "Spróbuj…",
+      "4": "…zamienić tekst na liczbę i wypisać.",
+      "5": "Łapie błąd TypeError.",
+      "6": "Wypisuje, który odczyt pominięto."
+    },
+    "wyjasnienie": "int(\"brak\") rzuca ValueError, a except łapie tylko TypeError — błąd przelatuje i program staje. Poprawka: except ValueError.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-zycie-01",
+    "typ": "znajdz_blad",
+    "temat": "zycie",
+    "poziom": 2,
+    "tytul": "Suma faktur",
+    "cel": "Zsumować wszystkie faktury.",
+    "kod": "faktury = [100, 250, 80]\nsuma = 0\nfor i in range(len(faktury) - 1):\n    suma = suma + faktury[i]\nprint(\"Suma faktur:\", suma)",
+    "linia_bledu": 3,
+    "poprawka": "for i in range(len(faktury)):",
+    "rodzaj": "zakres",
+    "podpowiedzi": [
+      "Ile faktur zostało zsumowanych? Której brakuje?",
+      "len(faktury) = 3; range(3 − 1) = 0, 1."
+    ],
+    "linie": {
+      "1": "Lista trzech faktur.",
+      "2": "Suma startuje od 0.",
+      "3": "Pętla po indeksach od 0 do len(faktury) − 1, bez górnej granicy.",
+      "4": "Dodaje fakturę o indeksie i.",
+      "5": "Wypisuje sumę."
+    },
+    "wyjasnienie": "range(len(faktury) - 1) to range(2) = 0, 1 — ostatnia faktura (80) jest pominięta. range(len(faktury)) obejmuje wszystkie.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-zycie-02",
+    "typ": "znajdz_blad",
+    "temat": "zycie",
+    "poziom": 3,
+    "tytul": "Zaległości z API",
+    "cel": "Wypisać lokale z zaległością (saldo poniżej zera).",
+    "kod": "odp = {\n    \"lokale\": [\n        {\"nr\": 12, \"saldo\": -50},\n        {\"nr\": 14, \"saldo\": 0},\n        {\"nr\": 15, \"saldo\": -20},\n    ]\n}\nfor lokal in odp[\"lokale\"]:\n    if lokal[\"saldo\"] > 0:\n        print(\"Zaległość:\", lokal[\"nr\"])",
+    "linia_bledu": 9,
+    "poprawka": "    if lokal[\"saldo\"] < 0:",
+    "rodzaj": "warunek",
+    "podpowiedzi": [
+      "Uruchom — kod nic nie wypisuje. Dlaczego żaden lokal nie przechodzi warunku?",
+      "Zaległość = saldo UJEMNE."
+    ],
+    "linie": {
+      "1": "Początek odpowiedzi API (słownik).",
+      "2": "Pod kluczem \"lokale\" jest lista…",
+      "3": "…słowników: lokal 12, saldo −50,",
+      "4": "lokal 14, saldo 0,",
+      "5": "lokal 15, saldo −20.",
+      "6": "Koniec listy.",
+      "7": "Koniec słownika.",
+      "8": "Pętla po każdym lokalu z listy.",
+      "9": "Sprawdza, czy saldo jest większe od zera.",
+      "10": "Wypisuje numer lokalu."
+    },
+    "wyjasnienie": "Warunek > 0 szuka dodatnich sald, a zaległość to saldo poniżej zera. Poprawka: < 0 — wtedy wypisze lokale 12 i 15.",
+    "pulapka": null
+  },
+  {
+    "id": "blad-zycie-03",
+    "typ": "znajdz_blad",
+    "temat": "zycie",
+    "poziom": 3,
+    "tytul": "Zużycie między odczytami",
+    "cel": "Policzyć zużycie między kolejnymi odczytami licznika.",
+    "kod": "def zuzycia(odczyty):\n    wynik = []\n    for i in range(1, len(odczyty)):\n        wynik.append(odczyty[i] - odczyty[i - 1])\n        return wynik\n\nprint(zuzycia([100, 110, 125, 131]))",
+    "linia_bledu": 5,
+    "poprawka": "    return wynik",
+    "rodzaj": "wciecie",
+    "podpowiedzi": [
+      "Uruchom — ile wyników jest na liście?",
+      "return kończy funkcję natychmiast. Gdzie powinien stać?"
+    ],
+    "linie": {
+      "1": "Funkcja przyjmuje listę odczytów.",
+      "2": "Pusta lista na wyniki.",
+      "3": "Pętla po indeksach od 1 do końca listy.",
+      "4": "Dopisuje różnicę: bieżący odczyt minus poprzedni.",
+      "5": "Zwraca listę wyników — linia jest wcięta w pętli.",
+      "6": "Pusta linia.",
+      "7": "Wywołuje funkcję z 4 odczytami i wypisuje wynik."
+    },
+    "wyjasnienie": "return jest wcięty w pętli, więc funkcja kończy się po pierwszym obrocie i zwraca [10]. Po przesunięciu return poza pętlę: [10, 15, 6].",
+    "pulapka": null
+  },
+  {
+    "id": "blad-zycie-04",
+    "typ": "znajdz_blad",
+    "temat": "zycie",
+    "poziom": 3,
+    "tytul": "Kwoty z arkusza",
+    "cel": "Zsumować kwoty z arkusza (przychodzą jako tekst).",
+    "kod": "wiersze = [\n    {\"lokal\": \"A\", \"kwota\": \"120.50\"},\n    {\"lokal\": \"B\", \"kwota\": \"80.00\"},\n]\nrazem = 0\nfor w in wiersze:\n    razem = razem + w[\"kwota\"]\nprint(\"Razem:\", razem)",
+    "linia_bledu": 7,
+    "poprawka": "    razem = razem + float(w[\"kwota\"])",
+    "rodzaj": "typ",
+    "podpowiedzi": [
+      "Uruchom — jaki błąd? Jakiego typu jest kwota?",
+      "Tekst z kropką zamienia się na liczbę przez float(…)."
+    ],
+    "linie": {
+      "1": "Lista wierszy z arkusza…",
+      "2": "…lokal A, kwota \"120.50\" (tekst),",
+      "3": "lokal B, kwota \"80.00\" (tekst).",
+      "4": "Koniec listy.",
+      "5": "Suma startuje od 0.",
+      "6": "Pętla po wierszach.",
+      "7": "Dodaje kwotę z wiersza do sumy.",
+      "8": "Wypisuje sumę."
+    },
+    "wyjasnienie": "Kwoty są tekstem, a 0 + \"120.50\" → TypeError. Dane z arkusza zostawiamy, a w linii 7 zamieniamy tekst na liczbę: float(w[\"kwota\"]). Wynik: 200.5.",
+    "pulapka": null
   }
 ]

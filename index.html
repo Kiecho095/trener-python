@@ -22,8 +22,11 @@
 <main>
   <!-- EKRAN: lista tematów -->
   <section id="ekran-tematy" class="ekran">
-    <h1>Przewidź wynik</h1>
-    <p class="opis">Czytasz kod i zgadujesz, co wypisze. Zacznij od góry — tematy idą od najłatwiejszych.</p>
+    <div class="tryby" role="tablist">
+      <button class="tryb" data-tryb="przewidz" role="tab">🔮 Przewidź wynik</button>
+      <button class="tryb" data-tryb="znajdz_blad" role="tab">🔍 Znajdź błąd</button>
+    </div>
+    <p id="tryb-opis" class="opis"></p>
     <div id="lista-tematow"></div>
   </section>
 
@@ -32,10 +35,12 @@
     <p class="nadtytul">Ściągawka</p>
     <h1 id="sciagawka-tytul"></h1>
     <ul id="sciagawka-punkty" class="punkty"></ul>
-    <p class="etykieta">Przykład</p>
-    <pre id="sciagawka-przyklad" class="kod-prosty"></pre>
-    <p class="etykieta">Wypisze</p>
-    <pre id="sciagawka-wynik" class="kod-prosty wynik"></pre>
+    <div id="sciagawka-przyklad-blok">
+      <p class="etykieta">Przykład</p>
+      <pre id="sciagawka-przyklad" class="kod-prosty"></pre>
+      <p class="etykieta">Wypisze</p>
+      <pre id="sciagawka-wynik" class="kod-prosty wynik"></pre>
+    </div>
     <button id="sciagawka-dalej" class="glowny">Zaczynamy</button>
   </section>
 
@@ -46,14 +51,21 @@
       <span id="cw-poziom" class="poziom"></span>
     </div>
     <h1 id="cw-tytul"></h1>
-    <p class="opis">Co wypisze ten kod? <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span></p>
+    <div id="cw-cel" class="cel" hidden>
+      <div><b>Cel:</b> <span id="cw-cel-tekst"></span></div>
+      <p class="etykieta">Oczekiwany wynik</p>
+      <pre id="cw-oczekiwany" class="kod-prosty wynik">liczę…</pre>
+    </div>
+    <p id="cw-polecenie" class="opis"></p>
 
     <div id="cw-kod" class="kod" role="list"></div>
     <div id="cw-objasnienie" class="dymek" hidden></div>
 
     <div class="rzad">
       <button id="cw-podpowiedz" class="poboczny">💡 Podpowiedź 1</button>
+      <button id="cw-co-robi" class="poboczny" hidden>❓ Co robi ta linia?</button>
       <button id="cw-sciagawka" class="poboczny">📄 Ściągawka</button>
+      <button id="cw-jak-szukac" class="poboczny" hidden>🔍 Jak szukać</button>
     </div>
     <div id="cw-podpowiedzi"></div>
 
@@ -63,6 +75,19 @@
       <label class="przelacznik"><input type="checkbox" id="cw-czy-blad"> Kod rzuci błąd</label>
       <select id="cw-rodzaj-bledu" hidden></select>
       <button id="cw-sprawdz" class="glowny">Sprawdź</button>
+    </div>
+
+    <div id="cw-blad-blok" hidden>
+      <button id="cw-uruchom" class="poboczny pelny">▶️ Uruchom kod</button>
+      <div id="cw-uruchomiony" hidden>
+        <p class="etykieta">Kod naprawdę wypisuje</p>
+        <pre id="cw-prawdziwy" class="kod-prosty wynik"></pre>
+      </div>
+      <p id="cw-wybrana-linia" class="etykieta">Krok 1: dotknij linii z błędem</p>
+      <label for="cw-rodzaj" class="etykieta">Krok 2: rodzaj błędu</label>
+      <select id="cw-rodzaj"></select>
+      <p id="cw-rodzaj-opis" class="opis maly"></p>
+      <button id="cw-sprawdz-blad" class="glowny">Sprawdź</button>
     </div>
 
     <div id="cw-wynik" hidden></div>

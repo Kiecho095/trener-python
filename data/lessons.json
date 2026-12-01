@@ -102,6 +102,19 @@
       ],
       "przyklad": "try:\n    int(\"abc\")\nexcept ValueError:\n    print(\"to nie liczba\")",
       "wynik": "to nie liczba"
+    },
+    {
+      "id": "zycie",
+      "nazwa": "Z życia: dłuższy kod",
+      "punkty": [
+        "Najpierw przeczytaj cel — błąd to miejsce, gdzie kod robi coś innego, niż miał.",
+        "Dane z API i arkuszy to zwykle [[lista|listy]] [[slownik|słowników]]: odp[\"lokale\"][0][\"nr\"].",
+        "Liczby z arkuszy i formularzy często przychodzą jako tekst — trzeba je zamienić przez [[int]]() albo [[float]]().",
+        "Przy pętli sprawdź: czy obejmuje WSZYSTKIE elementy i co jest w niej wcięte.",
+        "[[return]] wewnątrz pętli kończy funkcję już po pierwszym obrocie."
+      ],
+      "przyklad": "wiersz = {\"kwota\": \"80.50\"}\nprint(float(wiersz[\"kwota\"]) + 1)",
+      "wynik": "81.5"
     }
   ],
   "slowniczek": {
@@ -134,5 +147,69 @@
     "wyjatek": "Błąd w trakcie działania programu, np. IndexError. Niezłapany zatrzymuje program.",
     "try": "Blok „spróbuj” — jeśli w nim wystąpi błąd, Python skacze do except.",
     "except": "Blok łapiący wskazany rodzaj błędu."
-  }
+  },
+  "recenzent": {
+    "id": "recenzent",
+    "nazwa": "Jak szukać błędów",
+    "punkty": [
+      "1. Przeczytaj CEL — co kod ma zrobić i jaki ma być wynik.",
+      "2. Uruchom kod i porównaj prawdziwy wynik z oczekiwanym. Różnica to trop.",
+      "3. Jeśli jest błąd (np. KeyError), zacznij od wskazanej linii — ale przyczyna bywa wcześniej.",
+      "4. Śledź wartości zmiennych linia po linii, jak w trybie „Przewidź wynik”.",
+      "5. Najczęstsze winowajcy: [[range]] i [[indeks|indeksy]], znak porównania, [[wciecie|wcięcie]], brak [[return]], tekst zamiast liczby.",
+      "W każdym ćwiczeniu błąd jest w JEDNEJ linii."
+    ]
+  },
+  "rodzaje_bledow": [
+    {
+      "id": "zakres",
+      "nazwa": "Zły zakres / indeks",
+      "opis": "np. range(1, 3) zamiast range(1, 4), lista[1] zamiast lista[0]"
+    },
+    {
+      "id": "warunek",
+      "nazwa": "Zły warunek / porównanie",
+      "opis": "np. > zamiast >=, > zamiast <"
+    },
+    {
+      "id": "wciecie",
+      "nazwa": "Złe wcięcie",
+      "opis": "np. print albo return wcięty w pętli"
+    },
+    {
+      "id": "return",
+      "nazwa": "Brak return",
+      "opis": "funkcja liczy, ale nic nie zwraca (None)"
+    },
+    {
+      "id": "zmienna",
+      "nazwa": "Zła zmienna / wartość",
+      "opis": "literówka w nazwie, nie ta zmienna, zła wartość startowa"
+    },
+    {
+      "id": "typ",
+      "nazwa": "Zły typ danych",
+      "opis": "tekst zamiast liczby, brak int()/float()"
+    },
+    {
+      "id": "klucz",
+      "nazwa": "Zły klucz słownika",
+      "opis": "wielkość liter, nie ten poziom zagnieżdżenia"
+    },
+    {
+      "id": "operator",
+      "nazwa": "Zły operator",
+      "opis": "np. // zamiast /, + zamiast -"
+    },
+    {
+      "id": "kopia",
+      "nazwa": "Brak kopii listy",
+      "opis": "b = a zamiast b = a.copy()"
+    },
+    {
+      "id": "wyjatek",
+      "nazwa": "Łapany zły wyjątek",
+      "opis": "except łapie inny rodzaj błędu niż występuje"
+    }
+  ]
 }

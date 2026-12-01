@@ -14,6 +14,18 @@ CWICZENIA = json.loads((FOLDER / "data" / "exercises.json").read_text(encoding="
 LEKCJE = json.loads((FOLDER / "data" / "lessons.json").read_text(encoding="utf-8"))
 
 WYMAGANE_POLA = ["id", "typ", "temat", "poziom", "tytul", "kod", "podpowiedzi", "linie", "wyjasnienie", "pulapka"]
+POLA_BLEDU = ["cel", "linia_bledu", "poprawka", "rodzaj"]
+TYPY = ("przewidz", "znajdz_blad")
+BLEDY = [c for c in CWICZENIA if c["typ"] == "znajdz_blad"]
+
+
+def kod_poprawiony(c):
+    """Kod ćwiczenia z podmienioną błędną linią (tak samo liczy to aplikacja)."""
+    linie = c["kod"].split("\n")
+    linie[c["linia_bledu"] - 1] = c["poprawka"]
+    return "\n".join(linie)
+
+
 ZAKAZANE = ["input(", "import random", "import time", "open(", "import urllib", "import requests", "import socket"]
 
 
@@ -38,7 +50,10 @@ def test_pola_i_unikalne_id():
     for c in CWICZENIA:
         for pole in WYMAGANE_POLA:
             assert pole in c, f"{c.get('id')}: brak pola {pole}"
-        assert c["typ"] == "przewidz", c["id"]
+        assert c["typ"] in TYPY, c["id"]
+        if c["typ"] == "znajdz_blad":
+            for pole in POLA_BLEDU:
+                assert pole in c, f"{c['id']}: brak pola {pole}"
         assert c["poziom"] in (1, 2, 3), c["id"]
         assert len(c["podpowiedzi"]) == 2, f"{c['id']}: mają być 2 podpowiedzi"
 
@@ -74,6 +89,7 @@ def test_odnosniki_do_slowniczka():
     slowa = LEKCJE["slowniczek"]
     teksty = [c["wyjasnienie"] for c in CWICZENIA] + [t for c in CWICZENIA for t in c["linie"].values()]
     teksty += [p for t in LEKCJE["tematy"] for p in t["punkty"]]
+    teksty += LEKCJE["recenzent"]["punkty"]
     for tekst in teksty:
         for klucz in re.findall(r"\[\[([^\]|]+)", tekst):
             assert klucz in slowa, f"brak w słowniczku: {klucz}"
@@ -90,6 +106,27 @@ def test_kod_dziala_i_jest_powtarzalny():
         b = uruchom(c["kod"])
         assert a == b, f"{c['id']}: różne wyniki"
         assert "@@BLAD@@SyntaxError" not in a, f"{c['id']}: błąd składni"
+
+
+def test_bledy_jedna_linia_i_rozne_wyniki():
+    rodzaje = {r["id"] for r in LEKCJE["rodzaje_bledow"]}
+    for c in BLEDY:
+        n = len(c["kod"].split("\n"))
+        assert 1 <= c["linia_bledu"] <= n, f"{c['id']}: zła linia_bledu"
+        assert c["rodzaj"] in rodzaje, f"{c['id']}: nieznany rodzaj {c['rodzaj']}"
+        stara = c["kod"].split("\n")[c["linia_bledu"] - 1]
+        assert stara != c["poprawka"], f"{c['id']}: poprawka taka sama jak błąd"
+        assert "\n" not in c["poprawka"], f"{c['id']}: poprawka ma być jedną linią"
+        poprawny = uruchom(kod_poprawiony(c))
+        assert "@@BLAD@@" not in poprawny, f"{c['id']}: poprawiony kod rzuca błąd: {poprawny}"
+        assert poprawny.strip(), f"{c['id']}: poprawiony kod nic nie wypisuje"
+        assert uruchom(c["kod"]) != poprawny, f"{c['id']}: błąd nie zmienia wyniku"
+
+
+def test_kazdy_temat_ma_cwiczenia():
+    for t in LEKCJE["tematy"]:
+        typy = {c["typ"] for c in CWICZENIA if c["temat"] == t["id"]}
+        assert typy, f"temat {t['id']} bez ćwiczeń"
 
 
 if __name__ == "__main__":

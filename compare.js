@@ -60,5 +60,21 @@ function porownaj(odpowiedz, wynik) {
   };
 }
 
+// ---------- Tryb „Znajdź błąd" ----------
+
+// Kod ćwiczenia z podmienioną błędną linią — z niego liczymy oczekiwany wynik.
+function kodPoprawiony(cw) {
+  const linie = cw.kod.split("\n");
+  linie[cw.linia_bledu - 1] = cw.poprawka;
+  return linie.join("\n");
+}
+
+// odpowiedz = { linia: numer wskazanej linii, rodzaj: id rodzaju błędu }.
+function ocenBlad(odpowiedz, cw) {
+  const liniaOk = Number(odpowiedz.linia) === cw.linia_bledu;
+  const rodzajOk = odpowiedz.rodzaj === cw.rodzaj;
+  return { poprawnie: liniaOk && rodzajOk, liniaOk, rodzajOk };
+}
+
 // Pozwala użyć pliku także w testach Node (jeśli kiedyś będą potrzebne).
-if (typeof module !== "undefined") module.exports = { normalizujLinie, rozdzielOdpowiedz, porownaj, RODZAJE_BLEDOW };
+if (typeof module !== "undefined") module.exports = { normalizujLinie, rozdzielOdpowiedz, porownaj, kodPoprawiony, ocenBlad, RODZAJE_BLEDOW };

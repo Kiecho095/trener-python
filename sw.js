@@ -2,7 +2,7 @@
 // Pliki aplikacji: najpierw sieć (żeby dostawać poprawki), gdy brak sieci — kopia z pamięci.
 // Pliki Pythona (Pyodide z CDN): najpierw pamięć — są duże i się nie zmieniają.
 
-const WERSJA = "trener-v1";
+const WERSJA = "trener-v2";
 const PLIKI_APLIKACJI = [
   "./", "index.html", "styles.css", "app.js", "compare.js", "storage.js", "runner.js", "worker.js",
   "data/exercises.json", "data/lessons.json", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-512.png",

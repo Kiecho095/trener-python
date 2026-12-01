@@ -10,7 +10,7 @@ class Magazyn {
   }
 
   pusteDane() {
-    return { wersja: WERSJA_DANYCH, wyniki: [], widziane_sciagawki: [] };
+    return { wersja: WERSJA_DANYCH, wyniki: [], widziane_sciagawki: [], tryb: "przewidz" };
   }
 
   wczytaj() {
@@ -31,6 +31,7 @@ class Magazyn {
       wersja: obj.wersja || WERSJA_DANYCH,
       wyniki: obj.wyniki,
       widziane_sciagawki: Array.isArray(obj.widziane_sciagawki) ? obj.widziane_sciagawki : [],
+      tryb: obj.tryb || "przewidz",
     };
   }
 
@@ -41,6 +42,11 @@ class Magazyn {
   // wynik = { cwiczenie, typ, poprawnie, podejscie, podpowiedzi, objasnienia_linii, czas_s }
   dodajWynik(wynik) {
     this.dane.wyniki.push({ ...wynik, data: new Date().toISOString() });
+    this.zapisz();
+  }
+
+  ustawTryb(tryb) {
+    this.dane.tryb = tryb;
     this.zapisz();
   }
 
