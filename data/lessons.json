@@ -675,6 +675,11 @@
       "id": "argumenty",
       "nazwa": "Złe argumenty funkcji",
       "opis": "zła kolejność, brak argumentu (np. delimiter)"
+    },
+    {
+      "id": "wywolanie",
+      "nazwa": "Brak wywołania ()",
+      "opis": "nazwa funkcji bez nawiasów — funkcja się nie uruchamia"
     }
   ],
   "sledzenie": {

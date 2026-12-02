@@ -4629,5 +4629,587 @@
         "b2": "1"
       }
     ]
+  },
+  {
+    "id": "start-04",
+    "typ": "przewidz",
+    "temat": "start",
+    "poziom": 2,
+    "tytul": "Dwie wartości w print",
+    "kod": "lokal = \"{{lok}}\"\nmetraz = {{m}}\nprint(\"Lokal\", lokal)\nprint(lokal, metraz, \"m2\")",
+    "podpowiedzi": [
+      "Co pojawia się w wyniku w miejscu przecinka między wartościami w print?",
+      "Każdy przecinek w print = jedna spacja w wyniku. Linia 3 da „Lokal {{lok}}”."
+    ],
+    "linie": {
+      "1": "Zmienna lokal z tekstem \"{{lok}}\".",
+      "2": "Zmienna metraz z liczbą {{m}}.",
+      "3": "[[print]] dostaje DWIE wartości oddzielone przecinkiem: tekst „Lokal” i zmienną lokal.",
+      "4": "Tu trzy wartości: zmienna lokal, zmienna metraz i tekst „m2”."
+    },
+    "wyjasnienie": "Przecinki w print oddzielają wartości i same wstawiają między nie spację. Linia 3 wypisuje „Lokal {{lok}}”, a linia 4 trzy wartości po spacji: „{{lok}} {{m}} m2”.",
+    "pulapka": "Przecinek w print wstawia spację — nie trzeba jej dopisywać ręcznie.",
+    "warianty": [
+      {
+        "lok": "A3",
+        "m": "45"
+      },
+      {
+        "lok": "B12",
+        "m": "62"
+      },
+      {
+        "lok": "C7",
+        "m": "38"
+      },
+      {
+        "lok": "D1",
+        "m": "120"
+      },
+      {
+        "lok": "M4",
+        "m": "55"
+      }
+    ]
+  },
+  {
+    "id": "blad-start-03",
+    "typ": "znajdz_blad",
+    "temat": "start",
+    "poziom": 2,
+    "tytul": "Tekst + liczba",
+    "kod": "lokal = \"{{lok}}\"\nzuzycie = {{z}}\nopis = lokal + \": \" + zuzycie + \" kWh\"\nprint(opis)",
+    "podpowiedzi": [
+      "Uruchom kod — jaki błąd się pojawia i w której linii?",
+      "Znakiem + można skleić tylko tekst z tekstem. Liczbę trzeba najpierw zamienić na tekst: str(…)."
+    ],
+    "linie": {
+      "1": "Zmienna lokal — tekst \"{{lok}}\".",
+      "2": "Zmienna zuzycie — liczba {{z}} (bez cudzysłowów).",
+      "3": "Skleja teksty znakiem + w jeden opis.",
+      "4": "Wypisuje gotowy opis."
+    },
+    "wyjasnienie": "Linia 3 próbuje skleić tekst z liczbą {{z}} → TypeError (Python nie zgaduje, czy to ma być dodawanie, czy sklejanie). Poprawka: str(zuzycie) zamienia liczbę na tekst „{{z}}”, wynik: „{{lok}}: {{z}} kWh”.",
+    "pulapka": null,
+    "cel": "Wypisać lokal i jego zużycie prądu w jednej linii.",
+    "linia_bledu": 3,
+    "poprawka": "opis = lokal + \": \" + str(zuzycie) + \" kWh\"",
+    "rodzaj": "typ",
+    "warianty": [
+      {
+        "lok": "A3",
+        "z": "120"
+      },
+      {
+        "lok": "B12",
+        "z": "87"
+      },
+      {
+        "lok": "C7",
+        "z": "240"
+      },
+      {
+        "lok": "D1",
+        "z": "56"
+      },
+      {
+        "lok": "M4",
+        "z": "310"
+      }
+    ]
+  },
+  {
+    "id": "start-05",
+    "typ": "przewidz",
+    "temat": "start",
+    "poziom": 3,
+    "tytul": "sep i end",
+    "kod": "a = \"{{a}}\"\nb = {{b}}\nprint(a, b, sep=\"{{sep}}\")\nprint(a, end=\"{{end}}\")\nprint(b)",
+    "podpowiedzi": [
+      "Domyślnie print oddziela wartości spacją i kończy przejściem do nowej linii. sep i end to zmieniają.",
+      "Po linii 4 NIE ma nowej linii — linia 5 pisze dalej w tym samym wierszu."
+    ],
+    "linie": {
+      "1": "Zmienna a z tekstem \"{{a}}\".",
+      "2": "Zmienna b z liczbą {{b}}.",
+      "3": "sep= mówi, czym oddzielić wartości (zamiast zwykłej spacji).",
+      "4": "end= mówi, czym zakończyć wypisywanie (zamiast przejścia do nowej linii).",
+      "5": "Wypisuje b — tam, gdzie skończyła linia 4."
+    },
+    "wyjasnienie": "Linia 3: sep=\"{{sep}}\" zastępuje spację między wartościami → „{{a}}{{sep}}{{b}}”. Linia 4: end=\"{{end}}\" zastępuje przejście do nowej linii, więc linia 5 dopisuje {{b}} w tym samym wierszu → „{{a}}{{end}}{{b}}”.",
+    "pulapka": "end zastępuje przejście do nowej linii — następny print pisze dalej w tym samym wierszu.",
+    "warianty": [
+      {
+        "a": "A3",
+        "b": "45",
+        "sep": " | ",
+        "end": ": "
+      },
+      {
+        "a": "B12",
+        "b": "62",
+        "sep": ";",
+        "end": " = "
+      },
+      {
+        "a": "C7",
+        "b": "38",
+        "sep": " - ",
+        "end": ""
+      },
+      {
+        "a": "D1",
+        "b": "120",
+        "sep": ", ",
+        "end": " -> "
+      },
+      {
+        "a": "M4",
+        "b": "55",
+        "sep": "/",
+        "end": "|"
+      }
+    ]
+  },
+  {
+    "id": "blad-start-04",
+    "typ": "znajdz_blad",
+    "temat": "start",
+    "poziom": 3,
+    "tytul": "Wszystko w jednej linii",
+    "kod": "lok = \"{{lok}}\"\nprint(\"Raport lokalu\", lok, end=\" \")\nprint(\"Zużycie:\", {{z}}, end=\" | \")\nprint(\"Do zapłaty:\", {{k}})",
+    "podpowiedzi": [
+      "Uruchom kod i porównaj z oczekiwanym wynikiem — gdzie powinna być nowa linia?",
+      "Który print NIE powinien mieć end=…? Ten, po którym ma się zacząć nowa linia."
+    ],
+    "linie": {
+      "1": "Zmienna lok z numerem lokalu.",
+      "2": "Wypisuje nagłówek; end=\" \" kończy spacją zamiast nowej linii.",
+      "3": "Wypisuje zużycie; end=\" | \" kończy kreską — następny print pisze dalej w tej linii.",
+      "4": "Wypisuje kwotę i (domyślnie) przechodzi do nowej linii."
+    },
+    "wyjasnienie": "Nagłówek ma być w osobnej linii, ale linia 2 ma end=\" \", więc linia 3 dopisuje się w tym samym wierszu. Linia 3 ma end=\" | \" celowo — zużycie i kwota mają być razem. Poprawka: usunąć end z linii 2.",
+    "pulapka": null,
+    "cel": "Wypisać nagłówek raportu w osobnej linii, a pod nim zużycie i kwotę w jednej linii.",
+    "linia_bledu": 2,
+    "poprawka": "print(\"Raport lokalu\", lok)",
+    "rodzaj": "argumenty",
+    "warianty": [
+      {
+        "lok": "A3",
+        "z": "120",
+        "k": "85.5"
+      },
+      {
+        "lok": "B12",
+        "z": "87",
+        "k": "61.2"
+      },
+      {
+        "lok": "C7",
+        "z": "240",
+        "k": "168"
+      },
+      {
+        "lok": "D1",
+        "z": "56",
+        "k": "39.9"
+      },
+      {
+        "lok": "M4",
+        "z": "310",
+        "k": "217"
+      }
+    ]
+  },
+  {
+    "id": "blad-typy-03",
+    "typ": "znajdz_blad",
+    "temat": "typy",
+    "poziom": 3,
+    "tytul": "Porównanie tekstów",
+    "kod": "limit = \"{{lim}}\"\nodczyt = \"{{o}}\"\nif odczyt > limit:\n    print(\"Przekroczono limit\")\nelse:\n    print(\"W normie\")",
+    "podpowiedzi": [
+      "Jakiego [[typ|typu]] są limit i odczyt? Zwróć uwagę na cudzysłowy.",
+      "Teksty porównuje się znak po znaku, jak słowa w słowniku: liczy się PIERWSZY znak, nie wielkość liczby."
+    ],
+    "linie": {
+      "1": "Limit zapisany jako tekst (w cudzysłowach) — tak przychodzi np. z arkusza albo CSV.",
+      "2": "Odczyt — też tekst.",
+      "3": "Porównuje odczyt z limitem.",
+      "4": "Wypisuje ostrzeżenie, gdy odczyt jest większy.",
+      "5": "W przeciwnym razie…",
+      "6": "…wypisuje, że jest w normie."
+    },
+    "wyjasnienie": "Obie wartości to teksty, więc linia 3 porównuje je znak po znaku: pierwszy znak \"{{o}}\" to {{= str(o)[0]}}, a \"{{lim}}\" to {{= str(lim)[0]}}. Porównanie tekstów daje {{= str(o) > str(lim)}}, a liczb {{= o > lim}}. Poprawka: int(odczyt) > int(limit).",
+    "pulapka": null,
+    "cel": "Sprawdzić, czy odczyt przekracza limit.",
+    "linia_bledu": 3,
+    "poprawka": "if int(odczyt) > int(limit):",
+    "rodzaj": "typ",
+    "warianty": [
+      {
+        "o": "120",
+        "lim": "95"
+      },
+      {
+        "o": "85",
+        "lim": "700"
+      },
+      {
+        "o": "30",
+        "lim": "4"
+      },
+      {
+        "o": "9",
+        "lim": "10"
+      },
+      {
+        "o": "1000",
+        "lim": "250"
+      }
+    ]
+  },
+  {
+    "id": "sl-listy-03",
+    "typ": "sledz",
+    "temat": "listy",
+    "poziom": 1,
+    "tytul": "append krok po kroku",
+    "kod": "odczyty = []\nodczyty.append({{a}})\nodczyty.append({{b}})\nodczyty.append({{c}})\nprint(len(odczyty))",
+    "podpowiedzi": [
+      "Lista zaczyna się pusta: [].",
+      "append zawsze dokłada na KONIEC — kolejność to kolejność linii."
+    ],
+    "linie": {
+      "1": "Tworzy pustą [[lista|listę]].",
+      "2": "[[append]] dokłada {{a}} na koniec listy.",
+      "3": "Dokłada {{b}} na koniec.",
+      "4": "Dokłada {{c}} na koniec.",
+      "5": "[[len]] — ile elementów ma lista."
+    },
+    "wyjasnienie": "Lista rośnie po jednym elemencie: [] → [{{a}}] → [{{a}}, {{b}}] → [{{a}}, {{b}}, {{c}}]. Na końcu ma 3 elementy.",
+    "pulapka": null,
+    "sledz": [
+      "odczyty"
+    ],
+    "warianty": [
+      {
+        "a": "120",
+        "b": "135",
+        "c": "150"
+      },
+      {
+        "a": "8",
+        "b": "3",
+        "c": "5"
+      },
+      {
+        "a": "40",
+        "b": "40",
+        "c": "41"
+      },
+      {
+        "a": "1500",
+        "b": "1620",
+        "c": "1700"
+      },
+      {
+        "a": "7",
+        "b": "12",
+        "c": "2"
+      }
+    ]
+  },
+  {
+    "id": "slowniki-04",
+    "typ": "przewidz",
+    "temat": "slowniki",
+    "poziom": 1,
+    "tytul": "Zmiana wartości w słowniku",
+    "kod": "lokal = {\"numer\": \"{{lok}}\", \"czynsz\": {{c}}}\nlokal[\"czynsz\"] = {{n}}\nprint(lokal[\"numer\"], lokal[\"czynsz\"])",
+    "podpowiedzi": [
+      "Co się dzieje ze starą wartością, gdy przypiszesz coś pod ten sam klucz?",
+      "Klucz zostaje ten sam, zmienia się tylko wartość: czynsz to teraz {{n}}."
+    ],
+    "linie": {
+      "1": "[[slownik|Słownik]] z dwoma [[klucz|kluczami]]: numer i czynsz.",
+      "2": "Pod klucz \"czynsz\" wkłada nową wartość {{n}} — stara znika.",
+      "3": "Wypisuje wartość pod kluczem numer i pod kluczem czynsz."
+    },
+    "wyjasnienie": "Linia 2 nadpisuje wartość pod kluczem \"czynsz\": {{c}} znika, zostaje {{n}}. Linia 3 wypisuje „{{lok}} {{n}}”.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "lok": "A3",
+        "c": "1200",
+        "n": "1350"
+      },
+      {
+        "lok": "B12",
+        "c": "900",
+        "n": "950"
+      },
+      {
+        "lok": "C7",
+        "c": "2100",
+        "n": "1900"
+      },
+      {
+        "lok": "D1",
+        "c": "750",
+        "n": "800"
+      },
+      {
+        "lok": "M4",
+        "c": "1500",
+        "n": "1620"
+      }
+    ]
+  },
+  {
+    "id": "blad-funkcje-03",
+    "typ": "znajdz_blad",
+    "temat": "funkcje",
+    "poziom": 1,
+    "tytul": "Funkcja bez wywołania",
+    "kod": "def pokaz_saldo():\n    print(\"Saldo lokalu {{lok}}:\", {{s}})\npokaz_saldo",
+    "podpowiedzi": [
+      "Uruchom kod. Czy coś się wypisuje?",
+      "def tylko zapisuje funkcję. Żeby ją uruchomić, trzeba dopisać nawiasy: nazwa()."
+    ],
+    "linie": {
+      "1": "Definiuje [[funkcja|funkcję]] pokaz_saldo — na razie tylko ją zapisuje, nic nie wykonuje.",
+      "2": "Ciało funkcji: wypisuje saldo (wykona się dopiero przy wywołaniu).",
+      "3": "Nazwa funkcji — bez nawiasów."
+    },
+    "wyjasnienie": "Linie 1–2 tylko definiują funkcję. Linia 3 podaje samą nazwę, bez nawiasów — funkcja się nie uruchamia i nic się nie wypisuje. Poprawka: pokaz_saldo() → wypisze „Saldo lokalu {{lok}}: {{s}}”.",
+    "pulapka": null,
+    "cel": "Wypisać saldo lokalu {{lok}}.",
+    "linia_bledu": 3,
+    "poprawka": "pokaz_saldo()",
+    "rodzaj": "wywolanie",
+    "warianty": [
+      {
+        "lok": "A3",
+        "s": "-120"
+      },
+      {
+        "lok": "B12",
+        "s": "0"
+      },
+      {
+        "lok": "C7",
+        "s": "45.5"
+      },
+      {
+        "lok": "D1",
+        "s": "-300"
+      },
+      {
+        "lok": "M4",
+        "s": "80"
+      }
+    ]
+  },
+  {
+    "id": "wyjatki-04",
+    "typ": "przewidz",
+    "temat": "wyjatki",
+    "poziom": 1,
+    "tytul": "Błąd zatrzymuje program",
+    "kod": "print(\"Start\")\nkwota = {{k}} / {{d}}\nprint(\"Kwota:\", kwota)\nprint(\"Koniec\")",
+    "podpowiedzi": [
+      "Przez co dzieli linia 2? Czy da się tak podzielić?",
+      "Dzielenie przez 0 to [[wyjatek|wyjątek]] ZeroDivisionError. Po wyjątku program się zatrzymuje."
+    ],
+    "linie": {
+      "1": "Wypisuje „Start”.",
+      "2": "Dzieli {{k}} przez {{d}}.",
+      "3": "Wypisuje wynik dzielenia.",
+      "4": "Wypisuje „Koniec”."
+    },
+    "wyjasnienie": "Linia 1 wypisuje „Start”. Linia 2 dzieli {{k}} przez 0 → ZeroDivisionError. Program zatrzymuje się w tym miejscu, więc linie 3 i 4 już się nie wykonują.",
+    "pulapka": "Po nieobsłużonym błędzie program staje — dalsze linie się nie wykonują.",
+    "warianty": [
+      {
+        "k": "1200",
+        "d": "0"
+      },
+      {
+        "k": "450",
+        "d": "0"
+      },
+      {
+        "k": "99",
+        "d": "0"
+      },
+      {
+        "k": "3000",
+        "d": "0"
+      },
+      {
+        "k": "75",
+        "d": "0"
+      }
+    ]
+  },
+  {
+    "id": "zycie-01",
+    "typ": "przewidz",
+    "temat": "zycie",
+    "poziom": 1,
+    "tytul": "Suma dwóch faktur",
+    "kod": "faktura_1 = {{a}}\nfaktura_2 = {{b}}\nrazem = faktura_1 + faktura_2\nprint(\"Razem:\", razem)",
+    "podpowiedzi": [
+      "Obie kwoty to liczby — znak + je dodaje.",
+      "Wynik: {{a}} + {{b}}."
+    ],
+    "linie": {
+      "1": "Kwota pierwszej faktury.",
+      "2": "Kwota drugiej faktury.",
+      "3": "Dodaje obie kwoty.",
+      "4": "Wypisuje tekst i sumę."
+    },
+    "wyjasnienie": "Linia 3 dodaje {{a}} i {{b}}, więc razem = {{= a + b}}. Linia 4 wypisuje „Razem: {{= a + b}}”.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "a": "450",
+        "b": "120"
+      },
+      {
+        "a": "1200",
+        "b": "350"
+      },
+      {
+        "a": "75.5",
+        "b": "24"
+      },
+      {
+        "a": "310",
+        "b": "90"
+      },
+      {
+        "a": "88",
+        "b": "12.5"
+      }
+    ]
+  },
+  {
+    "id": "sl-zycie-03",
+    "typ": "sledz",
+    "temat": "zycie",
+    "poziom": 1,
+    "tytul": "Odczyt minus odczyt",
+    "kod": "stary = {{s}}\nnowy = {{n}}\nzuzycie = nowy - stary\nkoszt = zuzycie * {{c}}\nprint(zuzycie, koszt)",
+    "podpowiedzi": [
+      "Każda linia tworzy jedną nową zmienną — po kolei.",
+      "zuzycie = {{n}} − {{s}}. Koszt to zużycie razy {{c}}."
+    ],
+    "linie": {
+      "1": "Poprzedni odczyt licznika wody (m³).",
+      "2": "Obecny odczyt.",
+      "3": "Zużycie = nowy odczyt minus stary.",
+      "4": "Koszt = zużycie razy stawka {{c}} zł za m³.",
+      "5": "Wypisuje zużycie i koszt."
+    },
+    "wyjasnienie": "stary = {{s}}, nowy = {{n}}, zuzycie = {{n}} − {{s}} = {{= n - s}}, koszt = {{= n - s}} × {{c}} = {{= (n - s) * c}}.",
+    "pulapka": null,
+    "sledz": [
+      "stary",
+      "nowy",
+      "zuzycie",
+      "koszt"
+    ],
+    "warianty": [
+      {
+        "s": "120",
+        "n": "135",
+        "c": "12"
+      },
+      {
+        "s": "458",
+        "n": "470",
+        "c": "15"
+      },
+      {
+        "s": "1003",
+        "n": "1021",
+        "c": "11"
+      },
+      {
+        "s": "77",
+        "n": "80",
+        "c": "14"
+      },
+      {
+        "s": "250",
+        "n": "262",
+        "c": "13"
+      }
+    ]
+  },
+  {
+    "id": "zycie-02",
+    "typ": "przewidz",
+    "temat": "zycie",
+    "poziom": 2,
+    "tytul": "Najemcy z zaległością",
+    "kod": "saldo = {\"{{a}}\": {{sa}}, \"{{b}}\": {{sb}}, \"{{c}}\": {{sc}}}\nfor lokal, kwota in saldo.items():\n    if kwota < 0:\n        print(lokal, kwota)",
+    "podpowiedzi": [
+      "Które salda są mniejsze od zera? Uwaga na 0.",
+      "0 < 0 to fałsz — saldo zero nie jest zaległością. Kolejność wypisywania = kolejność w słowniku."
+    ],
+    "linie": {
+      "1": "Saldo każdego lokalu: ujemne = najemca jest winien pieniądze.",
+      "2": "[[for|Pętla]] po parach klucz–wartość ([[items]]): lokal i jego kwota.",
+      "3": "Warunek: tylko kwoty mniejsze od zera.",
+      "4": "Wypisuje lokal i kwotę."
+    },
+    "wyjasnienie": "Pętla przechodzi po lokalach w kolejności ze słownika, a if przepuszcza tylko ujemne salda. Wypisze: {{= '; '.join(str(l) + ' ' + str(k) for l, k in [(a, sa), (b, sb), (c, sc)] if k < 0)}}. Salda 0 i dodatnie nie przechodzą przez warunek.",
+    "pulapka": "Saldo 0 nie spełnia warunku kwota < 0.",
+    "warianty": [
+      {
+        "a": "A3",
+        "sa": "-120",
+        "b": "B12",
+        "sb": "0",
+        "c": "C7",
+        "sc": "-45"
+      },
+      {
+        "a": "D1",
+        "sa": "0",
+        "b": "M4",
+        "sb": "-300",
+        "c": "A1",
+        "sc": "-10"
+      },
+      {
+        "a": "B2",
+        "sa": "-80",
+        "b": "C3",
+        "sb": "20",
+        "c": "D4",
+        "sc": "0"
+      },
+      {
+        "a": "M1",
+        "sa": "0",
+        "b": "M2",
+        "sb": "-15",
+        "c": "M3",
+        "sc": "-15"
+      },
+      {
+        "a": "A5",
+        "sa": "-200",
+        "b": "A6",
+        "sb": "-1",
+        "c": "A7",
+        "sc": "0"
+      }
+    ]
   }
 ]
