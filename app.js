@@ -534,6 +534,7 @@ async function sprawdzPrzewidz() {
 function wskazowkaPrzewidz(ocena) {
   if (ocena.bladPrawdziwy && !ocena.bladTwoj) return "Czy program na pewno dojdzie do końca? Sprawdź, czy któraś linia nie spowoduje błędu.";
   if (!ocena.bladPrawdziwy && ocena.bladTwoj) return "Ten kod działa bez błędu — wpisz, co wypisze.";
+  if (ocena.wielkoscLiter) return "Prawie! Sprawdź wielkie i małe litery — Python wypisuje tekst dokładnie tak, jak jest w kodzie.";
   if (ocena.brakuje && !ocena.nadmiar) return "Program wypisuje więcej, niż wpisałeś. Wpisz wynik CAŁEGO programu — sprawdź każdy print, także te poza if i pętlą.";
   if (ocena.nadmiar && !ocena.brakuje) return "Wpisałeś więcej linii, niż wypisze program — któryś print się nie wykona (np. warunek jest fałszywy).";
   return "Któraś linia wyniku się nie zgadza. Dotknij linii kodu, żeby zobaczyć, co robią, albo weź podpowiedź.";
@@ -543,8 +544,10 @@ function zakonczPrzewidz(poprawnie, ocena) {
   const s = stan.sesja;
   const w = s.wynikKodu;
 
+  const drobne = poprawnie && ocena.drobne.length
+    ? `<span class="maly">Zaliczone mimo drobnej różnicy w pisowni: ${ocena.drobne.map((r) => `„${esc(r.twoja)}” → „${esc(r.prawdziwa)}”`).join(", ")}.</span>` : "";
   let html = poprawnie
-    ? `<div class="werdykt ok">✔ Dobrze!${s.proba === 2 ? ' <span class="maly">Za drugim podejściem — też się liczy.</span>' : ""}</div>`
+    ? `<div class="werdykt ok">✔ Dobrze!${s.proba === 2 ? ' <span class="maly">Za drugim podejściem — też się liczy.</span>' : ""}${drobne}</div>`
     : `<div class="werdykt zle">✘ Tym razem nie. Zobacz, czym różni się wynik.</div>`;
 
   // Tabela: twoja odpowiedź vs prawdziwy wynik, linia po linii.

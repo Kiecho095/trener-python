@@ -36,6 +36,41 @@ function rozdzielOdpowiedz(tekst, wybranyBlad) {
   return { linie, blad };
 }
 
+// ---------- Wyrozumiałość dla pisowni ----------
+// Liczy się logika, nie klawiatura telefonu. Zaliczamy: brak polskich znaków, nadmiarowe spacje
+// i JEDNĄ literówkę w literach. NIE zaliczamy różnic w cyfrach, znakach i wielkości liter
+// (np. 12 ≠ 120, [1,2] ≠ [1, 2], true ≠ True) — bo to właśnie są lekcje.
+
+const OGONKI = { ą: "a", ć: "c", ę: "e", ł: "l", ń: "n", ó: "o", ś: "s", ź: "z", ż: "z",
+                 Ą: "A", Ć: "C", Ę: "E", Ł: "L", Ń: "N", Ó: "O", Ś: "S", Ź: "Z", Ż: "Z" };
+
+function bezOgonkow(tekst) {
+  return tekst.replace(/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, (z) => OGONKI[z]).replace(/ {2,}/g, " ").trim();
+}
+
+// Odległość edycyjna: ile pojedynczych zmian liter dzieli dwa teksty.
+function odleglosc(a, b) {
+  let poprzedni = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const biezacy = [i];
+    for (let j = 1; j <= b.length; j++)
+      biezacy[j] = Math.min(poprzedni[j] + 1, biezacy[j - 1] + 1, poprzedni[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    poprzedni = biezacy;
+  }
+  return poprzedni[b.length];
+}
+
+// "dokladnie" | "pisownia" (ogonki/spacje) | "literowka" (jedna litera) | null (różne).
+function porownajLinie(twoja, prawdziwa) {
+  if (twoja === prawdziwa) return "dokladnie";
+  const a = bezOgonkow(twoja), b = bezOgonkow(prawdziwa);
+  if (a === b) return "pisownia";
+  const bezLiter = (t) => t.replace(/[a-zA-Z]/g, "");
+  const tylkoWielkoscLiter = a.toLowerCase() === b.toLowerCase();
+  if (b.length >= 5 && !tylkoWielkoscLiter && bezLiter(a) === bezLiter(b) && odleglosc(a, b) <= 1) return "literowka";
+  return null;
+}
+
 // Zestawia linie odpowiedzi z prawdziwymi tak, jak robią to narzędzia do porównywania tekstu:
 // najpierw szuka najdłuższego wspólnego ciągu linii (te są ✔), a resztę ustawia obok siebie.
 // Dzięki temu brakująca linia na początku nie psuje oceny wszystkich kolejnych.
@@ -44,7 +79,7 @@ function dopasujLinie(twoje, prawdziwe) {
   const d = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i--)
     for (let j = m - 1; j >= 0; j--)
-      d[i][j] = twoje[i] === prawdziwe[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+      d[i][j] = porownajLinie(twoje[i], prawdziwe[j]) ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
 
   const wiersze = [];
   let i = 0, j = 0, zaTwoje = [], zaPrawdziwe = [];
@@ -54,7 +89,12 @@ function dopasujLinie(twoje, prawdziwe) {
     zaTwoje = []; zaPrawdziwe = [];
   };
   while (i < n && j < m) {
-    if (twoje[i] === prawdziwe[j]) { oproznij(); wiersze.push({ twoja: twoje[i], prawdziwa: prawdziwe[j], zgodna: true }); i++; j++; }
+    const zgodnosc = porownajLinie(twoje[i], prawdziwe[j]);
+    if (zgodnosc) {
+      oproznij();
+      wiersze.push({ twoja: twoje[i], prawdziwa: prawdziwe[j], zgodna: true, drobna: zgodnosc === "dokladnie" ? null : zgodnosc });
+      i++; j++;
+    }
     else if (d[i + 1][j] >= d[i][j + 1]) zaTwoje.push(twoje[i++]);
     else zaPrawdziwe.push(prawdziwe[j++]);
   }
@@ -81,6 +121,10 @@ function porownaj(odpowiedz, wynik) {
     bladOk,
     bladPrawdziwy,
     bladTwoj: twoja.blad || null,
+    drobne: roznice.filter((r) => r.drobna),                     // zaliczone mimo drobnej różnicy w pisowni
+    // linie różniące się TYLKO wielkością liter (np. koniec / Koniec) — do konkretnej podpowiedzi
+    wielkoscLiter: roznice.filter((r) => !r.zgodna && r.twoja !== null && r.prawdziwa !== null &&
+      bezOgonkow(r.twoja).toLowerCase() === bezOgonkow(r.prawdziwa).toLowerCase()).length,
     brakuje: roznice.filter((r) => r.twoja === null).length,    // linie, których nie wpisano
     nadmiar: roznice.filter((r) => r.prawdziwa === null).length, // linie wpisane, a niewypisywane
   };
@@ -119,7 +163,12 @@ function porownajWartosc(wpisane, repr) {
   const b = normalizujWartosc(repr);
   if (!a) return false;
   if (a === b) return true;
-  if (/^'.*'$/.test(b) && `'${a}'` === b) return true; // tekst bez cudzysłowów: ok = 'ok'
+  // Tekst w cudzysłowach: można bez cudzysłowów (ok = 'ok') i z drobną różnicą w pisowni ('zaleglosc' = 'zaległość').
+  const r = String(repr).trim();
+  if (/^'.*'$/.test(r)) {
+    const wpisany = String(wpisane).trim().replace(/^["']|["']$/g, "");
+    if (porownajLinie(wpisany, r.slice(1, -1))) return true;
+  }
   // Liczby: 2.50 = 2.5, ale 3 ≠ 3.0 (int i float to w Pythonie różne typy).
   const liczba = /^-?\d+(\.\d+)?$/;
   if (liczba.test(a) && liczba.test(b) && a.includes(".") === b.includes(".")) return Number(a) === Number(b);

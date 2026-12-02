@@ -61,6 +61,15 @@ async function main() {
     const w = porownaj({ tekst: "a\nb\nc" }, { wyjscie: "a\nc\n", blad: null });
     sprawdz(w.nadmiar === 1 && w.brakuje === 0 && w.roznice[1].prawdziwa === null, JSON.stringify(w.roznice));
   });
+  await test("pisownia: bez ogonków i 1 literówka zaliczone, cyfry i wielkość liter nie", () => {
+    const ok = (a, b) => porownaj({ tekst: a }, { wyjscie: b, blad: null }).poprawnie;
+    sprawdz(ok("Wysokie zuzycie\nKoniec", "Wysokie zużycie\nKoniec\n"), "bez ogonków");
+    sprawdz(ok("Nie znalezino", "Nie znaleziono"), "jedna literówka");
+    sprawdz(!ok("72 14", "7214") && !ok("12", "120") && !ok("[1,2]", "[1, 2]"), "cyfry/znaki muszą być dokładne");
+    sprawdz(!ok("koniec", "Koniec") && !ok('{"ok": True}', '{"ok": true}'), "wielkość liter musi być dokładna");
+    sprawdz(porownaj({ tekst: "koniec" }, { wyjscie: "Koniec", blad: null }).wielkoscLiter === 1, "wykrycie samej wielkości liter");
+    sprawdz(porownajWartosc("zaleglosc", "'zaległość'") && !porownajWartosc("Zaległość", "'zaległość'"), "Śledź: teksty");
+  });
   await test("nazwa wyjątku w ostatniej linii", () => {
     const w = porownaj({ tekst: "start\nIndexError" }, { wyjscie: "start\n", blad: { typ: "IndexError" } });
     sprawdz(w.poprawnie, "powinno rozpoznać IndexError");
