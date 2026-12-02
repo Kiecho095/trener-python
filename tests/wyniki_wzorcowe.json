@@ -1630,5 +1630,285 @@
  "skr-03#2": [
   "Bud. 2: 15 zł (1)\nBud. 1: 70 zł (2)\n",
   null
+ ],
+ "start-04#0": [
+  "Lokal A3\nA3 45 m2\n",
+  null
+ ],
+ "start-04#1": [
+  "Lokal B12\nB12 62 m2\n",
+  null
+ ],
+ "start-04#2": [
+  "Lokal C7\nC7 38 m2\n",
+  null
+ ],
+ "start-04#3": [
+  "Lokal D1\nD1 120 m2\n",
+  null
+ ],
+ "start-04#4": [
+  "Lokal M4\nM4 55 m2\n",
+  null
+ ],
+ "blad-start-03#0": [
+  "",
+  "TypeError"
+ ],
+ "blad-start-03#0#poprawiony": [
+  "A3: 120 kWh\n",
+  null
+ ],
+ "blad-start-03#1": [
+  "",
+  "TypeError"
+ ],
+ "blad-start-03#1#poprawiony": [
+  "B12: 87 kWh\n",
+  null
+ ],
+ "blad-start-03#2": [
+  "",
+  "TypeError"
+ ],
+ "blad-start-03#2#poprawiony": [
+  "C7: 240 kWh\n",
+  null
+ ],
+ "blad-start-03#3": [
+  "",
+  "TypeError"
+ ],
+ "blad-start-03#3#poprawiony": [
+  "D1: 56 kWh\n",
+  null
+ ],
+ "blad-start-03#4": [
+  "",
+  "TypeError"
+ ],
+ "blad-start-03#4#poprawiony": [
+  "M4: 310 kWh\n",
+  null
+ ],
+ "start-05#0": [
+  "A3 | 45\nA3: 45\n",
+  null
+ ],
+ "start-05#1": [
+  "B12;62\nB12 = 62\n",
+  null
+ ],
+ "start-05#2": [
+  "C7 - 38\nC738\n",
+  null
+ ],
+ "start-05#3": [
+  "D1, 120\nD1 -> 120\n",
+  null
+ ],
+ "start-05#4": [
+  "M4/55\nM4|55\n",
+  null
+ ],
+ "blad-start-04#0": [
+  "Raport lokalu A3 Zużycie: 120 | Do zapłaty: 85.5\n",
+  null
+ ],
+ "blad-start-04#0#poprawiony": [
+  "Raport lokalu A3\nZużycie: 120 | Do zapłaty: 85.5\n",
+  null
+ ],
+ "blad-start-04#1": [
+  "Raport lokalu B12 Zużycie: 87 | Do zapłaty: 61.2\n",
+  null
+ ],
+ "blad-start-04#1#poprawiony": [
+  "Raport lokalu B12\nZużycie: 87 | Do zapłaty: 61.2\n",
+  null
+ ],
+ "blad-start-04#2": [
+  "Raport lokalu C7 Zużycie: 240 | Do zapłaty: 168\n",
+  null
+ ],
+ "blad-start-04#2#poprawiony": [
+  "Raport lokalu C7\nZużycie: 240 | Do zapłaty: 168\n",
+  null
+ ],
+ "blad-start-04#3": [
+  "Raport lokalu D1 Zużycie: 56 | Do zapłaty: 39.9\n",
+  null
+ ],
+ "blad-start-04#3#poprawiony": [
+  "Raport lokalu D1\nZużycie: 56 | Do zapłaty: 39.9\n",
+  null
+ ],
+ "blad-start-04#4": [
+  "Raport lokalu M4 Zużycie: 310 | Do zapłaty: 217\n",
+  null
+ ],
+ "blad-start-04#4#poprawiony": [
+  "Raport lokalu M4\nZużycie: 310 | Do zapłaty: 217\n",
+  null
+ ],
+ "blad-typy-03#0": [
+  "W normie\n",
+  null
+ ],
+ "blad-typy-03#0#poprawiony": [
+  "Przekroczono limit\n",
+  null
+ ],
+ "blad-typy-03#1": [
+  "Przekroczono limit\n",
+  null
+ ],
+ "blad-typy-03#1#poprawiony": [
+  "W normie\n",
+  null
+ ],
+ "blad-typy-03#2": [
+  "W normie\n",
+  null
+ ],
+ "blad-typy-03#2#poprawiony": [
+  "Przekroczono limit\n",
+  null
+ ],
+ "blad-typy-03#3": [
+  "Przekroczono limit\n",
+  null
+ ],
+ "blad-typy-03#3#poprawiony": [
+  "W normie\n",
+  null
+ ],
+ "blad-typy-03#4": [
+  "W normie\n",
+  null
+ ],
+ "blad-typy-03#4#poprawiony": [
+  "Przekroczono limit\n",
+  null
+ ],
+ "slowniki-04#0": [
+  "A3 1350\n",
+  null
+ ],
+ "slowniki-04#1": [
+  "B12 950\n",
+  null
+ ],
+ "slowniki-04#2": [
+  "C7 1900\n",
+  null
+ ],
+ "slowniki-04#3": [
+  "D1 800\n",
+  null
+ ],
+ "slowniki-04#4": [
+  "M4 1620\n",
+  null
+ ],
+ "blad-funkcje-03#0": [
+  "",
+  null
+ ],
+ "blad-funkcje-03#0#poprawiony": [
+  "Saldo lokalu A3: -120\n",
+  null
+ ],
+ "blad-funkcje-03#1": [
+  "",
+  null
+ ],
+ "blad-funkcje-03#1#poprawiony": [
+  "Saldo lokalu B12: 0\n",
+  null
+ ],
+ "blad-funkcje-03#2": [
+  "",
+  null
+ ],
+ "blad-funkcje-03#2#poprawiony": [
+  "Saldo lokalu C7: 45.5\n",
+  null
+ ],
+ "blad-funkcje-03#3": [
+  "",
+  null
+ ],
+ "blad-funkcje-03#3#poprawiony": [
+  "Saldo lokalu D1: -300\n",
+  null
+ ],
+ "blad-funkcje-03#4": [
+  "",
+  null
+ ],
+ "blad-funkcje-03#4#poprawiony": [
+  "Saldo lokalu M4: 80\n",
+  null
+ ],
+ "wyjatki-04#0": [
+  "Start\n",
+  "ZeroDivisionError"
+ ],
+ "wyjatki-04#1": [
+  "Start\n",
+  "ZeroDivisionError"
+ ],
+ "wyjatki-04#2": [
+  "Start\n",
+  "ZeroDivisionError"
+ ],
+ "wyjatki-04#3": [
+  "Start\n",
+  "ZeroDivisionError"
+ ],
+ "wyjatki-04#4": [
+  "Start\n",
+  "ZeroDivisionError"
+ ],
+ "zycie-01#0": [
+  "Razem: 570\n",
+  null
+ ],
+ "zycie-01#1": [
+  "Razem: 1550\n",
+  null
+ ],
+ "zycie-01#2": [
+  "Razem: 99.5\n",
+  null
+ ],
+ "zycie-01#3": [
+  "Razem: 400\n",
+  null
+ ],
+ "zycie-01#4": [
+  "Razem: 100.5\n",
+  null
+ ],
+ "zycie-02#0": [
+  "A3 -120\nC7 -45\n",
+  null
+ ],
+ "zycie-02#1": [
+  "M4 -300\nA1 -10\n",
+  null
+ ],
+ "zycie-02#2": [
+  "B2 -80\n",
+  null
+ ],
+ "zycie-02#3": [
+  "M2 -15\nM3 -15\n",
+  null
+ ],
+ "zycie-02#4": [
+  "A5 -200\nA6 -1\n",
+  null
  ]
 }
