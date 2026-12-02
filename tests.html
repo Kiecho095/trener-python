@@ -106,6 +106,15 @@ async function main() {
     sprawdz(new Magazyn("trener.test").dane.tryb === "znajdz_blad", "tryb nie zapisany");
     m.wyczysc();
   });
+  await test("zapamiętuje wybrany poziom, stary plik bez poziomu = wszystkie", () => {
+    const m = new Magazyn("trener.test");
+    sprawdz(m.dane.poziom === 0, "domyślnie nie 0");
+    m.ustawPoziom(2);
+    sprawdz(new Magazyn("trener.test").dane.poziom === 2, "poziom nie zapisany");
+    sprawdz(m.sprawdzDane({ wyniki: [] }).poziom === 0, "stary plik bez poziomu");
+    sprawdz(m.sprawdzDane({ wyniki: [], poziom: 7 }).poziom === 0, "zły poziom przyjęty");
+    m.wyczysc();
+  });
 
   // --- tryb „Wyjaśnij": moduł AI z udawanym serwerem (bez wydawania pieniędzy) ---
   const cwW = { kod: "print(1)", punkty: ["wypisuje", "jedynkę"], wyjasnienie: "Wypisuje liczbę 1." };

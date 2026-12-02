@@ -33,6 +33,12 @@
       <button class="tryb" data-tryb="sledz" role="tab">📋 Śledź</button>
     </div>
     <p id="tryb-opis" class="opis"></p>
+    <div class="poziomy" role="tablist" aria-label="Poziom">
+      <button class="poziom-wybor" data-poziom="0" role="tab">Wszystkie</button>
+      <button class="poziom-wybor" data-poziom="1" role="tab">● Podst.</button>
+      <button class="poziom-wybor" data-poziom="2" role="tab">●● Średni</button>
+      <button class="poziom-wybor" data-poziom="3" role="tab">●●● Zaaw.</button>
+    </div>
     <div id="lista-tematow"></div>
   </section>
 
@@ -125,6 +131,7 @@
     <h1 id="koniec-tytul">Temat ukończony 🎉</h1>
     <p id="koniec-podsumowanie" class="opis"></p>
     <button id="koniec-nastepny" class="glowny">Następny temat</button>
+    <button id="koniec-poziom-wyzej" class="poboczny pelny" hidden>Wyższy poziom</button>
     <button data-idz="tematy" class="poboczny pelny">Wróć do tematów</button>
   </section>
 

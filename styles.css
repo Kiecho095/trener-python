@@ -145,6 +145,10 @@ table.roznice td.znak { width: 22px; }
 /* Etap 2: przełącznik trybów i „Znajdź błąd" */
 .tryby { display: flex; gap: 6px; padding: 4px; background: var(--ramka); border-radius: 12px; margin: 4px 0 12px; }
 .tryb { flex: 1; padding: 10px 6px; border: 0; border-radius: 9px; background: none; color: var(--tekst); font-size: 15px; font-weight: 600; }
+.poziomy { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+.poziom-wybor { flex: 1; padding: 8px 6px; border: 1px solid var(--ramka); border-radius: 999px; background: none; color: var(--tekst); font-size: 14px; white-space: nowrap; }
+.poziom-wybor.aktywny { background: var(--akcent); border-color: var(--akcent); color: #fff; font-weight: 600; }
+.temat-poziomy { color: var(--akcent); font-size: 13px; letter-spacing: 1px; margin-top: 2px; }
 .tryb.aktywny { background: var(--karta); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .cel { padding: 12px 14px; border-radius: 12px; background: var(--karta); border: 1px solid var(--ramka); margin-bottom: 12px; }
 .cel .etykieta { margin-top: 10px; }

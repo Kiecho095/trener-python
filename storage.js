@@ -10,7 +10,7 @@ class Magazyn {
   }
 
   pusteDane() {
-    return { wersja: WERSJA_DANYCH, wyniki: [], widziane_sciagawki: [], tryb: "przewidz", powtorki: {} };
+    return { wersja: WERSJA_DANYCH, wyniki: [], widziane_sciagawki: [], tryb: "przewidz", poziom: 0, powtorki: {} };
   }
 
   wczytaj() {
@@ -36,6 +36,7 @@ class Magazyn {
       wyniki: obj.wyniki,
       widziane_sciagawki: Array.isArray(obj.widziane_sciagawki) ? obj.widziane_sciagawki : [],
       tryb: obj.tryb || "przewidz",
+      poziom: [0, 1, 2, 3].includes(obj.poziom) ? obj.poziom : 0, // 0 = wszystkie poziomy
       // Dane sprzed etapu 4 nie mają powtórek — budujemy je z historii wyników.
       powtorki: obj.powtorki && typeof obj.powtorki === "object" ? obj.powtorki : powtorkiZHistorii(obj.wyniki, dzisiaj()),
     };
@@ -68,6 +69,11 @@ class Magazyn {
 
   ustawTryb(tryb) {
     this.dane.tryb = tryb;
+    this.zapisz();
+  }
+
+  ustawPoziom(poziom) {
+    this.dane.poziom = poziom;
     this.zapisz();
   }
 

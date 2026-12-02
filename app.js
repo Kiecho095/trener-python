@@ -24,12 +24,16 @@ const stan = {
   ustawienia: new Ustawienia(),
   runner: null,
   tryb: "przewidz",
+  poziom: 0,          // wybrany poziom: 0 = wszystkie, 1–3 = tylko ten poziom
   temat: null,        // id bieżącego tematu
   lista: [],          // ćwiczenia bieżącego tematu w bieżącym trybie
   indeks: 0,          // które ćwiczenie z listy
   sesja: null,        // dane bieżącego podejścia (podpowiedzi, czas, próby…)
   sesjaPowtorek: null, // { poprawne, wszystkie } podczas sesji powtórek
 };
+
+const POZIOMY = { 1: "Podstawowy", 2: "Średni", 3: "Zaawansowany" };
+const kropki = (p) => "●".repeat(p) + "○".repeat(3 - p);
 
 const POWTORKI = "powtorki"; // specjalna wartość stan.temat w trakcie sesji powtórek
 
@@ -80,6 +84,7 @@ async function start() {
   stan.cwiczenia = cw;
   stan.lekcje = lek;
   stan.tryb = TRYBY[stan.magazyn.dane.tryb] ? stan.magazyn.dane.tryb : "przewidz";
+  stan.poziom = stan.magazyn.dane.poziom || 0;
 
   // Python ładuje się w tle od razu — zanim użytkownik dojdzie do „Sprawdź".
   stan.runner = new Runner("worker.js");
@@ -107,6 +112,7 @@ function podepnijZdarzenia() {
     stan.magazyn.ustawTryb(stan.tryb);
     pokazTematy();
   }));
+  document.querySelectorAll(".poziom-wybor").forEach((b) => b.addEventListener("click", () => ustawPoziom(Number(b.dataset.poziom))));
 
   // Kliknięcie w pojęcie gdziekolwiek na stronie otwiera słowniczek.
   document.body.addEventListener("click", (e) => {
@@ -156,6 +162,7 @@ function podepnijZdarzenia() {
   });
 
   $("koniec-nastepny").addEventListener("click", () => (stan.temat === POWTORKI ? startPowtorek() : nastepnyTemat()));
+  $("koniec-poziom-wyzej").addEventListener("click", tematPoziomWyzej);
   $("kafel-powtorki").addEventListener("click", startPowtorek);
 
   $("stat-eksport").addEventListener("click", eksportuj);
@@ -245,18 +252,41 @@ function tematLekcji(id) {
 
 // ---------- Tematy ----------
 
-function cwiczeniaTematu(id, tryb = stan.tryb) {
-  return stan.cwiczenia.filter((c) => c.temat === id && c.typ === tryb).sort((a, b) => a.poziom - b.poziom);
+// Ćwiczenia tematu w danym trybie; poziom 0 = wszystkie (od najłatwiejszego), 1–3 = tylko ten poziom.
+function cwiczeniaTematu(id, tryb = stan.tryb, poziom = stan.poziom) {
+  return stan.cwiczenia
+    .filter((c) => c.temat === id && c.typ === tryb && (!poziom || c.poziom === poziom))
+    .sort((a, b) => a.poziom - b.poziom);
 }
 
-function tematyTrybu(tryb = stan.tryb) {
-  return stan.lekcje.tematy.filter((t) => cwiczeniaTematu(t.id, tryb).length > 0);
+function tematyTrybu(tryb = stan.tryb, poziom = stan.poziom) {
+  return stan.lekcje.tematy.filter((t) => cwiczeniaTematu(t.id, tryb, poziom).length > 0);
+}
+
+function ustawPoziom(poziom) {
+  stan.poziom = poziom;
+  stan.magazyn.ustawPoziom(poziom);
+  pokazTematy();
+}
+
+// 1 ćwiczenie, 2–4 ćwiczenia, 5+ ćwiczeń (ale 22–24 ćwiczenia).
+function ileCwiczen(n) {
+  const forma = n === 1 ? "ćwiczenie"
+    : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "ćwiczenia" : "ćwiczeń";
+  return `${n} ${forma}`;
+}
+
+// „● 2 · ●● 3" — ile ćwiczeń na każdym poziomie (pokazywane, gdy wybrano „Wszystkie").
+function rozkladPoziomow(lista) {
+  return [1, 2, 3].map((p) => [p, lista.filter((c) => c.poziom === p).length])
+    .filter(([, n]) => n > 0).map(([p, n]) => `${"●".repeat(p)} ${n}`).join(" · ");
 }
 
 function pokazTematy() {
   odswiezKafelPowtorek();
   document.querySelectorAll(".tryb").forEach((b) => b.classList.toggle("aktywny", b.dataset.tryb === stan.tryb));
   $("tryb-opis").textContent = TRYBY[stan.tryb].opis;
+  document.querySelectorAll(".poziom-wybor").forEach((b) => b.classList.toggle("aktywny", Number(b.dataset.poziom) === stan.poziom));
 
   const ostatnie = stan.magazyn.ostatnieWyniki();
   $("lista-tematow").innerHTML = tematyTrybu().map((t) => {
@@ -265,10 +295,11 @@ function pokazTematy() {
     const proc = Math.round((dobre / lista.length) * 100);
     return `<button class="temat" data-temat="${t.id}">
       <div class="temat-nazwa">${esc(t.nazwa)}</div>
-      <div class="temat-info">${lista.length} ćwiczenia · poprawnie ${dobre}/${lista.length}</div>
+      <div class="temat-info">${ileCwiczen(lista.length)} · poprawnie ${dobre}/${lista.length}</div>
+      ${stan.poziom ? "" : `<div class="temat-poziomy">${rozkladPoziomow(lista)}</div>`}
       <div class="pasek-postepu"><div style="width:${proc}%"></div></div>
     </button>`;
-  }).join("");
+  }).join("") || `<p class="opis">W tym trybie nie ma jeszcze ćwiczeń na poziomie ${esc(POZIOMY[stan.poziom])}.</p>`;
   document.querySelectorAll(".temat").forEach((b) => b.addEventListener("click", () => wejdzWTemat(b.dataset.temat)));
   pokazEkran("tematy");
 }
@@ -357,7 +388,8 @@ function pokazPrzygotowane(c, nr) {
   $("cw-licznik").textContent = stan.temat === POWTORKI
     ? `🔁 Powtórka · ${stan.indeks + 1} z ${stan.lista.length} · ${TRYBY[c.typ].nazwa}`
     : `${nazwaTematu(c.temat)} · ${stan.indeks + 1} z ${stan.lista.length}`;
-  $("cw-poziom").textContent = "●".repeat(c.poziom) + "○".repeat(3 - c.poziom);
+  $("cw-poziom").textContent = kropki(c.poziom);
+  $("cw-poziom").title = POZIOMY[c.poziom];
   $("cw-tytul").textContent = wyj ? "Co robi ten kod?" : c.tytul; // w „Wyjaśnij" tytuł zdradzałby odpowiedź
   $("cw-polecenie").innerHTML = blad
     ? `Znajdź linię z błędem. <span class="maly">Dotknij jej, żeby ją zaznaczyć.</span>`
@@ -1013,6 +1045,7 @@ function pokazKoniecPowtorek() {
     (zostalo ? `Na dziś zostało jeszcze ${zostalo}.` :
       nast ? `Następne powtórki: ${kiedySlownie(nast.termin, dzisiaj())} (${nast.ile}).` : "Brak kolejnych powtórek.");
   $("koniec-nastepny").hidden = zostalo === 0;
+  $("koniec-poziom-wyzej").hidden = true;
   $("koniec-nastepny").textContent = "Kolejne powtórki";
   pokazEkran("koniec");
 }
@@ -1027,7 +1060,17 @@ function pokazKoniecTematu() {
   const tematy = tematyTrybu();
   const i = tematy.findIndex((t) => t.id === stan.temat);
   $("koniec-nastepny").hidden = i + 1 >= tematy.length;
+  // Wybrany konkretny poziom, a ten temat ma ćwiczenia poziom wyżej → zaproponuj je (nic nie blokujemy).
+  const wyzej = stan.poziom && stan.poziom < 3 && cwiczeniaTematu(stan.temat, stan.tryb, stan.poziom + 1).length > 0;
+  $("koniec-poziom-wyzej").hidden = !wyzej;
+  if (wyzej) $("koniec-poziom-wyzej").textContent = `Ten temat poziom wyżej: ${kropki(stan.poziom + 1)} ${POZIOMY[stan.poziom + 1]}`;
   pokazEkran("koniec");
+}
+
+function tematPoziomWyzej() {
+  stan.poziom += 1;
+  stan.magazyn.ustawPoziom(stan.poziom);
+  wejdzWTemat(stan.temat);
 }
 
 function nastepnyTemat() {
@@ -1042,8 +1085,8 @@ function pokazStatystyki() {
   const ostatnie = stan.magazyn.ostatnieWyniki();
   $("stat-tematy").innerHTML = Object.entries(TRYBY).map(([tryb, info]) =>
     `<p class="etykieta">${esc(info.nazwa)}</p>` +
-    tematyTrybu(tryb).map((t) => {
-      const lista = cwiczeniaTematu(t.id, tryb);
+    tematyTrybu(tryb, 0).map((t) => {
+      const lista = cwiczeniaTematu(t.id, tryb, 0);
       const dobre = lista.filter((c) => ostatnie[c.id] && ostatnie[c.id].poprawnie).length;
       return `<div class="stat-wiersz"><span>${esc(t.nazwa)}</span><span>${dobre}/${lista.length}</span></div>`;
     }).join("")
@@ -1089,6 +1132,7 @@ function importuj(e) {
     try {
       stan.magazyn.importujTekst(tekst);
       stan.tryb = stan.magazyn.dane.tryb;
+      stan.poziom = stan.magazyn.dane.poziom || 0;
       alert("Postęp wczytany.");
       pokazStatystyki();
     } catch (err) {
