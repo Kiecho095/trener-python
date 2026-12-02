@@ -145,6 +145,19 @@ def test_przyklady_w_sciagawkach_sa_prawdziwe():
         assert uruchom(t["przyklad"]).rstrip("\n") == t["wynik"], f"ściągawka {t['id']}: zły wynik przykładu"
 
 
+def test_slowniczek_budowa_i_przyklady():
+    kategorie = {k["id"] for k in LEKCJE["kategorie_slowniczka"]}
+    for klucz, h in LEKCJE["slowniczek"].items():
+        assert h.get("nazwa") and h.get("opis"), f"hasło {klucz}: brak nazwy/opisu"
+        assert h.get("kategoria") in kategorie, f"hasło {klucz}: nieznana kategoria {h.get('kategoria')}"
+        assert ("przyklad" in h) == ("wynik" in h), f"hasło {klucz}: przykład bez wyniku (albo odwrotnie)"
+        if "przyklad" in h:
+            assert uruchom(h["przyklad"]).rstrip("\n") == h["wynik"], f"hasło {klucz}: przykład daje inny wynik"
+    for kat in kategorie:
+        assert any(h["kategoria"] == kat for h in LEKCJE["slowniczek"].values()), f"pusta kategoria {kat}"
+    assert {t["typ"] for t in LEKCJE["typy_danych"]} >= {"int", "float", "str", "bool", "list", "dict", "None"}
+
+
 # ---------- Działanie kodu ----------
 
 def test_kod_dziala_i_jest_powtarzalny():

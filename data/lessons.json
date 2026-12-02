@@ -17,14 +17,15 @@
       "id": "typy",
       "nazwa": "Zmienne i typy",
       "punkty": [
-        "Każda wartość ma [[typ]]: [[int]] (liczba całkowita), [[float]] (z kropką), [[string|str]] (tekst).",
-        "Działania: + - * / oraz // (dzielenie całkowite) i % (reszta).",
-        "/ zawsze daje float: 6 / 2 = 3.0.",
-        "+ na tekstach skleja je: \"ab\" + \"c\" = \"abc\".",
-        "type(x) mówi, jakiego typu jest x."
+        "Każda wartość ma [[typ]] — rodzaj. Najważniejsze: [[int]] liczba całkowita (5), [[float]] liczba z kropką (2.5), [[string|str]] tekst (\"5\").",
+        "Rozpoznasz po zapisie: bez kropki → int, z kropką → float, w cudzysłowach → str (nawet \"5\" to tekst!).",
+        "+ dla liczb dodaje (5 + 3 = 8), dla tekstów skleja (\"5\" + \"3\" = \"53\"). Liczba + tekst → błąd TypeError.",
+        "/ zawsze daje float (6 / 2 = 3.0); // dzieli bez reszty (7 // 2 = 3); % daje resztę (7 % 2 = 1).",
+        "Zamiana typu: int(\"12\") → 12, float(\"2.5\") → 2.5, str(12) → \"12\" ([[konwersja|zamiana typów]]).",
+        "Pełne porównanie typów jest na górze 📖 Słowniczka."
       ],
-      "przyklad": "print(7 // 2)\nprint(\"7\" + \"2\")",
-      "wynik": "3\n72"
+      "przyklad": "print(7 // 2)\nprint(\"7\" + \"2\")\nprint(int(\"7\") + 2)",
+      "wynik": "3\n72\n9"
     },
     {
       "id": "if",
@@ -219,52 +220,382 @@
     }
   ],
   "slowniczek": {
-    "print": "Funkcja wypisująca wartości na ekran.",
-    "string": "Tekst (typ str). Zapisywany w cudzysłowach: \"ala\".",
-    "zmienna": "Nazwa, pod którą przechowujemy wartość, np. licznik = 120.",
-    "typ": "Rodzaj wartości: liczba całkowita (int), z kropką (float), tekst (str), lista, słownik…",
-    "int": "Liczba całkowita, np. 72. int(\"5\") zamienia tekst na liczbę.",
-    "float": "Liczba z częścią ułamkową, np. 3.5 (z kropką, nie przecinkiem).",
-    "if": "Instrukcja warunkowa: wykonaj kod tylko, gdy warunek jest prawdziwy.",
-    "elif": "„else if” — kolejny warunek po if, sprawdzany tylko gdy poprzednie były fałszywe.",
-    "else": "Część wykonywana, gdy żaden warunek nie był prawdziwy.",
-    "wciecie": "Spacje na początku linii (zwykle 4). Pokazują, które linie należą do if, pętli lub funkcji.",
-    "for": "Pętla — powtarza kod dla każdego elementu listy lub zakresu.",
-    "range": "Zakres liczb do pętli. range(3) = 0, 1, 2. Górna granica nie jest wliczana.",
-    "lista": "Uporządkowany zbiór wartości w nawiasach kwadratowych: [1, 2, 3].",
-    "indeks": "Numer pozycji w liście. Liczymy od 0. -1 to ostatni element.",
-    "len": "Funkcja zwracająca liczbę elementów (listy, tekstu, słownika).",
-    "append": "Metoda listy: dodaje element na koniec.",
-    "slownik": "Zbiór par klucz → wartość w nawiasach klamrowych: {\"imie\": \"Anna\"}.",
-    "klucz": "Nazwa, po której szukamy wartości w słowniku.",
-    "json": "Format danych z API. W Pythonie zamienia się na słowniki i listy.",
-    "get": "Metoda słownika: pobiera wartość lub zwraca zapasową, gdy klucza brak.",
-    "def": "Słowo, którym zaczyna się definicja funkcji.",
-    "funkcja": "Nazwany fragment kodu, który można wywołać wiele razy.",
-    "argument": "Wartość przekazywana do funkcji w nawiasie, np. koszt(10, 3).",
-    "return": "Oddaje wynik funkcji. Kończy jej działanie.",
-    "none": "Specjalna wartość „nic”. Zwraca ją funkcja bez return.",
-    "zasieg": "Gdzie zmienna jest widoczna. Zmienna z funkcji nie istnieje poza nią.",
-    "wyjatek": "Błąd w trakcie działania programu, np. IndexError. Niezłapany zatrzymuje program.",
-    "try": "Blok „spróbuj” — jeśli w nim wystąpi błąd, Python skacze do except.",
-    "except": "Blok łapiący wskazany rodzaj błędu.",
-    "fstring": "Tekst z literą f przed cudzysłowem, w którym {nazwa} zamienia się na wartość: f\"Lokal {nr}\".",
-    "skladana": "Lista składana — pętla w jednej linii tworząca nową listę: [x * 2 for x in lista].",
-    "import": "Dołącza moduł (gotowy zestaw funkcji), np. import json.",
-    "modul": "Plik z gotowymi funkcjami do użycia, np. json, csv, datetime.",
-    "klasa": "Przepis na obiekty: jakie mają dane (atrybuty) i co potrafią (metody).",
-    "obiekt": "Konkretna rzecz utworzona z klasy, np. Lokal(12, -50).",
-    "metoda": "Funkcja należąca do klasy, wywoływana przez obiekt: konto.wplata(100).",
-    "self": "„Ten obiekt” — pierwszy argument metod; self.saldo to atrybut obiektu.",
-    "init": "__init__ — specjalna metoda uruchamiana przy tworzeniu obiektu; ustawia jego atrybuty.",
-    "atrybut": "Wartość zapisana w obiekcie, np. lokal.saldo.",
-    "loads": "json.loads(tekst) — zamienia tekst JSON na słownik/listę Pythona.",
-    "dumps": "json.dumps(dane) — zamienia słownik/listę na tekst JSON.",
-    "datetime": "Moduł do dat i czasu; date(rok, miesiąc, dzień) to data.",
-    "timedelta": "Odstęp czasu, np. timedelta(days=14). Data + timedelta = nowa data.",
-    "csv": "Format tabeli w pliku tekstowym; moduł csv czyta go wiersz po wierszu.",
-    "requests": "Biblioteka do zapytań HTTP (API): requests.get(adres).",
-    "status": "status_code — kod odpowiedzi HTTP: 200 OK, 404 nie znaleziono, 500 błąd serwera."
+    "typ": {
+      "nazwa": "typ",
+      "kategoria": "typy",
+      "opis": "Rodzaj wartości. Od typu zależy, co można z wartością zrobić: liczby dodajesz, teksty sklejasz. type(x) pokazuje typ.",
+      "przyklad": "print(type(5), type(5.0), type(\"5\"))",
+      "wynik": "<class 'int'> <class 'float'> <class 'str'>"
+    },
+    "int": {
+      "nazwa": "int",
+      "kategoria": "typy",
+      "opis": "Liczba CAŁKOWITA, bez kropki: 5, -50, 1200. int(\"12\") zamienia tekst na liczbę całkowitą (tekst musi zawierać same cyfry).",
+      "przyklad": "a = int(\"12\")\nprint(a + 1)",
+      "wynik": "13"
+    },
+    "float": {
+      "nazwa": "float",
+      "kategoria": "typy",
+      "opis": "Liczba z częścią ułamkową, zapisana z KROPKĄ (nie przecinkiem): 2.5, 12.0. Wynik dzielenia / to zawsze float. float(\"2.5\") zamienia tekst na liczbę.",
+      "przyklad": "print(6 / 2)\nprint(float(\"2.5\") * 2)",
+      "wynik": "3.0\n5.0"
+    },
+    "string": {
+      "nazwa": "str (tekst)",
+      "kategoria": "typy",
+      "opis": "Tekst, czyli napis w cudzysłowach: \"Anna\", \"12\". \"12\" to tekst, a nie liczba — + skleja teksty. str(5) zamienia liczbę na tekst.",
+      "przyklad": "print(\"12\" + \"3\")\nprint(str(12) + \" zł\")",
+      "wynik": "123\n12 zł"
+    },
+    "bool": {
+      "nazwa": "bool (prawda/fałsz)",
+      "kategoria": "typy",
+      "opis": "Wartość logiczna: True (prawda) albo False (fałsz). Wynik każdego porównania, np. 5 > 3, to bool. Z wielkiej litery!",
+      "przyklad": "print(5 > 3, 2 == 3)",
+      "wynik": "True False"
+    },
+    "none": {
+      "nazwa": "None",
+      "kategoria": "typy",
+      "opis": "Specjalna wartość „nic, brak wartości”. Zwraca ją funkcja bez return.",
+      "przyklad": "def f():\n    x = 1\n\nprint(f())",
+      "wynik": "None"
+    },
+    "konwersja": {
+      "nazwa": "zamiana typów",
+      "kategoria": "typy",
+      "opis": "Zamiana wartości na inny typ: int(), float(), str(). Potrzebna np. przy danych z formularzy, CSV i arkuszy, które zawsze przychodzą jako tekst.",
+      "przyklad": "kwota = \"80.50\"\nprint(float(kwota) + 1)",
+      "wynik": "81.5"
+    },
+    "zmienna": {
+      "nazwa": "zmienna",
+      "kategoria": "podstawy",
+      "opis": "Nazwa, pod którą przechowujemy wartość. Znak = oznacza „włóż do zmiennej”. Nowe przypisanie zastępuje starą wartość.",
+      "przyklad": "x = 5\nx = x + 1\nprint(x)",
+      "wynik": "6"
+    },
+    "print": {
+      "nazwa": "print()",
+      "kategoria": "podstawy",
+      "opis": "Wypisuje wartości na ekran. Kilka wartości po przecinku = jedna linia, rozdzielona spacjami.",
+      "przyklad": "print(\"Lokal\", 12)",
+      "wynik": "Lokal 12"
+    },
+    "operatory": {
+      "nazwa": "+ - * / // %",
+      "kategoria": "podstawy",
+      "opis": "Działania: + dodawanie (albo sklejanie tekstów), - odejmowanie, * mnożenie, / dzielenie (wynik float), // dzielenie całkowite, % reszta z dzielenia.",
+      "przyklad": "print(7 / 2, 7 // 2, 7 % 2)",
+      "wynik": "3.5 3 1"
+    },
+    "porownanie": {
+      "nazwa": "== != > < >= <=",
+      "kategoria": "podstawy",
+      "opis": "Porównania. == to „czy równe” (jedno = to przypisanie!), != „czy różne”. Wynik to True albo False.",
+      "przyklad": "print(5 == 5, \"5\" == 5)",
+      "wynik": "True False"
+    },
+    "if": {
+      "nazwa": "if",
+      "kategoria": "podstawy",
+      "opis": "Warunek: wcięte linie pod if wykonują się tylko wtedy, gdy warunek jest prawdziwy.",
+      "przyklad": "x = 7\nif x > 5:\n    print(\"duże\")",
+      "wynik": "duże"
+    },
+    "elif": {
+      "nazwa": "elif",
+      "kategoria": "podstawy",
+      "opis": "„W przeciwnym razie, jeśli…” — kolejny warunek po if, sprawdzany tylko gdy poprzednie były fałszywe."
+    },
+    "else": {
+      "nazwa": "else",
+      "kategoria": "podstawy",
+      "opis": "„W przeciwnym razie” — wykonuje się, gdy żaden warunek nie był prawdziwy."
+    },
+    "wciecie": {
+      "nazwa": "wcięcie",
+      "kategoria": "podstawy",
+      "opis": "Spacje na początku linii (zwykle 4). Pokazują, które linie należą do if, pętli, funkcji. Zmiana wcięcia zmienia działanie programu."
+    },
+    "for": {
+      "nazwa": "for",
+      "kategoria": "podstawy",
+      "opis": "Pętla: powtarza wcięte linie dla każdego elementu listy (albo liczby z range).",
+      "przyklad": "for x in [1, 2]:\n    print(x * 10)",
+      "wynik": "10\n20"
+    },
+    "fstring": {
+      "nazwa": "f-string",
+      "kategoria": "podstawy",
+      "opis": "Tekst z literą f przed cudzysłowem; {nazwa} w środku zamienia się na wartość. {x:.2f} — liczba z 2 miejscami po kropce.",
+      "przyklad": "kwota = 5\nprint(f\"Do zapłaty: {kwota:.2f} zł\")",
+      "wynik": "Do zapłaty: 5.00 zł"
+    },
+    "lista": {
+      "nazwa": "lista (list)",
+      "kategoria": "kolekcje",
+      "opis": "Uporządkowany zbiór wartości w nawiasach kwadratowych: [10, 20, 30]. Elementy mają numery (indeksy) od 0.",
+      "przyklad": "a = [10, 20, 30]\nprint(a[0], len(a))",
+      "wynik": "10 3"
+    },
+    "indeks": {
+      "nazwa": "indeks",
+      "kategoria": "kolekcje",
+      "opis": "Numer pozycji w liście. Liczymy od 0: lista[0] to pierwszy element, lista[-1] ostatni. Indeks spoza listy → IndexError.",
+      "przyklad": "a = [\"x\", \"y\", \"z\"]\nprint(a[1], a[-1])",
+      "wynik": "y z"
+    },
+    "slownik": {
+      "nazwa": "słownik (dict)",
+      "kategoria": "kolekcje",
+      "opis": "Zbiór par klucz → wartość w nawiasach klamrowych: {\"imie\": \"Anna\"}. Wartość pobiera się po kluczu, nie po numerze.",
+      "przyklad": "d = {\"imie\": \"Anna\", \"lokal\": 12}\nprint(d[\"lokal\"])",
+      "wynik": "12"
+    },
+    "klucz": {
+      "nazwa": "klucz",
+      "kategoria": "kolekcje",
+      "opis": "Nazwa, po której szukamy wartości w słowniku. Wielkość liter ma znaczenie: \"woda\" ≠ \"Woda\". Brak klucza → KeyError."
+    },
+    "skladana": {
+      "nazwa": "lista składana",
+      "kategoria": "kolekcje",
+      "opis": "Pętla w jednej linii, która tworzy nową listę: [x * 2 for x in lista]. Z filtrem: [x for x in lista if x > 0].",
+      "przyklad": "print([x * 2 for x in [1, 2, 3] if x > 1])",
+      "wynik": "[4, 6]"
+    },
+    "json": {
+      "nazwa": "JSON",
+      "kategoria": "kolekcje",
+      "opis": "Tekstowy format danych, w którym API wysyła odpowiedzi. Wygląda jak słowniki i listy Pythona, ale to TEKST — zamienia go json.loads."
+    },
+    "len": {
+      "nazwa": "len()",
+      "kategoria": "wbudowane",
+      "opis": "Liczba elementów: listy, słownika albo znaków w tekście.",
+      "przyklad": "print(len([5, 6, 7]), len(\"Anna\"))",
+      "wynik": "3 4"
+    },
+    "type": {
+      "nazwa": "type()",
+      "kategoria": "wbudowane",
+      "opis": "Pokazuje typ wartości.",
+      "przyklad": "print(type([1]))",
+      "wynik": "<class 'list'>"
+    },
+    "range": {
+      "nazwa": "range()",
+      "kategoria": "wbudowane",
+      "opis": "Zakres liczb do pętli. range(3) = 0, 1, 2; range(1, 4) = 1, 2, 3. Górna granica NIE jest wliczana.",
+      "przyklad": "print(list(range(1, 4)))",
+      "wynik": "[1, 2, 3]"
+    },
+    "round": {
+      "nazwa": "round()",
+      "kategoria": "wbudowane",
+      "opis": "Zaokrągla liczbę: round(x, 2) — do 2 miejsc po kropce.",
+      "przyklad": "print(round(12.3456, 2))",
+      "wynik": "12.35"
+    },
+    "sum": {
+      "nazwa": "sum()",
+      "kategoria": "wbudowane",
+      "opis": "Suma wszystkich liczb z listy.",
+      "przyklad": "print(sum([10, 20, 5]))",
+      "wynik": "35"
+    },
+    "minmax": {
+      "nazwa": "min() / max()",
+      "kategoria": "wbudowane",
+      "opis": "Najmniejsza / największa wartość z listy.",
+      "przyklad": "print(min([4, 1, 9]), max([4, 1, 9]))",
+      "wynik": "1 9"
+    },
+    "sorted": {
+      "nazwa": "sorted()",
+      "kategoria": "wbudowane",
+      "opis": "Zwraca NOWĄ, posortowaną listę (stara się nie zmienia).",
+      "przyklad": "print(sorted([3, 1, 2]))",
+      "wynik": "[1, 2, 3]"
+    },
+    "metoda": {
+      "nazwa": "metoda",
+      "kategoria": "metody",
+      "opis": "Funkcja „przypięta” do wartości albo obiektu, wywoływana po kropce: lista.append(5), tekst.lower()."
+    },
+    "append": {
+      "nazwa": "lista.append()",
+      "kategoria": "metody",
+      "opis": "Dodaje element na KONIEC listy (zmienia tę listę).",
+      "przyklad": "a = [1, 2]\na.append(3)\nprint(a)",
+      "wynik": "[1, 2, 3]"
+    },
+    "copy": {
+      "nazwa": "lista.copy()",
+      "kategoria": "metody",
+      "opis": "Tworzy kopię listy. Samo b = a NIE kopiuje — to dwie nazwy jednej listy.",
+      "przyklad": "a = [1]\nb = a.copy()\nb.append(2)\nprint(a, b)",
+      "wynik": "[1] [1, 2]"
+    },
+    "get": {
+      "nazwa": "słownik.get()",
+      "kategoria": "metody",
+      "opis": "Pobiera wartość spod klucza, a gdy klucza nie ma — zwraca wartość zapasową zamiast błędu.",
+      "przyklad": "d = {\"a\": 1}\nprint(d.get(\"b\", 0))",
+      "wynik": "0"
+    },
+    "items": {
+      "nazwa": "słownik.items()",
+      "kategoria": "metody",
+      "opis": "Pary (klucz, wartość) — wygodne w pętli: for klucz, wartosc in d.items().",
+      "przyklad": "d = {\"woda\": 4, \"gaz\": 30}\nfor k, v in d.items():\n    print(k, v)",
+      "wynik": "woda 4\ngaz 30"
+    },
+    "lower": {
+      "nazwa": "tekst.lower()",
+      "kategoria": "metody",
+      "opis": "Ten sam tekst małymi literami (upper() — wielkimi).",
+      "przyklad": "print(\"Anna\".lower())",
+      "wynik": "anna"
+    },
+    "replace": {
+      "nazwa": "tekst.replace()",
+      "kategoria": "metody",
+      "opis": "Zamienia fragment tekstu na inny, np. przecinek na kropkę.",
+      "przyklad": "print(\"12,5\".replace(\",\", \".\"))",
+      "wynik": "12.5"
+    },
+    "def": {
+      "nazwa": "def",
+      "kategoria": "funkcje",
+      "opis": "Początek definicji funkcji: def nazwa(argumenty):. Sama definicja nic nie robi — kod działa dopiero przy wywołaniu."
+    },
+    "funkcja": {
+      "nazwa": "funkcja",
+      "kategoria": "funkcje",
+      "opis": "Nazwany fragment kodu, który można wywołać wiele razy z różnymi wartościami.",
+      "przyklad": "def podwoj(x):\n    return x * 2\n\nprint(podwoj(4))",
+      "wynik": "8"
+    },
+    "argument": {
+      "nazwa": "argument",
+      "kategoria": "funkcje",
+      "opis": "Wartość przekazywana do funkcji w nawiasie: koszt(10, 3) — 10 i 3 to argumenty."
+    },
+    "return": {
+      "nazwa": "return",
+      "kategoria": "funkcje",
+      "opis": "Oddaje wynik funkcji i kończy jej działanie. Bez return funkcja zwraca None."
+    },
+    "zasieg": {
+      "nazwa": "zasięg (lokalne/globalne)",
+      "kategoria": "funkcje",
+      "opis": "Zmienne utworzone w funkcji istnieją tylko w niej. Zmiana zmiennej o tej samej nazwie w funkcji nie zmienia tej spoza funkcji."
+    },
+    "klasa": {
+      "nazwa": "klasa (class)",
+      "kategoria": "funkcje",
+      "opis": "Przepis na obiekty: jakie mają dane (atrybuty) i co potrafią (metody).",
+      "przyklad": "class Lokal:\n    def __init__(self, nr):\n        self.nr = nr\n\nprint(Lokal(12).nr)",
+      "wynik": "12"
+    },
+    "obiekt": {
+      "nazwa": "obiekt",
+      "kategoria": "funkcje",
+      "opis": "Konkretna rzecz utworzona z klasy, np. Lokal(12). Każdy obiekt ma własne atrybuty."
+    },
+    "init": {
+      "nazwa": "__init__",
+      "kategoria": "funkcje",
+      "opis": "Specjalna metoda uruchamiana przy tworzeniu obiektu — ustawia jego atrybuty."
+    },
+    "self": {
+      "nazwa": "self",
+      "kategoria": "funkcje",
+      "opis": "„Ten obiekt” — pierwszy argument metod. self.saldo to atrybut obiektu; samo saldo to zwykła zmienna, która znika po metodzie."
+    },
+    "atrybut": {
+      "nazwa": "atrybut",
+      "kategoria": "funkcje",
+      "opis": "Wartość zapisana w obiekcie: lokal.saldo, odp.status_code."
+    },
+    "wyjatek": {
+      "nazwa": "wyjątek (błąd)",
+      "kategoria": "bledy",
+      "opis": "Błąd w trakcie działania programu. Niezłapany zatrzymuje program; komunikat mówi rodzaj błędu i linię, np. KeyError: 'Woda'."
+    },
+    "try": {
+      "nazwa": "try",
+      "kategoria": "bledy",
+      "opis": "„Spróbuj” — jeśli w bloku try wystąpi błąd, Python przechodzi do except zamiast się zatrzymać.",
+      "przyklad": "try:\n    print(1 / 0)\nexcept ZeroDivisionError:\n    print(\"zero!\")",
+      "wynik": "zero!"
+    },
+    "except": {
+      "nazwa": "except",
+      "kategoria": "bledy",
+      "opis": "Łapie WSKAZANY rodzaj błędu. Inny rodzaj błędu przelatuje dalej."
+    },
+    "bledy_typowe": {
+      "nazwa": "najczęstsze błędy",
+      "kategoria": "bledy",
+      "opis": "IndexError — indeks spoza listy · KeyError — brak klucza · TypeError — zły typ (np. liczba + tekst) · ValueError — zła wartość (int(\"abc\")) · NameError — nieznana nazwa · ZeroDivisionError — dzielenie przez 0 · AttributeError — obiekt nie ma takiego atrybutu."
+    },
+    "import": {
+      "nazwa": "import",
+      "kategoria": "moduly",
+      "opis": "Dołącza moduł z gotowymi funkcjami: import json, from datetime import date."
+    },
+    "modul": {
+      "nazwa": "moduł",
+      "kategoria": "moduly",
+      "opis": "Plik z gotowymi funkcjami: json, csv, datetime. Biblioteki (np. requests) to moduły do zainstalowania."
+    },
+    "loads": {
+      "nazwa": "json.loads()",
+      "kategoria": "moduly",
+      "opis": "Tekst JSON → słownik/lista Pythona.",
+      "przyklad": "import json\nprint(json.loads('{\"a\": 1}')[\"a\"])",
+      "wynik": "1"
+    },
+    "dumps": {
+      "nazwa": "json.dumps()",
+      "kategoria": "moduly",
+      "opis": "Słownik/lista → tekst JSON (True → true, None → null).",
+      "przyklad": "import json\nprint(json.dumps({\"ok\": True}))",
+      "wynik": "{\"ok\": true}"
+    },
+    "datetime": {
+      "nazwa": "date (datetime)",
+      "kategoria": "moduly",
+      "opis": "Data: date(rok, miesiąc, dzień). Daty można porównywać i odejmować.",
+      "przyklad": "from datetime import date\nprint(date(2026, 3, 1) > date(2026, 2, 28))",
+      "wynik": "True"
+    },
+    "timedelta": {
+      "nazwa": "timedelta",
+      "kategoria": "moduly",
+      "opis": "Odstęp czasu, np. timedelta(days=14). Data + timedelta = nowa data; różnica dat .days = liczba dni.",
+      "przyklad": "from datetime import date, timedelta\nprint(date(2026, 1, 30) + timedelta(days=3))",
+      "wynik": "2026-02-02"
+    },
+    "csv": {
+      "nazwa": "csv",
+      "kategoria": "moduly",
+      "opis": "Czyta tabele z plików CSV. DictReader daje wiersze jako słowniki; wszystkie wartości to tekst."
+    },
+    "requests": {
+      "nazwa": "requests",
+      "kategoria": "moduly",
+      "opis": "Biblioteka do zapytań do API: requests.get(adres) zwraca odpowiedź z .status_code i .json(). W aplikacji symulowana (adresy api.test)."
+    },
+    "status": {
+      "nazwa": "status_code",
+      "kategoria": "moduly",
+      "opis": "Kod odpowiedzi HTTP: 200 OK · 201 utworzono · 404 nie znaleziono · 500 błąd serwera."
+    }
   },
   "recenzent": {
     "id": "recenzent",
@@ -356,5 +687,90 @@
       "Przy wywołaniu [[funkcja|funkcji]] krok pokazuje linię z def — [[argument|argumenty]] dostają wartości.",
       "Zapis wartości: liczby 5 albo 2.5, teksty 'ok', listy [1, 2], słowniki {'woda': 1}. Spacje i rodzaj cudzysłowu nie mają znaczenia."
     ]
-  }
+  },
+  "kategorie_slowniczka": [
+    {
+      "id": "typy",
+      "nazwa": "Typy danych"
+    },
+    {
+      "id": "podstawy",
+      "nazwa": "Podstawy składni"
+    },
+    {
+      "id": "kolekcje",
+      "nazwa": "Listy i słowniki"
+    },
+    {
+      "id": "wbudowane",
+      "nazwa": "Funkcje wbudowane"
+    },
+    {
+      "id": "metody",
+      "nazwa": "Metody (napisy, listy, słowniki)"
+    },
+    {
+      "id": "funkcje",
+      "nazwa": "Własne funkcje i klasy"
+    },
+    {
+      "id": "bledy",
+      "nazwa": "Błędy i wyjątki"
+    },
+    {
+      "id": "moduly",
+      "nazwa": "Moduły i biblioteki"
+    }
+  ],
+  "typy_danych": [
+    {
+      "typ": "int",
+      "co": "liczba całkowita",
+      "przyklady": "5   -50   1200",
+      "zamiana": "int(\"12\") → 12",
+      "pulapka": "int(\"12.5\") i int(\"abc\") dają ValueError."
+    },
+    {
+      "typ": "float",
+      "co": "liczba z kropką",
+      "przyklady": "2.5   12.0   -0.9",
+      "zamiana": "float(\"2.5\") → 2.5",
+      "pulapka": "Kropka, nie przecinek. 7 / 2 = 3.5 (zawsze float), 7 // 2 = 3 (int)."
+    },
+    {
+      "typ": "str",
+      "co": "tekst",
+      "przyklady": "\"Anna\"   \"12\"   'ok'",
+      "zamiana": "str(12) → \"12\"",
+      "pulapka": "\"12\" + \"3\" = \"123\" (sklejanie), a \"5\" == 5 to False."
+    },
+    {
+      "typ": "bool",
+      "co": "prawda / fałsz",
+      "przyklady": "True   False",
+      "zamiana": "wynik porównania: 5 > 3 → True",
+      "pulapka": "Z wielkiej litery. W JSON: true / false."
+    },
+    {
+      "typ": "list",
+      "co": "lista wartości",
+      "przyklady": "[10, 20, 30]   []",
+      "zamiana": "list(range(3)) → [0, 1, 2]",
+      "pulapka": "Indeksy od 0. b = a to NIE kopia."
+    },
+    {
+      "typ": "dict",
+      "co": "słownik klucz → wartość",
+      "przyklady": "{\"woda\": 4}   {}",
+      "zamiana": "json.loads('{\"a\": 1}') → {'a': 1}",
+      "pulapka": "Klucze rozróżniają wielkość liter; brak klucza → KeyError."
+    },
+    {
+      "typ": "None",
+      "co": "brak wartości",
+      "przyklady": "None",
+      "zamiana": "funkcja bez return → None",
+      "pulapka": "Wypisuje się „None” — zwykle znak, że zabrakło return."
+    }
+  ]
 }

@@ -22,7 +22,8 @@ postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa off
 | `py/warianty.py` | Wstawia wartości wariantu do ćwiczenia: `{{nazwa}}` i `{{= wyrażenie}}` liczone przez Pythona |
 | `py/sledzenie.py` | Śledzenie zmiennych linia po linii (`sys.settrace`) |
 | `py/udawane_api.py` | Symulowana biblioteka `requests` (adresy `https://api.test/...`) — ćwiczenia z API bez internetu |
-| `data/lessons.json` | Ściągawki do 9 tematów, „Jak szukać błędów”, rodzaje błędów, słowniczek |
+| `data/lessons.json` | Ściągawki tematów, „Jak szukać błędów”, „Jak śledzić”, rodzaje błędów, słowniczek (60 haseł) i porównanie typów |
+| `narzedzia/slowniczek.py` | Źródło słowniczka i porównania typów — po zmianie: `python3 narzedzia/slowniczek.py` |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Działanie offline i ikona na ekranie iPhone'a |
 | `tests/test_exercises.py` | Test treści ćwiczeń (na Macu) |
 | `tests.html` | Testy w przeglądarce (porównywanie, limit czasu, zapis, wszystkie warianty, ślady = wzorzec) |
@@ -66,11 +67,11 @@ Klucz zostaje tylko w przeglądarce, na której go wpisałeś (telefon i Mac oso
 
 ## Instalacja na iPhonie
 1. Otwórz adres aplikacji w **Safari** (nie w Chrome).
-2. Poczekaj, aż u góry pojawi się „🟢 Python”.
+2. Poczekaj, aż u góry pojawi się zielona kropka 🟢.
 3. Przycisk **Udostępnij** (kwadrat ze strzałką) → **Do ekranu początkowego** → Dodaj.
 
 ## Lista kontrolna na telefonie
-- [ ] Ekran tematów pokazuje 8 tematów, u góry po chwili „🟢 Python”.
+- [ ] Ekran tematów pokazuje tematy, u góry po chwili zielona kropka 🟢 (stan Pythona).
 - [ ] Wejście w „Start” pokazuje ściągawkę, przy drugim wejściu już nie.
 - [ ] Dotknięcie linii kodu pokazuje jej opis pod kodem.
 - [ ] Niebieskie podkreślone słowo otwiera słowniczek od dołu ekranu.
@@ -127,6 +128,13 @@ Klucz zostaje tylko w przeglądarce, na której go wpisałeś (telefon i Mac oso
 - [ ] API: kod z `requests.get(...)` działa bez internetu (tryb samolotowy) — to symulacja.
 - [ ] Dłuższe skrypty (do ~22 linii) mieszczą się na szerokość ekranu (czcionka sama się zmniejsza).
 - [ ] Błędy pokazują pełny komunikat, np. `KeyError: 'kwota' (linia 4)`.
+
+## Lista kontrolna — słowniczek
+- [ ] 📖 w pasku otwiera słowniczek; pasek mieści się w jednej linii (Postęp, 📖, ⚙️).
+- [ ] Na górze karty porównania typów: int, float, str, bool, list, dict, None.
+- [ ] Wyszukiwarka (np. „float”, „KeyError”) zawęża hasła i otwiera pierwsze trafienia.
+- [ ] Hasło rozwija się po dotknięciu: opis + przykład + wynik.
+- [ ] W ćwiczeniu: podkreślone pojęcie → panel z przykładem → „Cały słowniczek” → „← Wróć” wraca do ćwiczenia z zachowaną odpowiedzią.
 
 ## 3 ćwiczenia do ręcznego sprawdzenia
 - **if-03 „Kolejność elif”** — wynik `średnie`, mimo że 120 > 100.

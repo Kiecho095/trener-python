@@ -54,9 +54,11 @@ function opisWyniku(w) {
   return t || "(nic nie wypisuje)";
 }
 
-function pokazEkran(nazwa) {
+function pokazEkran(nazwa, przewin = true) {
+  if (stan.ekran && stan.ekran !== nazwa) stan.poprzedniEkran = stan.ekran;
+  stan.ekran = nazwa;
   document.querySelectorAll(".ekran").forEach((e) => (e.hidden = e.id !== "ekran-" + nazwa));
-  window.scrollTo(0, 0);
+  if (przewin) window.scrollTo(0, 0);
 }
 
 function nazwaTematu(id) {
@@ -82,8 +84,8 @@ async function start() {
   // Python ładuje się w tle od razu — zanim użytkownik dojdzie do „Sprawdź".
   stan.runner = new Runner("worker.js");
   stan.runner.gotowy.then(
-    () => { $("status-pythona").textContent = "🟢 Python"; $("status-pythona").classList.add("gotowy"); },
-    () => { $("status-pythona").textContent = "🔴 Brak sieci"; }
+    () => { $("status-pythona").innerHTML = '🟢<span class="status-tekst"> Python</span>'; $("status-pythona").classList.add("gotowy"); },
+    () => { $("status-pythona").innerHTML = '🔴<span class="status-tekst"> Brak sieci</span>'; }
   );
 
   podepnijZdarzenia();
@@ -97,6 +99,7 @@ function podepnijZdarzenia() {
     b.addEventListener("click", () => {
       if (b.dataset.idz === "statystyki") pokazStatystyki();
       else if (b.dataset.idz === "ustawienia") pokazUstawienia();
+      else if (b.dataset.idz === "slowniczek") pokazSlowniczek();
       else pokazTematy();
     }));
   document.querySelectorAll(".tryb").forEach((b) => b.addEventListener("click", () => {
@@ -111,6 +114,9 @@ function podepnijZdarzenia() {
     if (p) pokazPojecie(p.dataset.pojecie);
   });
   $("panel-zamknij").addEventListener("click", () => ($("panel").hidden = true));
+  $("panel-slowniczek").addEventListener("click", () => { $("panel").hidden = true; pokazSlowniczek(stan.otwartePojecie); });
+  $("sl-szukaj").addEventListener("input", filtrujSlowniczek);
+  $("sl-wroc").addEventListener("click", wrocZeSlowniczka);
   $("panel").addEventListener("click", (e) => { if (e.target.id === "panel") $("panel").hidden = true; });
 
   $("cw-podpowiedz").addEventListener("click", pokazPodpowiedz);
@@ -162,11 +168,71 @@ function podepnijZdarzenia() {
 }
 
 function pokazPojecie(klucz) {
-  const opis = stan.lekcje.slowniczek[klucz];
-  if (!opis) return;
-  $("panel-tytul").textContent = klucz;
-  $("panel-opis").textContent = opis;
+  const h = stan.lekcje.slowniczek[klucz];
+  if (!h) return;
+  stan.otwartePojecie = klucz;
+  $("panel-tytul").textContent = h.nazwa;
+  $("panel-opis").textContent = h.opis;
+  $("panel-przyklad").innerHTML = przykladHasla(h);
   $("panel").hidden = false;
+}
+
+function przykladHasla(h) {
+  if (!h.przyklad) return "";
+  return `<p class="etykieta-mala">Przykład</p><pre class="kod-prosty">${esc(h.przyklad)}</pre>
+    <p class="etykieta-mala">Wypisze</p><pre class="kod-prosty wynik">${esc(h.wynik)}</pre>`;
+}
+
+// ---------- Słowniczek ----------
+
+function pokazSlowniczek(otworz) {
+  const L = stan.lekcje;
+  $("sl-typy").innerHTML = L.typy_danych.map((t) => `
+    <div class="karta-typu">
+      <div class="typ-nazwa">${esc(t.typ)}</div>
+      <div class="typ-co">${esc(t.co)}</div>
+      <code>${esc(t.przyklady)}</code>
+      <p class="etykieta-mala">Zamiana</p><code>${esc(t.zamiana)}</code>
+      <div class="typ-pulapka">⚠️ ${esc(t.pulapka)}</div>
+    </div>`).join("");
+  $("sl-hasla").innerHTML = L.kategorie_slowniczka.map((k) => {
+    const hasla = Object.entries(L.slowniczek).filter(([, h]) => h.kategoria === k.id);
+    return `<section class="kategoria-hasel"><h2>${esc(k.nazwa)}</h2>` + hasla.map(([klucz, h]) => `
+      <details class="haslo" id="haslo-${klucz}" data-szukaj="${esc((h.nazwa + " " + h.opis + " " + (h.przyklad || "")).toLowerCase())}">
+        <summary>${esc(h.nazwa)}</summary>
+        <div class="tresc-hasla"><p>${esc(h.opis)}</p>${przykladHasla(h)}</div>
+      </details>`).join("") + `</section>`;
+  }).join("");
+  $("sl-szukaj").value = "";
+  filtrujSlowniczek();
+  pokazEkran("slowniczek");
+  if (otworz && $("haslo-" + otworz)) {
+    $("haslo-" + otworz).open = true;
+    $("haslo-" + otworz).scrollIntoView({ block: "center" });
+  }
+}
+
+function filtrujSlowniczek() {
+  const fraza = $("sl-szukaj").value.trim().toLowerCase();
+  let ile = 0;
+  document.querySelectorAll("details.haslo").forEach((d) => {
+    const pasuje = !fraza || d.dataset.szukaj.includes(fraza);
+    d.hidden = !pasuje;
+    if (pasuje) ile++;
+    d.open = Boolean(fraza) && pasuje && ile <= 3; // przy szukaniu otwieramy pierwsze trafienia
+  });
+  document.querySelectorAll(".kategoria-hasel").forEach((s) => (s.hidden = !s.querySelector("details.haslo:not([hidden])")));
+  $("sl-typy-blok").hidden = Boolean(fraza) && !"typy int float str bool list dict none".includes(fraza);
+  $("sl-brak").hidden = ile > 0;
+}
+
+// „Wróć" — do miejsca, z którego otwarto słowniczek (np. do ćwiczenia, bez utraty postępu w nim).
+function wrocZeSlowniczka() {
+  const cel = stan.poprzedniEkran;
+  if (cel === "cwiczenie" && stan.sesja) pokazEkran("cwiczenie");
+  else if (cel === "statystyki") pokazStatystyki();
+  else if (cel && cel !== "slowniczek" && $("ekran-" + cel)) pokazEkran(cel);
+  else pokazTematy();
 }
 
 function tematLekcji(id) {
