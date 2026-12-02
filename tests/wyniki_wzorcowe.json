@@ -1910,5 +1910,345 @@
  "zycie-02#4": [
   "A5 -200\nA6 -1\n",
   null
+ ],
+ "fstr-03#0": [
+  "A3   |  120.00\nB12  |   87.50\n",
+  null
+ ],
+ "fstr-03#1": [
+  "C7   | 1500.40\nD1   |    9.00\n",
+  null
+ ],
+ "fstr-03#2": [
+  "M4   |   45.25\nA10  |  310.00\n",
+  null
+ ],
+ "fstr-03#3": [
+  "B2   |    7.00\nC15  | 2048.10\n",
+  null
+ ],
+ "fstr-03#4": [
+  "D3   |   66.60\nM1   | 1000.00\n",
+  null
+ ],
+ "blad-fstr-03#0": [
+  "",
+  "ValueError"
+ ],
+ "blad-fstr-03#0#poprawiony": [
+  "Suma: 12,345.60 zł\n",
+  null
+ ],
+ "blad-fstr-03#1": [
+  "",
+  "ValueError"
+ ],
+ "blad-fstr-03#1#poprawiony": [
+  "Suma: 4,250.50 zł\n",
+  null
+ ],
+ "blad-fstr-03#2": [
+  "",
+  "ValueError"
+ ],
+ "blad-fstr-03#2#poprawiony": [
+  "Suma: 1,000.00 zł\n",
+  null
+ ],
+ "blad-fstr-03#3": [
+  "",
+  "ValueError"
+ ],
+ "blad-fstr-03#3#poprawiony": [
+  "Suma: 49,510.25 zł\n",
+  null
+ ],
+ "blad-fstr-03#4": [
+  "",
+  "ValueError"
+ ],
+ "blad-fstr-03#4#poprawiony": [
+  "Suma: 257,400.00 zł\n",
+  null
+ ],
+ "skl-03#0": [
+  "['A1', 'B2', 'C3']\n['a1', 'b2', 'c3']\n",
+  null
+ ],
+ "skl-03#1": [
+  "['M4', 'M5']\n['m4', 'm5']\n",
+  null
+ ],
+ "skl-03#2": [
+  "['D1', 'LOK', 'X']\n['d1', 'Lok', 'x']\n",
+  null
+ ],
+ "skl-03#3": [
+  "['A10', 'B']\n['a10', 'b']\n",
+  null
+ ],
+ "skl-03#4": [
+  "['C7', 'C8', 'C9']\n['c7', 'c8', 'c9']\n",
+  null
+ ],
+ "kl-03#0": [
+  "120\n4500\n",
+  null
+ ],
+ "kl-03#1": [
+  "87\n1320\n",
+  null
+ ],
+ "kl-03#2": [
+  "15\n980\n",
+  null
+ ],
+ "kl-03#3": [
+  "301\n7720\n",
+  null
+ ],
+ "kl-03#4": [
+  "44\n2100\n",
+  null
+ ],
+ "blad-kl-03#0": [
+  "",
+  "NameError"
+ ],
+ "blad-kl-03#0#poprawiony": [
+  "Lokal 12\n",
+  null
+ ],
+ "blad-kl-03#1": [
+  "",
+  "NameError"
+ ],
+ "blad-kl-03#1#poprawiony": [
+  "Lokal 7\n",
+  null
+ ],
+ "blad-kl-03#2": [
+  "",
+  "NameError"
+ ],
+ "blad-kl-03#2#poprawiony": [
+  "Lokal 21\n",
+  null
+ ],
+ "blad-kl-03#3": [
+  "",
+  "NameError"
+ ],
+ "blad-kl-03#3#poprawiony": [
+  "Lokal 104\n",
+  null
+ ],
+ "blad-kl-03#4": [
+  "",
+  "NameError"
+ ],
+ "blad-kl-03#4#poprawiony": [
+  "Lokal 3\n",
+  null
+ ],
+ "js-03#0": [
+  "{\"lokal\": \"A3\", \"saldo\": -50}\n<class 'str'>\n",
+  null
+ ],
+ "js-03#1": [
+  "{\"lokal\": \"B12\", \"saldo\": 0}\n<class 'str'>\n",
+  null
+ ],
+ "js-03#2": [
+  "{\"lokal\": \"C7\", \"saldo\": 120}\n<class 'str'>\n",
+  null
+ ],
+ "js-03#3": [
+  "{\"lokal\": \"D1\", \"saldo\": -300}\n<class 'str'>\n",
+  null
+ ],
+ "js-03#4": [
+  "{\"lokal\": \"M4\", \"saldo\": 15}\n<class 'str'>\n",
+  null
+ ],
+ "dt-03#0": [
+  "5 3\n2026-03-05\n",
+  null
+ ],
+ "dt-03#1": [
+  "20 11\n2026-11-20\n",
+  null
+ ],
+ "dt-03#2": [
+  "9 1\n2025-01-09\n",
+  null
+ ],
+ "dt-03#3": [
+  "31 7\n2026-07-31\n",
+  null
+ ],
+ "dt-03#4": [
+  "1 12\n2027-12-01\n",
+  null
+ ],
+ "wyj-dt-02#0": [
+  "Zapłać do: 24.03.2026\n",
+  null
+ ],
+ "wyj-dt-02#1": [
+  "Zapłać do: 01.02.2026\n",
+  null
+ ],
+ "wyj-dt-02#2": [
+  "Zapłać do: 20.07.2026\n",
+  null
+ ],
+ "wyj-dt-02#3": [
+  "Zapłać do: 11.01.2027\n",
+  null
+ ],
+ "wyj-dt-02#4": [
+  "Zapłać do: 08.03.2027\n",
+  null
+ ],
+ "csv-03#0": [
+  "['A3', 'Anna', '120']\n120\n",
+  null
+ ],
+ "csv-03#1": [
+  "['B12', 'Jan', '85.5']\n85.5\n",
+  null
+ ],
+ "csv-03#2": [
+  "['C7', 'Ola', '0']\n0\n",
+  null
+ ],
+ "csv-03#3": [
+  "['D1', 'Ewa', '-40']\n-40\n",
+  null
+ ],
+ "csv-03#4": [
+  "['M4', 'Marek', '310']\n310\n",
+  null
+ ],
+ "api-03#0": [
+  "200\nTrue\n",
+  null
+ ],
+ "api-03#1": [
+  "500\nFalse\n",
+  null
+ ],
+ "api-03#2": [
+  "404\nFalse\n",
+  null
+ ],
+ "api-03#3": [
+  "200\nTrue\n",
+  null
+ ],
+ "api-03#4": [
+  "404\nFalse\n",
+  null
+ ],
+ "wyj-api-02#0": [
+  "Anna -50\n",
+  null
+ ],
+ "wyj-api-02#1": [
+  "Jan 0\n",
+  null
+ ],
+ "wyj-api-02#2": [
+  "Ola -120\n",
+  null
+ ],
+ "wyj-api-02#3": [
+  "Ewa 35\n",
+  null
+ ],
+ "wyj-api-02#4": [
+  "Marek -210\n",
+  null
+ ],
+ "skr-04#0": [
+  "A3 180\nB12 105\nRazem: 285\n",
+  null
+ ],
+ "skr-04#1": [
+  "C7 240\nD1 36\nRazem: 276\n",
+  null
+ ],
+ "skr-04#2": [
+  "M4 126\nM5 154\nRazem: 280\n",
+  null
+ ],
+ "skr-04#3": [
+  "A1 65\nA2 234\nRazem: 299\n",
+  null
+ ],
+ "skr-04#4": [
+  "B3 154\nC3 66\nRazem: 220\n",
+  null
+ ],
+ "wyj-skr-03#0": [
+  "Wysoka kwota: 1490\n",
+  null
+ ],
+ "wyj-skr-03#1": [
+  "Do zapłaty: 1035\n",
+  null
+ ],
+ "wyj-skr-03#2": [
+  "Wysoka kwota: 1910\n",
+  null
+ ],
+ "wyj-skr-03#3": [
+  "Wysoka kwota: 865\n",
+  null
+ ],
+ "wyj-skr-03#4": [
+  "Do zapłaty: 2280\n",
+  null
+ ],
+ "blad-skr-03#0": [
+  "A3 OK: -15\nB12 OK: -12\n",
+  null
+ ],
+ "blad-skr-03#0#poprawiony": [
+  "A3 duże zużycie: 15\nB12 OK: 12\n",
+  null
+ ],
+ "blad-skr-03#1": [
+  "C7 OK: -27\nD1 OK: -3\n",
+  null
+ ],
+ "blad-skr-03#1#poprawiony": [
+  "C7 duże zużycie: 27\nD1 OK: 3\n",
+  null
+ ],
+ "blad-skr-03#2": [
+  "M4 OK: -12\nM5 OK: -1\n",
+  null
+ ],
+ "blad-skr-03#2#poprawiony": [
+  "M4 duże zużycie: 12\nM5 OK: 1\n",
+  null
+ ],
+ "blad-skr-03#3": [
+  "A1 OK: -12\nA2 OK: -30\n",
+  null
+ ],
+ "blad-skr-03#3#poprawiony": [
+  "A1 OK: 12\nA2 duże zużycie: 30\n",
+  null
+ ],
+ "blad-skr-03#4": [
+  "B3 OK: -9\nC3 OK: -18\n",
+  null
+ ],
+ "blad-skr-03#4#poprawiony": [
+  "B3 OK: 9\nC3 duże zużycie: 18\n",
+  null
  ]
 }

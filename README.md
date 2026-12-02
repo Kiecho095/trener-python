@@ -18,7 +18,7 @@ postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa off
 | `storage.js` | Zapis postępu + eksport/import do pliku |
 | `powtorki.js` | Harmonogram powtórek (5 pudełek: 1, 3, 7, 14, 30 dni), daty w czasie lokalnym |
 | `ai.js` | Ocena wyjaśnień przez OpenRouter, tekst do darmowego czatu, ustawienia (klucz, model) |
-| `data/exercises.json` | 130 ćwiczeń w 17 tematach (4 tryby), poziomy 1–3, 3–5 wariantów (`warianty`) — razem 414 |
+| `data/exercises.json` | 148 ćwiczeń w 17 tematach (4 tryby), poziomy 1–3, 3–5 wariantów (`warianty`) — razem 504 |
 | `py/warianty.py` | Wstawia wartości wariantu do ćwiczenia: `{{nazwa}}` i `{{= wyrażenie}}` liczone przez Pythona |
 | `py/sledzenie.py` | Śledzenie zmiennych linia po linii (`sys.settrace`) |
 | `py/udawane_api.py` | Symulowana biblioteka `requests` (adresy `https://api.test/...`) — ćwiczenia z API bez internetu |

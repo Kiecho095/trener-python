@@ -19,6 +19,8 @@ DANE = {
     "https://api.test/najemcy/12": (200, {"imie": "Anna", "lokal": 12, "saldo": -50}),
     "https://api.test/najemcy/14": (200, {"imie": "Jan", "lokal": 14, "saldo": 0}),
     "https://api.test/najemcy/21": (200, {"imie": "Ola", "lokal": 21, "saldo": -120}),
+    "https://api.test/najemcy/7": (200, {"imie": "Ewa", "lokal": 7, "saldo": 35}),
+    "https://api.test/najemcy/30": (200, {"imie": "Marek", "lokal": 30, "saldo": -210}),
     "https://api.test/lokale/1": (200, [{"nr": 12, "saldo": -50}, {"nr": 14, "saldo": 0}, {"nr": 15, "saldo": -20}]),
     "https://api.test/lokale/2": (200, [{"nr": 3, "saldo": 40}, {"nr": 4, "saldo": -15}]),
     "https://api.test/lokale/3": (200, [{"nr": 21, "saldo": -5}, {"nr": 22, "saldo": -80}, {"nr": 23, "saldo": 10}]),

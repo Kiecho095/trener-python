@@ -5211,5 +5211,909 @@
         "sc": "0"
       }
     ]
+  },
+  {
+    "id": "fstr-03",
+    "typ": "przewidz",
+    "temat": "fstringi",
+    "poziom": 3,
+    "tytul": "Wyrównanie kolumn",
+    "kod": "for lok, kwota in [(\"{{a}}\", {{x}}), (\"{{b}}\", {{y}})]:\n    print(f\"{lok:<5}|{kwota:>8.2f}\")",
+    "podpowiedzi": [
+      "Policz znaki: lewa kolumna zawsze ma 5 znaków, prawa zawsze 8.",
+      "Najpierw zrób z kwoty tekst z 2 miejscami po przecinku, a potem dopisz z PRZODU tyle spacji, żeby miał 8 znaków."
+    ],
+    "linie": {
+      "1": "Pętla po dwóch parach: numer lokalu i kwota.",
+      "2": "<5 — tekst do lewej, uzupełniony spacjami do 5 znaków; >8.2f — liczba do prawej na 8 znakach, 2 miejsca po przecinku."
+    },
+    "wyjasnienie": "Format :<5 dopisuje spacje ZA numerem lokalu do 5 znaków, a :>8.2f robi z kwoty tekst z 2 miejscami po przecinku i dopisuje spacje PRZED nim do 8 znaków. Dzięki temu kreski | są w jednej kolumnie: „{{= str(a).ljust(5)}}|{{= '%8.2f' % x}}” i „{{= str(b).ljust(5)}}|{{= '%8.2f' % y}}”.",
+    "pulapka": "Spacje dopisane przez wyrównanie są częścią wyniku — liczą się jak zwykłe znaki.",
+    "warianty": [
+      {
+        "a": "A3",
+        "x": "120",
+        "b": "B12",
+        "y": "87.5"
+      },
+      {
+        "a": "C7",
+        "x": "1500.4",
+        "b": "D1",
+        "y": "9"
+      },
+      {
+        "a": "M4",
+        "x": "45.25",
+        "b": "A10",
+        "y": "310"
+      },
+      {
+        "a": "B2",
+        "x": "7",
+        "b": "C15",
+        "y": "2048.1"
+      },
+      {
+        "a": "D3",
+        "x": "66.6",
+        "b": "M1",
+        "y": "1000"
+      }
+    ]
+  },
+  {
+    "id": "blad-fstr-03",
+    "typ": "znajdz_blad",
+    "temat": "fstringi",
+    "poziom": 3,
+    "tytul": "Separator tysięcy",
+    "kod": "kwoty = [{{a}}, {{b}}]\nsuma = sum(kwoty)\nprint(f\"Suma: {suma:.2f,} zł\")",
+    "podpowiedzi": [
+      "Uruchom kod — jaki błąd wskazuje linia 3?",
+      "W formacie przecinek (separator tysięcy) stoi PRZED .2f: {liczba:,.2f}."
+    ],
+    "linie": {
+      "1": "Lista dwóch kwot.",
+      "2": "Suma kwot.",
+      "3": "Wypisuje sumę w [[fstring|f-stringu]] z formatem po dwukropku."
+    },
+    "wyjasnienie": "Format po dwukropku ma ustaloną kolejność: najpierw przecinek (separator tysięcy), potem .2f. Zapis .2f, Python odrzuca (ValueError). Po poprawce: „Suma: {{= '{:,.2f}'.format(a + b)}} zł”.",
+    "pulapka": null,
+    "cel": "Wypisać sumę z przecinkami co trzy cyfry i 2 miejscami po przecinku.",
+    "linia_bledu": 3,
+    "poprawka": "print(f\"Suma: {suma:,.2f} zł\")",
+    "rodzaj": "fstring",
+    "warianty": [
+      {
+        "a": "12000",
+        "b": "345.6"
+      },
+      {
+        "a": "1500",
+        "b": "2750.5"
+      },
+      {
+        "a": "999",
+        "b": "1"
+      },
+      {
+        "a": "48200",
+        "b": "1310.25"
+      },
+      {
+        "a": "250000",
+        "b": "7400"
+      }
+    ]
+  },
+  {
+    "id": "skl-03",
+    "typ": "przewidz",
+    "temat": "skladane",
+    "poziom": 1,
+    "tytul": "Duże litery",
+    "kod": "lokale = [{{lista}}]\nduze = [l.upper() for l in lokale]\nprint(duze)\nprint(lokale)",
+    "podpowiedzi": [
+      "Czytaj linię 2 od środka: „dla każdego l w lokale” → „weź l.upper()”.",
+      "Lista składana tworzy NOWĄ listę — stara zostaje bez zmian."
+    ],
+    "linie": {
+      "1": "Lista numerów lokali (teksty).",
+      "2": "[[skladana|Lista składana]]: dla każdego l z listy lokale weź l.upper() (wielkie litery) — powstaje NOWA lista.",
+      "3": "Wypisuje nową listę.",
+      "4": "Wypisuje starą listę."
+    },
+    "wyjasnienie": "Linia 2 buduje nową listę: każdy element zamieniony na wielkie litery → {{= [x.upper() for x in lista]}}. Lista lokale się nie zmienia, więc linia 4 wypisuje {{= list(lista)}}.",
+    "pulapka": "Lista składana nie zmienia oryginału — tworzy nową listę.",
+    "warianty": [
+      {
+        "lista": "\"a1\", \"b2\", \"c3\""
+      },
+      {
+        "lista": "\"m4\", \"m5\""
+      },
+      {
+        "lista": "\"d1\", \"Lok\", \"x\""
+      },
+      {
+        "lista": "\"a10\", \"b\""
+      },
+      {
+        "lista": "\"c7\", \"c8\", \"c9\""
+      }
+    ]
+  },
+  {
+    "id": "sl-skl-02",
+    "typ": "sledz",
+    "temat": "skladane",
+    "poziom": 1,
+    "tytul": "Długości nazw",
+    "kod": "nazwy = [{{lista}}]\ndlugosci = [len(n) for n in nazwy]\nnajdluzsza = max(dlugosci)\nprint(najdluzsza)",
+    "podpowiedzi": [
+      "len(\"Ola\") to 3 — liczba liter.",
+      "dlugosci ma tyle elementów, ile imion, w tej samej kolejności."
+    ],
+    "linie": {
+      "1": "Lista imion najemców.",
+      "2": "Lista składana: [[len]] każdego imienia → lista liczb.",
+      "3": "[[minmax|max]] — największa liczba z listy.",
+      "4": "Wypisuje wynik."
+    },
+    "wyjasnienie": "dlugosci = {{= [len(x) for x in lista]}} (liczba liter każdego imienia), najdluzsza = {{= max(len(x) for x in lista)}}.",
+    "pulapka": null,
+    "sledz": [
+      "dlugosci",
+      "najdluzsza"
+    ],
+    "warianty": [
+      {
+        "lista": "\"Anna\", \"Jan\", \"Ola\""
+      },
+      {
+        "lista": "\"Ewa\", \"Marek\""
+      },
+      {
+        "lista": "\"Zofia\", \"Ida\", \"Tomasz\""
+      },
+      {
+        "lista": "\"Jan\", \"Ewa\""
+      },
+      {
+        "lista": "\"Barbara\", \"Adam\", \"Iwona\""
+      }
+    ]
+  },
+  {
+    "id": "kl-03",
+    "typ": "przewidz",
+    "temat": "klasy",
+    "poziom": 1,
+    "tytul": "Dwa obiekty, dwa stany",
+    "kod": "class Licznik:\n    def __init__(self, stan):\n        self.stan = stan\n\nwoda = Licznik({{a}})\nprad = Licznik({{b}})\nprint(woda.stan)\nprint(prad.stan)",
+    "podpowiedzi": [
+      "Każde wywołanie Licznik(…) tworzy osobny obiekt z własnym stanem.",
+      "woda.stan to wartość podana przy tworzeniu wody (linia 5)."
+    ],
+    "linie": {
+      "1": "[[klasa|Klasa]] Licznik — przepis na obiekt licznika.",
+      "2": "[[init|__init__]] uruchamia się przy tworzeniu obiektu i dostaje stan.",
+      "3": "[[self|self]].stan — zapisuje stan W TYM konkretnym obiekcie.",
+      "4": "Pusta linia.",
+      "5": "Tworzy [[obiekt]] woda ze stanem {{a}}.",
+      "6": "Tworzy drugi obiekt prad ze stanem {{b}}.",
+      "7": "Wypisuje stan licznika wody.",
+      "8": "Wypisuje stan licznika prądu."
+    },
+    "wyjasnienie": "Linie 5 i 6 tworzą dwa osobne obiekty z tej samej klasy. Każdy pamięta swój stan: woda.stan = {{a}}, prad.stan = {{b}}.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "a": "120",
+        "b": "4500"
+      },
+      {
+        "a": "87",
+        "b": "1320"
+      },
+      {
+        "a": "15",
+        "b": "980"
+      },
+      {
+        "a": "301",
+        "b": "7720"
+      },
+      {
+        "a": "44",
+        "b": "2100"
+      }
+    ]
+  },
+  {
+    "id": "blad-kl-03",
+    "typ": "znajdz_blad",
+    "temat": "klasy",
+    "poziom": 1,
+    "tytul": "Zapomniany self",
+    "kod": "class Lokal:\n    def __init__(self, nr):\n        self.nr = nr\n    def opis(self):\n        return \"Lokal \" + str(nr)\nl = Lokal({{nr}})\nprint(l.opis())",
+    "podpowiedzi": [
+      "Uruchom kod — jaki błąd, w której linii?",
+      "Numer został zapisany w linii 3 jako self.nr. W metodzie trzeba go odczytać tak samo: self.nr."
+    ],
+    "linie": {
+      "1": "Klasa Lokal.",
+      "2": "__init__ dostaje numer lokalu.",
+      "3": "Zapisuje numer w obiekcie jako self.nr.",
+      "4": "[[metoda|Metoda]] opis.",
+      "5": "Zwraca tekst z numerem lokalu.",
+      "6": "Tworzy obiekt lokalu nr {{nr}}.",
+      "7": "Wypisuje wynik metody opis."
+    },
+    "wyjasnienie": "W linii 5 jest samo nr, ale takiej zmiennej w metodzie opis nie ma → NameError. Numer siedzi w obiekcie jako self.nr. Po poprawce wypisze „Lokal {{nr}}”.",
+    "pulapka": null,
+    "cel": "Wypisać opis lokalu, np. „Lokal 12”.",
+    "linia_bledu": 5,
+    "poprawka": "        return \"Lokal \" + str(self.nr)",
+    "rodzaj": "obiekt",
+    "warianty": [
+      {
+        "nr": "12"
+      },
+      {
+        "nr": "7"
+      },
+      {
+        "nr": "21"
+      },
+      {
+        "nr": "104"
+      },
+      {
+        "nr": "3"
+      }
+    ]
+  },
+  {
+    "id": "js-03",
+    "typ": "przewidz",
+    "temat": "json",
+    "poziom": 1,
+    "tytul": "Słownik na tekst",
+    "kod": "import json\ndane = {\"lokal\": \"{{lok}}\", \"saldo\": {{s}}}\ntekst = json.dumps(dane)\nprint(tekst)\nprint(type(tekst))",
+    "podpowiedzi": [
+      "JSON zawsze używa podwójnych cudzysłowów.",
+      "dumps = „dump string”: wynik to tekst (str), nie słownik."
+    ],
+    "linie": {
+      "1": "[[import]] modułu [[json]].",
+      "2": "Słownik z danymi lokalu.",
+      "3": "[[dumps|json.dumps]] zamienia słownik na TEKST w formacie JSON.",
+      "4": "Wypisuje ten tekst.",
+      "5": "[[type]] — jakiego typu jest tekst."
+    },
+    "wyjasnienie": "json.dumps robi ze słownika tekst JSON: {\"lokal\": \"{{lok}}\", \"saldo\": {{s}}} — z podwójnymi cudzysłowami. To zwykły tekst, więc type pokazuje <class 'str'>.",
+    "pulapka": "Wynik dumps to tekst (str) — nie da się z niego odczytać tekst[\"saldo\"].",
+    "warianty": [
+      {
+        "lok": "A3",
+        "s": "-50"
+      },
+      {
+        "lok": "B12",
+        "s": "0"
+      },
+      {
+        "lok": "C7",
+        "s": "120"
+      },
+      {
+        "lok": "D1",
+        "s": "-300"
+      },
+      {
+        "lok": "M4",
+        "s": "15"
+      }
+    ]
+  },
+  {
+    "id": "sl-js-02",
+    "typ": "sledz",
+    "temat": "json",
+    "poziom": 1,
+    "tytul": "Wyciągnij pole",
+    "kod": "import json\ntekst = '{\"lokal\": \"{{lok}}\", \"saldo\": {{s}}}'\ndane = json.loads(tekst)\nsaldo = dane[\"saldo\"]\nnowe = saldo + {{w}}",
+    "podpowiedzi": [
+      "Po linii 3 dane to słownik — taki sam jak w tekście, tylko już „żywy”.",
+      "saldo to liczba {{s}}; nowe = {{s}} + {{w}}."
+    ],
+    "linie": {
+      "1": "Moduł json.",
+      "2": "Tekst w formacie JSON — tak przychodzi z API.",
+      "3": "[[loads|json.loads]] zamienia tekst na słownik.",
+      "4": "Odczytuje saldo ze słownika.",
+      "5": "Dolicza wpłatę {{w}}."
+    },
+    "wyjasnienie": "dane = słownik z tekstu, saldo = {{s}}, nowe = {{s}} + {{w}} = {{= s + w}}.",
+    "pulapka": null,
+    "sledz": [
+      "dane",
+      "saldo",
+      "nowe"
+    ],
+    "warianty": [
+      {
+        "lok": "A3",
+        "s": "-50",
+        "w": "50"
+      },
+      {
+        "lok": "B12",
+        "s": "-120",
+        "w": "100"
+      },
+      {
+        "lok": "C7",
+        "s": "0",
+        "w": "35"
+      },
+      {
+        "lok": "D1",
+        "s": "-300",
+        "w": "150"
+      },
+      {
+        "lok": "M4",
+        "s": "20",
+        "w": "80"
+      }
+    ]
+  },
+  {
+    "id": "dt-03",
+    "typ": "przewidz",
+    "temat": "daty",
+    "poziom": 1,
+    "tytul": "Dzień, miesiąc, rok",
+    "kod": "from datetime import date\nd = date({{r}}, {{m}}, {{dz}})\nprint(d.day, d.month)\nprint(d)",
+    "podpowiedzi": [
+      "W date(…) kolejność to rok, miesiąc, dzień.",
+      "print(data) pokazuje format rok-miesiąc-dzień, z zerami z przodu (np. 03)."
+    ],
+    "linie": {
+      "1": "Import typu date z modułu [[datetime]].",
+      "2": "Tworzy datę: rok, miesiąc, dzień — w tej kolejności.",
+      "3": ".day i .month — dzień i miesiąc jako liczby.",
+      "4": "Cała data."
+    },
+    "wyjasnienie": "date({{r}}, {{m}}, {{dz}}) to {{dz}}.{{m}}.{{r}}. Linia 3 wypisuje dzień i miesiąc: „{{dz}} {{m}}”. Linia 4 wypisuje całą datę w formacie rok-miesiąc-dzień: {{= date(r, m, dz)}}.",
+    "pulapka": "print(data) daje format 2026-03-05 (rok-miesiąc-dzień z zerami), a nie 5.3.2026.",
+    "warianty": [
+      {
+        "r": "2026",
+        "m": "3",
+        "dz": "5"
+      },
+      {
+        "r": "2026",
+        "m": "11",
+        "dz": "20"
+      },
+      {
+        "r": "2025",
+        "m": "1",
+        "dz": "9"
+      },
+      {
+        "r": "2026",
+        "m": "7",
+        "dz": "31"
+      },
+      {
+        "r": "2027",
+        "m": "12",
+        "dz": "1"
+      }
+    ]
+  },
+  {
+    "id": "wyj-dt-02",
+    "typ": "wyjasnij",
+    "temat": "daty",
+    "poziom": 1,
+    "tytul": "Data faktury",
+    "kod": "from datetime import date, timedelta\nwystawiona = date({{r}}, {{m}}, {{d}})\ntermin = wystawiona + timedelta(days={{n}})\nprint(\"Zapłać do:\", termin.strftime(\"%d.%m.%Y\"))",
+    "podpowiedzi": [
+      "Co oznacza timedelta(days={{n}})?",
+      "Co robi %d.%m.%Y?"
+    ],
+    "linie": {
+      "1": "Import typów date i [[timedelta]].",
+      "2": "Data wystawienia faktury.",
+      "3": "Termin = data wystawienia + {{n}} dni.",
+      "4": "strftime zamienia datę na tekst w podanym formacie: dzień.miesiąc.rok."
+    },
+    "wyjasnienie": "Liczy termin płatności faktury: data wystawienia {{d}}.{{m}}.{{r}} + {{n}} dni i wypisuje go w polskim formacie ({{= '%02d.%02d.%d' % (lambda t: (t.day, t.month, t.year))(date(r, m, d) + timedelta(days=n))}}).",
+    "pulapka": null,
+    "punkty": [
+      "bierze datę wystawienia faktury",
+      "dolicza liczbę dni, czyli liczy termin płatności",
+      "wypisuje termin w formacie dzień.miesiąc.rok"
+    ],
+    "warianty": [
+      {
+        "r": "2026",
+        "m": "3",
+        "d": "10",
+        "n": "14"
+      },
+      {
+        "r": "2026",
+        "m": "1",
+        "d": "25",
+        "n": "7"
+      },
+      {
+        "r": "2026",
+        "m": "6",
+        "d": "20",
+        "n": "30"
+      },
+      {
+        "r": "2026",
+        "m": "12",
+        "d": "28",
+        "n": "14"
+      },
+      {
+        "r": "2027",
+        "m": "2",
+        "d": "15",
+        "n": "21"
+      }
+    ]
+  },
+  {
+    "id": "csv-03",
+    "typ": "przewidz",
+    "temat": "csv",
+    "poziom": 1,
+    "tytul": "Podział po średniku",
+    "kod": "wiersz = \"{{lok}};{{imie}};{{k}}\"\npola = wiersz.split(\";\")\nprint(pola)\nprint(pola[2])",
+    "podpowiedzi": [
+      "Ile kawałków powstanie z dwóch średników?",
+      "Każdy kawałek to tekst — w liście będzie w cudzysłowach. Indeksy od 0."
+    ],
+    "linie": {
+      "1": "Jeden wiersz z pliku CSV: pola rozdzielone średnikiem.",
+      "2": "split(\";\") tnie tekst w miejscach średnika → lista kawałków.",
+      "3": "Wypisuje całą listę.",
+      "4": "Element o [[indeks|indeksie]] 2, czyli trzeci."
+    },
+    "wyjasnienie": "split tnie wiersz na 3 teksty: {{= [str(lok), str(imie), str(k)]}}. Linia 4 wypisuje trzeci element (indeks 2): {{k}}.",
+    "pulapka": "Po split wszystkie pola są tekstami — także „liczby”.",
+    "warianty": [
+      {
+        "lok": "A3",
+        "imie": "Anna",
+        "k": "120"
+      },
+      {
+        "lok": "B12",
+        "imie": "Jan",
+        "k": "85.5"
+      },
+      {
+        "lok": "C7",
+        "imie": "Ola",
+        "k": "0"
+      },
+      {
+        "lok": "D1",
+        "imie": "Ewa",
+        "k": "-40"
+      },
+      {
+        "lok": "M4",
+        "imie": "Marek",
+        "k": "310"
+      }
+    ]
+  },
+  {
+    "id": "sl-csv-02",
+    "typ": "sledz",
+    "temat": "csv",
+    "poziom": 1,
+    "tytul": "Wiersz na liczby",
+    "kod": "wiersz = \"{{lok}};{{w}};{{p}}\"\npola = wiersz.split(\";\")\nwoda = int(pola[1])\nprad = int(pola[2])\nprint(woda + prad)",
+    "podpowiedzi": [
+      "pola to lista tekstów — z cudzysłowami.",
+      "int(\"{{w}}\") daje liczbę {{w}} — już bez cudzysłowów."
+    ],
+    "linie": {
+      "1": "Wiersz CSV: lokal;woda;prąd.",
+      "2": "Tnie po średniku na listę tekstów.",
+      "3": "Drugi element (indeks 1) zamieniony na liczbę [[int]].",
+      "4": "Trzeci element (indeks 2) jako liczba.",
+      "5": "Dodaje liczby."
+    },
+    "wyjasnienie": "pola = {{= [str(lok), str(w), str(p)]}} (same teksty), woda = {{w}}, prad = {{p}} (już liczby), suma = {{= w + p}}.",
+    "pulapka": null,
+    "sledz": [
+      "pola",
+      "woda",
+      "prad"
+    ],
+    "warianty": [
+      {
+        "lok": "A3",
+        "w": "12",
+        "p": "140"
+      },
+      {
+        "lok": "B12",
+        "w": "7",
+        "p": "95"
+      },
+      {
+        "lok": "C7",
+        "w": "20",
+        "p": "310"
+      },
+      {
+        "lok": "D1",
+        "w": "3",
+        "p": "45"
+      },
+      {
+        "lok": "M4",
+        "w": "15",
+        "p": "220"
+      }
+    ]
+  },
+  {
+    "id": "api-03",
+    "typ": "przewidz",
+    "temat": "api",
+    "poziom": 1,
+    "tytul": "Status odpowiedzi",
+    "kod": "import requests\nodp = requests.get(\"https://api.test/{{sc}}\")\nprint(odp.status_code)\nprint(odp.ok)",
+    "podpowiedzi": [
+      "API zna: kurs/EUR, kurs/USD, kurs/CHF, kurs/GBP, najemcy/7, 12, 14, 21, 30. Adres „awaria” zwraca błąd serwera.",
+      "Nieznany adres → 404. ok jest True tylko dla kodów poniżej 400."
+    ],
+    "linie": {
+      "1": "Biblioteka [[requests]] (tu symulowana, bez internetu).",
+      "2": "Zapytanie GET pod adres — wynik to obiekt odpowiedzi.",
+      "3": "[[status|Kod HTTP]]: 200 = OK, 404 = nie ma, 500 = błąd serwera.",
+      "4": "odp.ok — True, gdy kod jest mniejszy niż 400."
+    },
+    "wyjasnienie": "Adres {{sc}} daje kod {{= {'kurs/EUR': 200, 'awaria': 500, 'najemcy/99': 404, 'najemcy/12': 200, 'kurs/PLN': 404}[sc]}}, więc ok = {{= {'kurs/EUR': 200, 'awaria': 500, 'najemcy/99': 404, 'najemcy/12': 200, 'kurs/PLN': 404}[sc] < 400}}.",
+    "pulapka": "Odpowiedź przychodzi także przy błędzie — trzeba sprawdzić kod, a nie tylko czy coś wróciło.",
+    "warianty": [
+      {
+        "sc": "kurs/EUR"
+      },
+      {
+        "sc": "awaria"
+      },
+      {
+        "sc": "najemcy/99"
+      },
+      {
+        "sc": "najemcy/12"
+      },
+      {
+        "sc": "kurs/PLN"
+      }
+    ]
+  },
+  {
+    "id": "wyj-api-02",
+    "typ": "wyjasnij",
+    "temat": "api",
+    "poziom": 1,
+    "tytul": "Pobierz i wypisz",
+    "kod": "import requests\nodp = requests.get(\"https://api.test/najemcy/{{nr}}\")\ndane = odp.json()\nprint(dane[\"imie\"], dane[\"saldo\"])",
+    "podpowiedzi": [
+      "Jaki adres odpytuje linia 2?",
+      "Co jest w słowniku dane?"
+    ],
+    "linie": {
+      "1": "Biblioteka requests (symulowana).",
+      "2": "Pobiera dane najemcy nr {{nr}} z API.",
+      "3": ".json() zamienia odpowiedź na słownik.",
+      "4": "Wypisuje imię i saldo ze słownika."
+    },
+    "wyjasnienie": "Pobiera z API dane najemcy lokalu {{nr}}, zamienia odpowiedź na słownik i wypisuje imię oraz saldo najemcy.",
+    "pulapka": null,
+    "punkty": [
+      "pobiera z API dane jednego najemcy (lokal {{nr}})",
+      "zamienia odpowiedź na słownik",
+      "wypisuje imię i saldo najemcy"
+    ],
+    "warianty": [
+      {
+        "nr": "12"
+      },
+      {
+        "nr": "14"
+      },
+      {
+        "nr": "21"
+      },
+      {
+        "nr": "7"
+      },
+      {
+        "nr": "30"
+      }
+    ]
+  },
+  {
+    "id": "skr-04",
+    "typ": "przewidz",
+    "temat": "skrypty",
+    "poziom": 1,
+    "tytul": "Krótki raport",
+    "kod": "odczyty = {\"{{a}}\": {{x}}, \"{{b}}\": {{y}}}\nstawka = {{s}}\nsuma = 0\nfor lokal, zuzycie in odczyty.items():\n    koszt = zuzycie * stawka\n    suma = suma + koszt\n    print(lokal, koszt)\nprint(\"Razem:\", suma)",
+    "podpowiedzi": [
+      "Linia 7 ma wcięcie (w pętli), linia 8 — nie.",
+      "Dwa lokale → dwie linie z kosztami, potem jedna z sumą."
+    ],
+    "linie": {
+      "1": "Zużycie wody (m³) w dwóch lokalach.",
+      "2": "Stawka za m³.",
+      "3": "Suma startuje od 0.",
+      "4": "Pętla po parach lokal–zużycie.",
+      "5": "Koszt lokalu.",
+      "6": "Dolicza koszt do sumy.",
+      "7": "Wypisuje lokal i jego koszt (w pętli — dla każdego lokalu).",
+      "8": "Po pętli (brak wcięcia) — wypisuje sumę raz."
+    },
+    "wyjasnienie": "Dla każdego lokalu liczy koszt = zużycie × {{s}} i wypisuje go: {{a}} {{= x * s}}, {{b}} {{= y * s}}. Po pętli wypisuje „Razem: {{= x * s + y * s}}”.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "a": "A3",
+        "x": "12",
+        "b": "B12",
+        "y": "7",
+        "s": "15"
+      },
+      {
+        "a": "C7",
+        "x": "20",
+        "b": "D1",
+        "y": "3",
+        "s": "12"
+      },
+      {
+        "a": "M4",
+        "x": "9",
+        "b": "M5",
+        "y": "11",
+        "s": "14"
+      },
+      {
+        "a": "A1",
+        "x": "5",
+        "b": "A2",
+        "y": "18",
+        "s": "13"
+      },
+      {
+        "a": "B3",
+        "x": "14",
+        "b": "C3",
+        "y": "6",
+        "s": "11"
+      }
+    ]
+  },
+  {
+    "id": "wyj-skr-03",
+    "typ": "wyjasnij",
+    "temat": "skrypty",
+    "poziom": 1,
+    "tytul": "Czynsz plus media",
+    "kod": "czynsz = {{c}}\nmedia = [{{lista}}]\nrazem = czynsz + sum(media)\nif razem > {{lim}}:\n    print(\"Wysoka kwota:\", razem)\nelse:\n    print(\"Do zapłaty:\", razem)",
+    "podpowiedzi": [
+      "Co sumuje linia 3?",
+      "Kiedy wypisze się „Wysoka kwota”?"
+    ],
+    "linie": {
+      "1": "Czynsz za lokal.",
+      "2": "Opłaty za media (np. woda, prąd, gaz).",
+      "3": "Suma: czynsz + wszystkie media ([[sum]]).",
+      "4": "Sprawdza, czy suma przekracza {{lim}}.",
+      "5": "Jeśli tak — ostrzeżenie z kwotą.",
+      "6": "W przeciwnym razie…",
+      "7": "…zwykła informacja o kwocie."
+    },
+    "wyjasnienie": "Liczy, ile najemca ma zapłacić w miesiącu: czynsz {{c}} + media ({{= sum(lista)}}) = {{= c + sum(lista)}}. Jeśli suma przekracza {{lim}}, oznacza ją jako wysoką.",
+    "pulapka": null,
+    "punkty": [
+      "dodaje czynsz i sumę opłat za media",
+      "porównuje wynik z progiem {{lim}}",
+      "wypisuje kwotę — z ostrzeżeniem, gdy jest za wysoka"
+    ],
+    "warianty": [
+      {
+        "c": "1200",
+        "lista": "80, 150, 60",
+        "lim": "1400"
+      },
+      {
+        "c": "900",
+        "lista": "45, 90",
+        "lim": "1200"
+      },
+      {
+        "c": "1500",
+        "lista": "120, 200, 90",
+        "lim": "1800"
+      },
+      {
+        "c": "750",
+        "lista": "30, 60, 25",
+        "lim": "800"
+      },
+      {
+        "c": "2000",
+        "lista": "100, 180",
+        "lim": "2500"
+      }
+    ]
+  },
+  {
+    "id": "blad-skr-03",
+    "typ": "znajdz_blad",
+    "temat": "skrypty",
+    "poziom": 2,
+    "tytul": "Zużycie odwrotnie",
+    "kod": "odczyty = [\n    (\"{{a}}\", {{a1}}, {{a2}}),\n    (\"{{b}}\", {{b1}}, {{b2}}),\n]\nfor lokal, stary, nowy in odczyty:\n    zuzycie = stary - nowy\n    if zuzycie > {{lim}}:\n        print(lokal, \"duże zużycie:\", zuzycie)\n    else:\n        print(lokal, \"OK:\", zuzycie)",
+    "podpowiedzi": [
+      "Uruchom kod. Czy zużycie może być ujemne?",
+      "Licznik rośnie — nowy odczyt jest większy od starego."
+    ],
+    "linie": {
+      "1": "Lista odczytów: (lokal, stary odczyt, nowy odczyt).",
+      "2": "Lokal {{a}}.",
+      "3": "Lokal {{b}}.",
+      "4": "Koniec listy.",
+      "5": "Pętla: każdą krotkę rozpakowuje na lokal, stary i nowy.",
+      "6": "Liczy zużycie.",
+      "7": "Sprawdza, czy zużycie przekracza {{lim}}.",
+      "8": "Wypisuje ostrzeżenie.",
+      "9": "W przeciwnym razie…",
+      "10": "…wypisuje OK."
+    },
+    "wyjasnienie": "Linia 6 odejmuje w złą stronę (stary − nowy), więc zużycie wychodzi ujemne i nigdy nie przekracza {{lim}}. Poprawka: nowy − stary → {{a}}: {{= a2 - a1}}, {{b}}: {{= b2 - b1}}.",
+    "pulapka": null,
+    "cel": "Policzyć zużycie każdego lokalu (nowy odczyt minus stary) i oznaczyć te powyżej {{lim}}.",
+    "linia_bledu": 6,
+    "poprawka": "    zuzycie = nowy - stary",
+    "rodzaj": "operator",
+    "warianty": [
+      {
+        "a": "A3",
+        "a1": "120",
+        "a2": "135",
+        "b": "B12",
+        "b1": "458",
+        "b2": "470",
+        "lim": "14"
+      },
+      {
+        "a": "C7",
+        "a1": "1003",
+        "a2": "1030",
+        "b": "D1",
+        "b1": "77",
+        "b2": "80",
+        "lim": "20"
+      },
+      {
+        "a": "M4",
+        "a1": "250",
+        "a2": "262",
+        "b": "M5",
+        "b1": "300",
+        "b2": "301",
+        "lim": "10"
+      },
+      {
+        "a": "A1",
+        "a1": "40",
+        "a2": "52",
+        "b": "A2",
+        "b1": "610",
+        "b2": "640",
+        "lim": "25"
+      },
+      {
+        "a": "B3",
+        "a1": "999",
+        "a2": "1008",
+        "b": "C3",
+        "b1": "12",
+        "b2": "30",
+        "lim": "15"
+      }
+    ]
+  },
+  {
+    "id": "sl-skr-01",
+    "typ": "sledz",
+    "temat": "skrypty",
+    "poziom": 2,
+    "tytul": "Faktury po miesiącu",
+    "kod": "faktury = [(\"{{m1}}\", {{k1}}), (\"{{m2}}\", {{k2}}), (\"{{m3}}\", {{k3}})]\nsuma = {}\nfor miesiac, kwota in faktury:\n    stara = suma.get(miesiac, 0)\n    suma[miesiac] = stara + kwota\nprint(suma)",
+    "podpowiedzi": [
+      "Gdy miesiąc pojawia się drugi raz, get zwraca to, co już jest w słowniku.",
+      "Słownik ma tyle kluczy, ile RÓŻNYCH miesięcy."
+    ],
+    "linie": {
+      "1": "Lista faktur: (miesiąc, kwota).",
+      "2": "Pusty słownik na sumy miesięcy.",
+      "3": "Pętla po fakturach.",
+      "4": "[[get]]: dotychczasowa suma miesiąca albo 0, gdy miesiąca jeszcze nie ma.",
+      "5": "Zapisuje nową sumę miesiąca.",
+      "6": "Wypisuje sumy."
+    },
+    "wyjasnienie": "Każda faktura dokłada swoją kwotę do sumy swojego miesiąca. Ten sam miesiąc drugi raz → dodaje do istniejącej wartości. Wynik: {{= {str(m): sum(k for mm, k in [(m1, k1), (m2, k2), (m3, k3)] if mm == m) for m in [m1, m2, m3]} }}.",
+    "pulapka": null,
+    "sledz": [
+      "miesiac",
+      "kwota",
+      "suma"
+    ],
+    "warianty": [
+      {
+        "m1": "01",
+        "k1": "120",
+        "m2": "02",
+        "k2": "80",
+        "m3": "01",
+        "k3": "50"
+      },
+      {
+        "m1": "03",
+        "k1": "200",
+        "m2": "03",
+        "k2": "40",
+        "m3": "04",
+        "k3": "90"
+      },
+      {
+        "m1": "05",
+        "k1": "70",
+        "m2": "06",
+        "k2": "30",
+        "m3": "06",
+        "k3": "25"
+      },
+      {
+        "m1": "11",
+        "k1": "500",
+        "m2": "12",
+        "k2": "120",
+        "m3": "11",
+        "k3": "60"
+      },
+      {
+        "m1": "07",
+        "k1": "15",
+        "m2": "08",
+        "k2": "45",
+        "m3": "07",
+        "k3": "15"
+      }
+    ]
   }
 ]
