@@ -52,6 +52,15 @@ async function main() {
     const w = porownaj({ tekst: "1" }, { wyjscie: "1\n2", blad: null });
     sprawdz(!w.poprawnie && w.roznice[1].twoja === null, "brak linii nie wykryty");
   });
+  await test("brakująca PIERWSZA linia nie psuje oceny kolejnych (zrzut Piotra)", () => {
+    const w = porownaj({ tekst: "Koniec" }, { wyjscie: "Wysokie zużycie\nKoniec\n", blad: null });
+    sprawdz(!w.poprawnie && w.brakuje === 1 && w.nadmiar === 0, JSON.stringify(w));
+    sprawdz(w.roznice[0].twoja === null && w.roznice[1].zgodna, "Koniec powinno być ✔: " + JSON.stringify(w.roznice));
+  });
+  await test("nadmiarowa linia jest wykrywana", () => {
+    const w = porownaj({ tekst: "a\nb\nc" }, { wyjscie: "a\nc\n", blad: null });
+    sprawdz(w.nadmiar === 1 && w.brakuje === 0 && w.roznice[1].prawdziwa === null, JSON.stringify(w.roznice));
+  });
   await test("nazwa wyjątku w ostatniej linii", () => {
     const w = porownaj({ tekst: "start\nIndexError" }, { wyjscie: "start\n", blad: { typ: "IndexError" } });
     sprawdz(w.poprawnie, "powinno rozpoznać IndexError");

@@ -120,7 +120,11 @@ function podepnijZdarzenia() {
   $("panel").addEventListener("click", (e) => { if (e.target.id === "panel") $("panel").hidden = true; });
 
   $("cw-podpowiedz").addEventListener("click", pokazPodpowiedz);
-  $("cw-sciagawka").addEventListener("click", () => pokazSciagawke(tematLekcji(stan.temat), () => pokazEkran("cwiczenie"), "Wróć do ćwiczenia"));
+  // Ściągawka tematu BIEŻĄCEGO ćwiczenia (w powtórkach stan.temat to "powtorki", a nie temat).
+  $("cw-sciagawka").addEventListener("click", () => {
+    if (!stan.sesja) return;
+    pokazSciagawke(tematLekcji(stan.sesja.cw.temat), () => pokazEkran("cwiczenie"), "Wróć do ćwiczenia");
+  });
   $("cw-jak-szukac").addEventListener("click", () => pokazSciagawke(
     stan.sesja && stan.sesja.cw.typ === "sledz" ? stan.lekcje.sledzenie : stan.lekcje.recenzent, () => pokazEkran("cwiczenie"), "Wróć do ćwiczenia"));
   $("cw-co-robi").addEventListener("click", coRobiLinia);
@@ -361,7 +365,7 @@ function pokazPrzygotowane(c, nr) {
       ? `Przeczytaj kod i opisz, co robi i po co. <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`
       : sl
         ? `Wpisuj wartości zmiennych po każdej linii. <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`
-        : `Co wypisze ten kod? <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`;
+        : `Co wypisze cały program? <span class="maly">Dotknij linii, żeby zobaczyć, co robi.</span>`;
 
   // Kod: każda linia to przycisk.
   $("cw-kod").innerHTML = c.kod.split("\n").map((linia, i) =>
@@ -500,7 +504,7 @@ function przelaczBlad() {
   $("cw-rodzaj-bledu").hidden = !blad;
   $("cw-odpowiedz-etykieta").textContent = blad
     ? "Co zdąży się wypisać PRZED błędem (może być puste)"
-    : "Twoja odpowiedź (każda linia wyniku w osobnej linii)";
+    : "Wpisz wszystko, co wypisze cały program — każdy print w osobnej linii, po kolei";
 }
 
 function odpowiedzPrzewidz() {
@@ -517,13 +521,22 @@ async function sprawdzPrzewidz() {
 
   if (ocena.poprawnie) return zakonczPrzewidz(true, ocena);
   if (s.proba === 1) {
-    drugaSzansa("Dotknij linii, żeby zobaczyć, co robią, albo weź podpowiedź. To normalne — tak się uczy czytania kodu.",
+    drugaSzansa(wskazowkaPrzewidz(ocena),
       () => zakonczPrzewidz(false, porownaj(odpowiedzPrzewidz(), s.wynikKodu)));
     $("cw-sprawdz").disabled = false;
     $("cw-sprawdz").textContent = "Sprawdź ponownie";
     return;
   }
   zakonczPrzewidz(false, ocena);
+}
+
+// Wskazówka po pierwszej złej odpowiedzi — mówi, CO jest nie tak, ale nie zdradza wyniku.
+function wskazowkaPrzewidz(ocena) {
+  if (ocena.bladPrawdziwy && !ocena.bladTwoj) return "Czy program na pewno dojdzie do końca? Sprawdź, czy któraś linia nie spowoduje błędu.";
+  if (!ocena.bladPrawdziwy && ocena.bladTwoj) return "Ten kod działa bez błędu — wpisz, co wypisze.";
+  if (ocena.brakuje && !ocena.nadmiar) return "Program wypisuje więcej, niż wpisałeś. Wpisz wynik CAŁEGO programu — sprawdź każdy print, także te poza if i pętlą.";
+  if (ocena.nadmiar && !ocena.brakuje) return "Wpisałeś więcej linii, niż wypisze program — któryś print się nie wykona (np. warunek jest fałszywy).";
+  return "Któraś linia wyniku się nie zgadza. Dotknij linii kodu, żeby zobaczyć, co robią, albo weź podpowiedź.";
 }
 
 function zakonczPrzewidz(poprawnie, ocena) {
@@ -539,8 +552,8 @@ function zakonczPrzewidz(poprawnie, ocena) {
     html += `<table class="roznice"><tr><th></th><th>Twoja odpowiedź</th><th>Prawdziwy wynik</th></tr>` +
       ocena.roznice.map((r) => `<tr>
         <td class="znak">${r.zgodna ? "✔" : "✘"}</td>
-        <td>${r.twoja === null ? '<span class="brak">(brak)</span>' : esc(r.twoja) || '<span class="brak">(pusta)</span>'}</td>
-        <td>${r.prawdziwa === null ? '<span class="brak">(brak)</span>' : esc(r.prawdziwa) || '<span class="brak">(pusta)</span>'}</td>
+        <td>${r.twoja === null ? '<span class="brak">(nie wpisano)</span>' : esc(r.twoja) || '<span class="brak">(pusta)</span>'}</td>
+        <td>${r.prawdziwa === null ? '<span class="brak">(tego nie wypisuje)</span>' : esc(r.prawdziwa) || '<span class="brak">(pusta)</span>'}</td>
       </tr>`).join("") + `</table>`;
     if (!ocena.roznice.length) html += `<p class="brak">Kod nic nie wypisał.</p>`;
   }

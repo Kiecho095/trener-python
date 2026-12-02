@@ -36,6 +36,34 @@ function rozdzielOdpowiedz(tekst, wybranyBlad) {
   return { linie, blad };
 }
 
+// Zestawia linie odpowiedzi z prawdziwymi tak, jak robią to narzędzia do porównywania tekstu:
+// najpierw szuka najdłuższego wspólnego ciągu linii (te są ✔), a resztę ustawia obok siebie.
+// Dzięki temu brakująca linia na początku nie psuje oceny wszystkich kolejnych.
+function dopasujLinie(twoje, prawdziwe) {
+  const n = twoje.length, m = prawdziwe.length;
+  const d = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      d[i][j] = twoje[i] === prawdziwe[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+
+  const wiersze = [];
+  let i = 0, j = 0, zaTwoje = [], zaPrawdziwe = [];
+  const oproznij = () => { // niedopasowane kawałki z obu stron — obok siebie
+    for (let k = 0; k < Math.max(zaTwoje.length, zaPrawdziwe.length); k++)
+      wiersze.push({ twoja: zaTwoje[k] ?? null, prawdziwa: zaPrawdziwe[k] ?? null, zgodna: false });
+    zaTwoje = []; zaPrawdziwe = [];
+  };
+  while (i < n && j < m) {
+    if (twoje[i] === prawdziwe[j]) { oproznij(); wiersze.push({ twoja: twoje[i], prawdziwa: prawdziwe[j], zgodna: true }); i++; j++; }
+    else if (d[i + 1][j] >= d[i][j + 1]) zaTwoje.push(twoje[i++]);
+    else zaPrawdziwe.push(prawdziwe[j++]);
+  }
+  while (i < n) zaTwoje.push(twoje[i++]);
+  while (j < m) zaPrawdziwe.push(prawdziwe[j++]);
+  oproznij();
+  return wiersze.map((w, k) => ({ nr: k + 1, ...w }));
+}
+
 // Główna funkcja. odpowiedz = { tekst, blad }, wynik = { wyjscie, blad, przekroczonoCzas }.
 // Zwraca { poprawnie, roznice: [{ nr, twoja, prawdziwa, zgodna }], bladOk, bladPrawdziwy, bladTwoj }.
 function porownaj(odpowiedz, wynik) {
@@ -43,13 +71,7 @@ function porownaj(odpowiedz, wynik) {
   const prawdziwe = normalizujLinie(wynik.wyjscie);
   const bladPrawdziwy = wynik.blad ? wynik.blad.typ : null;
 
-  const roznice = [];
-  const ile = Math.max(twoja.linie.length, prawdziwe.length);
-  for (let i = 0; i < ile; i++) {
-    const t = twoja.linie[i];
-    const p = prawdziwe[i];
-    roznice.push({ nr: i + 1, twoja: t ?? null, prawdziwa: p ?? null, zgodna: t === p });
-  }
+  const roznice = dopasujLinie(twoja.linie, prawdziwe);
   const wyjscieOk = roznice.every((r) => r.zgodna);
   const bladOk = (twoja.blad || null) === bladPrawdziwy;
 
@@ -59,6 +81,8 @@ function porownaj(odpowiedz, wynik) {
     bladOk,
     bladPrawdziwy,
     bladTwoj: twoja.blad || null,
+    brakuje: roznice.filter((r) => r.twoja === null).length,    // linie, których nie wpisano
+    nadmiar: roznice.filter((r) => r.prawdziwa === null).length, // linie wpisane, a niewypisywane
   };
 }
 

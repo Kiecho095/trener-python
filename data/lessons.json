@@ -8,7 +8,8 @@
         "Tekst piszemy w cudzysłowach: \"Dzień dobry\". Cudzysłowy nie są wypisywane.",
         "[[zmienna|Zmienna]] to nazwane pudełko na wartość: licznik = 120.",
         "Znak = oznacza „włóż do zmiennej”, a nie „równa się”.",
-        "print(a, b) wypisuje a i b w jednej linii, ze spacją pomiędzy."
+        "print(a, b) wypisuje a i b w jednej linii, ze spacją pomiędzy.",
+        "W ćwiczeniach „Przewidź wynik” wpisujesz CAŁY wynik programu: wszystko, co wypiszą kolejne printy, każdy w nowej linii."
       ],
       "przyklad": "imie = \"Anna\"\nprint(\"Cześć\", imie)",
       "wynik": "Cześć Anna"
