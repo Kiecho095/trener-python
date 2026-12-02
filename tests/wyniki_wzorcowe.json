@@ -11,6 +11,14 @@
   "Lokal nr 12\nSaldo: 0 zł\n",
   null
  ],
+ "start-01#3": [
+  "Faktura nr 7\nDo zapłaty: 120 zł\n",
+  null
+ ],
+ "start-01#4": [
+  "Stan licznika\nGaz: 345 m3\n",
+  null
+ ],
  "start-02#0": [
   "120\n",
   null
@@ -21,6 +29,14 @@
  ],
  "start-02#2": [
   "14\n",
+  null
+ ],
+ "start-02#3": [
+  "-50\n",
+  null
+ ],
+ "start-02#4": [
+  "3\n",
   null
  ],
  "start-03#0": [
@@ -35,6 +51,14 @@
   "Zużycie: 85\n",
   null
  ],
+ "start-03#3": [
+  "Zużycie: 12\n",
+  null
+ ],
+ "start-03#4": [
+  "Zużycie: 0\n",
+  null
+ ],
  "typy-01#0": [
   "30\n<class 'int'>\n",
   null
@@ -45,6 +69,14 @@
  ],
  "typy-01#2": [
   "42\n<class 'int'>\n",
+  null
+ ],
+ "typy-01#3": [
+  "10.0\n<class 'float'>\n",
+  null
+ ],
+ "typy-01#4": [
+  "30\n<class 'int'>\n",
   null
  ],
  "typy-02#0": [
@@ -59,6 +91,14 @@
   "128\n8120\n",
   null
  ],
+ "typy-02#3": [
+  "6\n15\n",
+  null
+ ],
+ "typy-02#4": [
+  "55\n4510\n",
+  null
+ ],
  "typy-03#0": [
   "3.5\n3\n1\n",
   null
@@ -71,6 +111,14 @@
   "2.25\n2\n1\n",
   null
  ],
+ "typy-03#3": [
+  "3.75\n3\n3\n",
+  null
+ ],
+ "typy-03#4": [
+  "6.5\n6\n1\n",
+  null
+ ],
  "if-01#0": [
   "Wysokie zużycie\nKoniec\n",
   null
@@ -80,6 +128,14 @@
   null
  ],
  "if-01#2": [
+  "Wysokie zużycie\nKoniec\n",
+  null
+ ],
+ "if-01#3": [
+  "Koniec\n",
+  null
+ ],
+ "if-01#4": [
   "Wysokie zużycie\nKoniec\n",
   null
  ],
@@ -95,6 +151,14 @@
   "Nie znaleziono\n",
   null
  ],
+ "if-02#3": [
+  "Nie znaleziono\n",
+  null
+ ],
+ "if-02#4": [
+  "Nie znaleziono\n",
+  null
+ ],
  "if-03#0": [
   "średnie\n",
   null
@@ -104,6 +168,14 @@
   null
  ],
  "if-03#2": [
+  "średnie\n",
+  null
+ ],
+ "if-03#3": [
+  "średnie\n",
+  null
+ ],
+ "if-03#4": [
   "średnie\n",
   null
  ],
@@ -119,6 +191,14 @@
   "Rachunek dla Marek\nRachunek dla Zofia\n",
   null
  ],
+ "petle-01#3": [
+  "Rachunek dla Iwona\nRachunek dla Adam\nRachunek dla Ida\n",
+  null
+ ],
+ "petle-01#4": [
+  "Rachunek dla Tomasz\nRachunek dla Ewa\n",
+  null
+ ],
  "petle-02#0": [
   "Piętro 1\nPiętro 2\nPiętro 3\n",
   null
@@ -129,6 +209,14 @@
  ],
  "petle-02#2": [
   "Piętro 0\nPiętro 1\nPiętro 2\n",
+  null
+ ],
+ "petle-02#3": [
+  "Piętro 3\nPiętro 4\nPiętro 5\n",
+  null
+ ],
+ "petle-02#4": [
+  "Piętro 5\nPiętro 6\n",
   null
  ],
  "petle-03#0": [
@@ -143,6 +231,14 @@
   "100\n150\n175\n",
   null
  ],
+ "petle-03#3": [
+  "1\n3\n6\n",
+  null
+ ],
+ "petle-03#4": [
+  "40\n70\n90\n",
+  null
+ ],
  "listy-01#0": [
   "woda\n3\n",
   null
@@ -153,6 +249,14 @@
  ],
  "listy-01#2": [
   "gaz\n2\n",
+  null
+ ],
+ "listy-01#3": [
+  "prąd\n4\n",
+  null
+ ],
+ "listy-01#4": [
+  "M1\n2\n",
   null
  ],
  "listy-02#0": [
@@ -167,6 +271,14 @@
   "43\n",
   "IndexError"
  ],
+ "listy-02#3": [
+  "5\n",
+  "IndexError"
+ ],
+ "listy-02#4": [
+  "260\n",
+  "IndexError"
+ ],
  "listy-03#0": [
   "[1, 2, 3, 4]\n",
   null
@@ -177,6 +289,14 @@
  ],
  "listy-03#2": [
   "[7, 8, 9]\n",
+  null
+ ],
+ "listy-03#3": [
+  "[100, 200, 300]\n",
+  null
+ ],
+ "listy-03#4": [
+  "[4, 5, 6, 7]\n",
   null
  ],
  "slowniki-01#0": [
@@ -191,6 +311,14 @@
   "Ola\n21\n",
   null
  ],
+ "slowniki-01#3": [
+  "Ewa\n30\n",
+  null
+ ],
+ "slowniki-01#4": [
+  "Marek\n5\n",
+  null
+ ],
  "slowniki-02#0": [
   "4.31\nbrak\n",
   null
@@ -203,6 +331,14 @@
   "12.5\nbrak\n",
   null
  ],
+ "slowniki-02#3": [
+  "14\nbrak\n",
+  null
+ ],
+ "slowniki-02#4": [
+  "5.12\nbrak\n",
+  null
+ ],
  "slowniki-03#0": [
   "3\n",
   "KeyError"
@@ -212,6 +348,14 @@
   "KeyError"
  ],
  "slowniki-03#2": [
+  "3\n",
+  "KeyError"
+ ],
+ "slowniki-03#3": [
+  "3\n",
+  "KeyError"
+ ],
+ "slowniki-03#4": [
   "3\n",
   "KeyError"
  ],
@@ -227,6 +371,14 @@
   "56\n",
   null
  ],
+ "funkcje-01#3": [
+  "60\n",
+  null
+ ],
+ "funkcje-01#4": [
+  "45\n",
+  null
+ ],
  "funkcje-02#0": [
   "None\n",
   null
@@ -236,6 +388,14 @@
   null
  ],
  "funkcje-02#2": [
+  "None\n",
+  null
+ ],
+ "funkcje-02#3": [
+  "None\n",
+  null
+ ],
+ "funkcje-02#4": [
   "None\n",
   null
  ],
@@ -251,6 +411,14 @@
   "w funkcji: 99\npoza: 3\n",
   null
  ],
+ "funkcje-03#3": [
+  "w funkcji: 0\npoza: 7\n",
+  null
+ ],
+ "funkcje-03#4": [
+  "w funkcji: 50\npoza: 100\n",
+  null
+ ],
  "wyjatki-01#0": [
   "Nie dziel przez zero\n",
   null
@@ -261,6 +429,14 @@
  ],
  "wyjatki-01#2": [
   "Błąd: zero osób\n",
+  null
+ ],
+ "wyjatki-01#3": [
+  "Brak lokatorów\n",
+  null
+ ],
+ "wyjatki-01#4": [
+  "10.0\n",
   null
  ],
  "wyjatki-02#0": [
@@ -275,6 +451,14 @@
   "pomijam: x\n12\n13\n",
   null
  ],
+ "wyjatki-02#3": [
+  "7\n8\npomijam: ?\n",
+  null
+ ],
+ "wyjatki-02#4": [
+  "pomijam: brak\n200\n210\n",
+  null
+ ],
  "wyjatki-03#0": [
   "",
   "TypeError"
@@ -284,6 +468,14 @@
   "TypeError"
  ],
  "wyjatki-03#2": [
+  "",
+  "TypeError"
+ ],
+ "wyjatki-03#3": [
+  "",
+  "TypeError"
+ ],
+ "wyjatki-03#4": [
   "",
   "TypeError"
  ],
@@ -311,6 +503,22 @@
   "Status: opłacone\n",
   null
  ],
+ "blad-start-01#3": [
+  "",
+  "NameError"
+ ],
+ "blad-start-01#3#poprawiony": [
+  "Lokal: A3\n",
+  null
+ ],
+ "blad-start-01#4": [
+  "",
+  "NameError"
+ ],
+ "blad-start-01#4#poprawiony": [
+  "Termin: 10 dni\n",
+  null
+ ],
  "blad-start-02#0": [
   "Zużycie: 80\n",
   null
@@ -333,6 +541,22 @@
  ],
  "blad-start-02#2#poprawiony": [
   "Zużycie: 10\n",
+  null
+ ],
+ "blad-start-02#3": [
+  "Zużycie: 1265\n",
+  null
+ ],
+ "blad-start-02#3#poprawiony": [
+  "Zużycie: 65\n",
+  null
+ ],
+ "blad-start-02#4": [
+  "Zużycie: 45\n",
+  null
+ ],
+ "blad-start-02#4#poprawiony": [
+  "Zużycie: 2\n",
   null
  ],
  "blad-typy-01#0": [
@@ -359,6 +583,22 @@
   "99\n",
   null
  ],
+ "blad-typy-01#3": [
+  "",
+  "TypeError"
+ ],
+ "blad-typy-01#3#poprawiony": [
+  "1550\n",
+  null
+ ],
+ "blad-typy-01#4": [
+  "",
+  "TypeError"
+ ],
+ "blad-typy-01#4#poprawiony": [
+  "50\n",
+  null
+ ],
  "blad-typy-02#0": [
   "12\n",
   null
@@ -383,6 +623,22 @@
   "7.5\n",
   null
  ],
+ "blad-typy-02#3": [
+  "7\n",
+  null
+ ],
+ "blad-typy-02#3#poprawiony": [
+  "7.5\n",
+  null
+ ],
+ "blad-typy-02#4": [
+  "17\n",
+  null
+ ],
+ "blad-typy-02#4#poprawiony": [
+  "17.5\n",
+  null
+ ],
  "blad-if-01#0": [
   "Normalne\n",
   null
@@ -404,6 +660,22 @@
   null
  ],
  "blad-if-01#2#poprawiony": [
+  "Wysokie\n",
+  null
+ ],
+ "blad-if-01#3": [
+  "Normalne\n",
+  null
+ ],
+ "blad-if-01#3#poprawiony": [
+  "Wysokie\n",
+  null
+ ],
+ "blad-if-01#4": [
+  "Normalne\n",
+  null
+ ],
+ "blad-if-01#4#poprawiony": [
   "Wysokie\n",
   null
  ],
@@ -431,6 +703,22 @@
   "Mieszkanie 3\n",
   null
  ],
+ "blad-if-02#3": [
+  "Nie znaleziono\n",
+  null
+ ],
+ "blad-if-02#3#poprawiony": [
+  "Mieszkanie 7\n",
+  null
+ ],
+ "blad-if-02#4": [
+  "Nie znaleziono\n",
+  null
+ ],
+ "blad-if-02#4#poprawiony": [
+  "Mieszkanie 21\n",
+  null
+ ],
  "blad-petle-01#0": [
   "Piętro 1\nPiętro 2\n",
   null
@@ -453,6 +741,22 @@
  ],
  "blad-petle-01#2#poprawiony": [
   "Piętro 1\nPiętro 2\n",
+  null
+ ],
+ "blad-petle-01#3": [
+  "Piętro 1\nPiętro 2\nPiętro 3\nPiętro 4\n",
+  null
+ ],
+ "blad-petle-01#3#poprawiony": [
+  "Piętro 1\nPiętro 2\nPiętro 3\nPiętro 4\nPiętro 5\n",
+  null
+ ],
+ "blad-petle-01#4": [
+  "Piętro 1\nPiętro 2\nPiętro 3\nPiętro 4\nPiętro 5\n",
+  null
+ ],
+ "blad-petle-01#4#poprawiony": [
+  "Piętro 1\nPiętro 2\nPiętro 3\nPiętro 4\nPiętro 5\nPiętro 6\n",
   null
  ],
  "blad-petle-02#0": [
@@ -479,6 +783,22 @@
   "100\n",
   null
  ],
+ "blad-petle-02#3": [
+  "2\n6\n12\n",
+  null
+ ],
+ "blad-petle-02#3#poprawiony": [
+  "12\n",
+  null
+ ],
+ "blad-petle-02#4": [
+  "100\n110\n111\n",
+  null
+ ],
+ "blad-petle-02#4#poprawiony": [
+  "111\n",
+  null
+ ],
  "blad-listy-01#0": [
   "110\n",
   null
@@ -501,6 +821,22 @@
  ],
  "blad-listy-01#2#poprawiony": [
   "300\n",
+  null
+ ],
+ "blad-listy-01#3": [
+  "43\n",
+  null
+ ],
+ "blad-listy-01#3#poprawiony": [
+  "42\n",
+  null
+ ],
+ "blad-listy-01#4": [
+  "1600\n",
+  null
+ ],
+ "blad-listy-01#4#poprawiony": [
+  "1500\n",
   null
  ],
  "blad-listy-02#0": [
@@ -527,6 +863,22 @@
   "[5, 6]\n",
   null
  ],
+ "blad-listy-02#3": [
+  "[100, 200, 300]\n",
+  null
+ ],
+ "blad-listy-02#3#poprawiony": [
+  "[100, 200]\n",
+  null
+ ],
+ "blad-listy-02#4": [
+  "[8, 9, 10, 11]\n",
+  null
+ ],
+ "blad-listy-02#4#poprawiony": [
+  "[8, 9, 10]\n",
+  null
+ ],
  "blad-slowniki-01#0": [
   "",
   "KeyError"
@@ -549,6 +901,22 @@
  ],
  "blad-slowniki-01#2#poprawiony": [
   "0.9\n",
+  null
+ ],
+ "blad-slowniki-01#3": [
+  "",
+  "KeyError"
+ ],
+ "blad-slowniki-01#3#poprawiony": [
+  "45\n",
+  null
+ ],
+ "blad-slowniki-01#4": [
+  "",
+  "KeyError"
+ ],
+ "blad-slowniki-01#4#poprawiony": [
+  "36\n",
   null
  ],
  "blad-slowniki-02#0": [
@@ -575,6 +943,22 @@
   "12.5\n",
   null
  ],
+ "blad-slowniki-02#3": [
+  "",
+  "KeyError"
+ ],
+ "blad-slowniki-02#3#poprawiony": [
+  "14\n",
+  null
+ ],
+ "blad-slowniki-02#4": [
+  "",
+  "KeyError"
+ ],
+ "blad-slowniki-02#4#poprawiony": [
+  "300\n",
+  null
+ ],
  "blad-funkcje-01#0": [
   "None\n",
   null
@@ -597,6 +981,22 @@
  ],
  "blad-funkcje-01#2#poprawiony": [
   "61.5\n",
+  null
+ ],
+ "blad-funkcje-01#3": [
+  "None\n",
+  null
+ ],
+ "blad-funkcje-01#3#poprawiony": [
+  "1230.0\n",
+  null
+ ],
+ "blad-funkcje-01#4": [
+  "None\n",
+  null
+ ],
+ "blad-funkcje-01#4#poprawiony": [
+  "98.4\n",
   null
  ],
  "blad-funkcje-02#0": [
@@ -623,6 +1023,22 @@
   "18\n",
   null
  ],
+ "blad-funkcje-02#3": [
+  "25\n",
+  null
+ ],
+ "blad-funkcje-02#3#poprawiony": [
+  "35\n",
+  null
+ ],
+ "blad-funkcje-02#4": [
+  "144\n",
+  null
+ ],
+ "blad-funkcje-02#4#poprawiony": [
+  "24\n",
+  null
+ ],
  "blad-wyjatki-01#0": [
   "Brak odczytów\n",
   null
@@ -645,6 +1061,22 @@
  ],
  "blad-wyjatki-01#2#poprawiony": [
   "25.0\n",
+  null
+ ],
+ "blad-wyjatki-01#3": [
+  "Brak odczytów\n",
+  null
+ ],
+ "blad-wyjatki-01#3#poprawiony": [
+  "60.0\n",
+  null
+ ],
+ "blad-wyjatki-01#4": [
+  "Brak odczytów\n",
+  null
+ ],
+ "blad-wyjatki-01#4#poprawiony": [
+  "22.5\n",
   null
  ],
  "blad-wyjatki-02#0": [
@@ -671,6 +1103,22 @@
   "7\npomijam: ?\n9\n",
   null
  ],
+ "blad-wyjatki-02#3": [
+  "9\n",
+  "ValueError"
+ ],
+ "blad-wyjatki-02#3#poprawiony": [
+  "9\npomijam: brak\n11\n",
+  null
+ ],
+ "blad-wyjatki-02#4": [
+  "",
+  "ValueError"
+ ],
+ "blad-wyjatki-02#4#poprawiony": [
+  "pomijam: x\n1\n2\n",
+  null
+ ],
  "blad-zycie-01#0": [
   "Suma faktur: 350\n",
   null
@@ -693,6 +1141,22 @@
  ],
  "blad-zycie-01#2#poprawiony": [
   "Suma faktur: 620\n",
+  null
+ ],
+ "blad-zycie-01#3": [
+  "Suma faktur: 100\n",
+  null
+ ],
+ "blad-zycie-01#3#poprawiony": [
+  "Suma faktur: 150\n",
+  null
+ ],
+ "blad-zycie-01#4": [
+  "Suma faktur: 75\n",
+  null
+ ],
+ "blad-zycie-01#4#poprawiony": [
+  "Suma faktur: 100\n",
   null
  ],
  "blad-zycie-02#0": [
@@ -719,6 +1183,22 @@
   "Zaległość: 21\nZaległość: 23\n",
   null
  ],
+ "blad-zycie-02#3": [
+  "Zaległość: 32\n",
+  null
+ ],
+ "blad-zycie-02#3#poprawiony": [
+  "Zaległość: 31\nZaległość: 33\n",
+  null
+ ],
+ "blad-zycie-02#4": [
+  "Zaległość: 43\n",
+  null
+ ],
+ "blad-zycie-02#4#poprawiony": [
+  "Zaległość: 42\n",
+  null
+ ],
  "blad-zycie-03#0": [
   "[10]\n",
   null
@@ -741,6 +1221,22 @@
  ],
  "blad-zycie-03#2#poprawiony": [
   "[30, 10, 35]\n",
+  null
+ ],
+ "blad-zycie-03#3": [
+  "[5]\n",
+  null
+ ],
+ "blad-zycie-03#3#poprawiony": [
+  "[5, 7]\n",
+  null
+ ],
+ "blad-zycie-03#4": [
+  "[10]\n",
+  null
+ ],
+ "blad-zycie-03#4#poprawiony": [
+  "[10, 20, 15, 5]\n",
   null
  ],
  "blad-zycie-04#0": [
@@ -767,6 +1263,22 @@
   "Razem: 100.0\n",
   null
  ],
+ "blad-zycie-04#3": [
+  "",
+  "TypeError"
+ ],
+ "blad-zycie-04#3#poprawiony": [
+  "Razem: 299.99\n",
+  null
+ ],
+ "blad-zycie-04#4": [
+  "",
+  "TypeError"
+ ],
+ "blad-zycie-04#4#poprawiony": [
+  "Razem: 20.0\n",
+  null
+ ],
  "wyj-typy-01#0": [
   "246.0\n",
   null
@@ -777,6 +1289,14 @@
  ],
  "wyj-typy-01#2": [
   "1230.0\n",
+  null
+ ],
+ "wyj-typy-01#3": [
+  "492.0\n",
+  null
+ ],
+ "wyj-typy-01#4": [
+  "84.0\n",
   null
  ],
  "wyj-typy-02#0": [
@@ -791,6 +1311,14 @@
   "62 2\n",
   null
  ],
+ "wyj-typy-02#3": [
+  "33 1\n",
+  null
+ ],
+ "wyj-typy-02#4": [
+  "182 2\n",
+  null
+ ],
  "wyj-if-01#0": [
   "Zaległość: 50\n",
   null
@@ -801,6 +1329,14 @@
  ],
  "wyj-if-01#2": [
   "Zaległość: 125\n",
+  null
+ ],
+ "wyj-if-01#3": [
+  "Rozliczone\n",
+  null
+ ],
+ "wyj-if-01#4": [
+  "Zaległość: 300\n",
   null
  ],
  "wyj-if-02#0": [
@@ -815,6 +1351,14 @@
   "Sprawdź odczyt\n",
   null
  ],
+ "wyj-if-02#3": [
+  "Sprawdź odczyt\n",
+  null
+ ],
+ "wyj-if-02#4": [
+  "OK\n",
+  null
+ ],
  "wyj-petle-01#0": [
   "Wyślij rachunek do lokalu 12\nWyślij rachunek do lokalu 14\nWyślij rachunek do lokalu 15\n",
   null
@@ -825,6 +1369,14 @@
  ],
  "wyj-petle-01#2": [
   "Wyślij rachunek do lokalu 21\nWyślij rachunek do lokalu 22\nWyślij rachunek do lokalu 23\nWyślij rachunek do lokalu 24\n",
+  null
+ ],
+ "wyj-petle-01#3": [
+  "Wyślij rachunek do lokalu 5\nWyślij rachunek do lokalu 6\nWyślij rachunek do lokalu 7\n",
+  null
+ ],
+ "wyj-petle-01#4": [
+  "Wyślij rachunek do lokalu 30\nWyślij rachunek do lokalu 31\n",
   null
  ],
  "wyj-petle-02#0": [
@@ -839,6 +1391,14 @@
   "Braki: 3\n",
   null
  ],
+ "wyj-petle-02#3": [
+  "Braki: 2\n",
+  null
+ ],
+ "wyj-petle-02#4": [
+  "Braki: 1\n",
+  null
+ ],
  "wyj-listy-01#0": [
   "4 80\n",
   null
@@ -849,6 +1409,14 @@
  ],
  "wyj-listy-01#2": [
   "5 5\n",
+  null
+ ],
+ "wyj-listy-01#3": [
+  "3 35\n",
+  null
+ ],
+ "wyj-listy-01#4": [
+  "4 1000\n",
   null
  ],
  "wyj-listy-02#0": [
@@ -863,6 +1431,14 @@
   "[35, 40]\n",
   null
  ],
+ "wyj-listy-02#3": [
+  "[80]\n",
+  null
+ ],
+ "wyj-listy-02#4": [
+  "[100, 1000]\n",
+  null
+ ],
  "wyj-slowniki-01#0": [
   "Anna 600100200\n",
   null
@@ -873,6 +1449,14 @@
  ],
  "wyj-slowniki-01#2": [
   "Ola 700800900\n",
+  null
+ ],
+ "wyj-slowniki-01#3": [
+  "Ewa 601301401\n",
+  null
+ ],
+ "wyj-slowniki-01#4": [
+  "Marek 512612712\n",
   null
  ],
  "wyj-slowniki-02#0": [
@@ -887,6 +1471,14 @@
   "70\n",
   null
  ],
+ "wyj-slowniki-02#3": [
+  "135\n",
+  null
+ ],
+ "wyj-slowniki-02#4": [
+  "142.0\n",
+  null
+ ],
  "wyj-funkcje-01#0": [
   "123.0\n108.0\n",
   null
@@ -897,6 +1489,14 @@
  ],
  "wyj-funkcje-01#2": [
   "61.5\n54.0\n",
+  null
+ ],
+ "wyj-funkcje-01#3": [
+  "1230.0\n1080.0\n",
+  null
+ ],
+ "wyj-funkcje-01#4": [
+  "98.4\n84.0\n",
   null
  ],
  "wyj-funkcje-02#0": [
@@ -911,6 +1511,14 @@
   "['7', '8']\n",
   null
  ],
+ "wyj-funkcje-02#3": [
+  "['21', '22']\n",
+  null
+ ],
+ "wyj-funkcje-02#4": [
+  "[]\n",
+  null
+ ],
  "wyj-wyjatki-01#0": [
   "12.5\n",
   null
@@ -921,6 +1529,14 @@
  ],
  "wyj-wyjatki-01#2": [
   "100.1\n",
+  null
+ ],
+ "wyj-wyjatki-01#3": [
+  "3.75\n",
+  null
+ ],
+ "wyj-wyjatki-01#4": [
+  "42.0\n",
   null
  ],
  "wyj-wyjatki-02#0": [
@@ -935,6 +1551,14 @@
   "woda 42\nsmieci brak danych\ngaz 7\n",
   null
  ],
+ "wyj-wyjatki-02#3": [
+  "woda 9\nprad brak danych\ngaz 150\n",
+  null
+ ],
+ "wyj-wyjatki-02#4": [
+  "woda 60\ninternet brak danych\ngaz 20\n",
+  null
+ ],
  "wyj-zycie-01#0": [
   "[10, 15, 6]\n",
   null
@@ -945,6 +1569,14 @@
  ],
  "wyj-zycie-01#2": [
   "[30, 10, 35]\n",
+  null
+ ],
+ "wyj-zycie-01#3": [
+  "[12, 18]\n",
+  null
+ ],
+ "wyj-zycie-01#4": [
+  "[5, 7, 18]\n",
   null
  ],
  "wyj-zycie-02#0": [
@@ -959,6 +1591,14 @@
   "Do odzyskania: 60\n",
   null
  ],
+ "wyj-zycie-02#3": [
+  "Do odzyskania: 200\n",
+  null
+ ],
+ "wyj-zycie-02#4": [
+  "Do odzyskania: 0\n",
+  null
+ ],
  "fstr-01#0": [
   "Lokal 12: 150 zł\nLokal {lokal}\n",
   null
@@ -971,6 +1611,14 @@
   "Lokal 21: 1200 zł\nLokal {lokal}\n",
   null
  ],
+ "fstr-01#3": [
+  "Lokal 30: 99.99 zł\nLokal {lokal}\n",
+  null
+ ],
+ "fstr-01#4": [
+  "Lokal 5: 0 zł\nLokal {lokal}\n",
+  null
+ ],
  "fstr-02#0": [
   "100.00 zł\n33.3\n",
   null
@@ -981,6 +1629,14 @@
  ],
  "fstr-02#2": [
   "7.00 zł\n2.3\n",
+  null
+ ],
+ "fstr-02#3": [
+  "1234.50 zł\n411.5\n",
+  null
+ ],
+ "fstr-02#4": [
+  "10.00 zł\n3.3\n",
   null
  ],
  "blad-fstr-01#0": [
@@ -1007,6 +1663,22 @@
   "Najemca Ola, saldo: 120\n",
   null
  ],
+ "blad-fstr-01#3": [
+  "Najemca {imie}, saldo: {saldo}\n",
+  null
+ ],
+ "blad-fstr-01#3#poprawiony": [
+  "Najemca Ewa, saldo: 35\n",
+  null
+ ],
+ "blad-fstr-01#4": [
+  "Najemca {imie}, saldo: {saldo}\n",
+  null
+ ],
+ "blad-fstr-01#4#poprawiony": [
+  "Najemca Marek, saldo: -210\n",
+  null
+ ],
  "blad-fstr-02#0": [
   "Do zapłaty: 100.00 zł\n",
   null
@@ -1031,6 +1703,22 @@
   "Do zapłaty: 98.40 zł\n",
   null
  ],
+ "blad-fstr-02#3": [
+  "Do zapłaty: 1000.00 zł\n",
+  null
+ ],
+ "blad-fstr-02#3#poprawiony": [
+  "Do zapłaty: 1230.00 zł\n",
+  null
+ ],
+ "blad-fstr-02#4": [
+  "Do zapłaty: 12.50 zł\n",
+  null
+ ],
+ "blad-fstr-02#4#poprawiony": [
+  "Do zapłaty: 15.38 zł\n",
+  null
+ ],
  "wyj-fstr-01#0": [
   "Anna, czynsz za lokal 12\nzapłać w ciągu 7 dni.\n",
   null
@@ -1041,6 +1729,14 @@
  ],
  "wyj-fstr-01#2": [
   "Ola, czynsz za lokal 21\nzapłać w ciągu 3 dni.\n",
+  null
+ ],
+ "wyj-fstr-01#3": [
+  "Ewa, czynsz za lokal 7\nzapłać w ciągu 30 dni.\n",
+  null
+ ],
+ "wyj-fstr-01#4": [
+  "Marek, czynsz za lokal 30\nzapłać w ciągu 5 dni.\n",
   null
  ],
  "skl-01#0": [
@@ -1055,6 +1751,14 @@
   "[9, 12, 15, 18]\n",
   null
  ],
+ "skl-01#3": [
+  "[5, 10, 15]\n",
+  null
+ ],
+ "skl-01#4": [
+  "[300, 150]\n",
+  null
+ ],
  "skl-02#0": [
   "2 [120, 135]\n",
   null
@@ -1065,6 +1769,14 @@
  ],
  "skl-02#2": [
   "3 [40, 41, 42]\n",
+  null
+ ],
+ "skl-02#3": [
+  "2 [5, 6]\n",
+  null
+ ],
+ "skl-02#4": [
+  "2 [8, 10]\n",
   null
  ],
  "blad-skl-01#0": [
@@ -1091,6 +1803,22 @@
   "[-1, -2]\n",
   null
  ],
+ "blad-skl-01#3": [
+  "[50]\n",
+  null
+ ],
+ "blad-skl-01#3#poprawiony": [
+  "[-100]\n",
+  null
+ ],
+ "blad-skl-01#4": [
+  "[9]\n",
+  null
+ ],
+ "blad-skl-01#4#poprawiony": [
+  "[-7, -8]\n",
+  null
+ ],
  "blad-skl-02#0": [
   "[100, 50]\n",
   null
@@ -1115,6 +1843,22 @@
   "[98.4, 49.2]\n",
   null
  ],
+ "blad-skl-02#3": [
+  "[1000, 300]\n",
+  null
+ ],
+ "blad-skl-02#3#poprawiony": [
+  "[1230.0, 369.0]\n",
+  null
+ ],
+ "blad-skl-02#4": [
+  "[12.5, 7]\n",
+  null
+ ],
+ "blad-skl-02#4#poprawiony": [
+  "[15.38, 8.61]\n",
+  null
+ ],
  "wyj-skl-01#0": [
   "['anna@firma.pl', 'jan@firma.pl']\n",
   null
@@ -1125,6 +1869,14 @@
  ],
  "wyj-skl-01#2": [
   "['marek@firma.pl', 'zofia@firma.pl']\n",
+  null
+ ],
+ "wyj-skl-01#3": [
+  "['iwona@firma.pl', 'adam@firma.pl']\n",
+  null
+ ],
+ "wyj-skl-01#4": [
+  "['tomasz@firma.pl', 'ida@firma.pl', 'ewa@firma.pl']\n",
   null
  ],
  "kl-01#0": [
@@ -1139,6 +1891,14 @@
   "21 0\n",
   null
  ],
+ "kl-01#3": [
+  "7 35\n",
+  null
+ ],
+ "kl-01#4": [
+  "30 -210\n",
+  null
+ ],
  "kl-02#0": [
   "10\n15\n",
   null
@@ -1149,6 +1909,14 @@
  ],
  "kl-02#2": [
   "40\n1\n",
+  null
+ ],
+ "kl-02#3": [
+  "10\n20\n",
+  null
+ ],
+ "kl-02#4": [
+  "0\n4\n",
   null
  ],
  "blad-kl-01#0": [
@@ -1175,6 +1943,22 @@
   "Ola\n",
   null
  ],
+ "blad-kl-01#3": [
+  "",
+  "AttributeError"
+ ],
+ "blad-kl-01#3#poprawiony": [
+  "Ewa\n",
+  null
+ ],
+ "blad-kl-01#4": [
+  "",
+  "AttributeError"
+ ],
+ "blad-kl-01#4#poprawiony": [
+  "Marek\n",
+  null
+ ],
  "blad-kl-02#0": [
   "0\n",
   null
@@ -1199,6 +1983,22 @@
   "15\n",
   null
  ],
+ "blad-kl-02#3": [
+  "0\n",
+  null
+ ],
+ "blad-kl-02#3#poprawiony": [
+  "201\n",
+  null
+ ],
+ "blad-kl-02#4": [
+  "0\n",
+  null
+ ],
+ "blad-kl-02#4#poprawiony": [
+  "30\n",
+  null
+ ],
  "wyj-kl-01#0": [
   "123.0\n",
   null
@@ -1209,6 +2009,14 @@
  ],
  "wyj-kl-01#2": [
   "1230.0\n",
+  null
+ ],
+ "wyj-kl-01#3": [
+  "492.0\n",
+  null
+ ],
+ "wyj-kl-01#4": [
+  "84.0\n",
   null
  ],
  "js-01#0": [
@@ -1223,6 +2031,14 @@
   "10\n<class 'dict'>\n",
   null
  ],
+ "js-01#3": [
+  "45\n<class 'dict'>\n",
+  null
+ ],
+ "js-01#4": [
+  "-200\n<class 'dict'>\n",
+  null
+ ],
  "js-02#0": [
   "{\"lokal\": 12, \"ok\": true}\n",
   null
@@ -1233,6 +2049,14 @@
  ],
  "js-02#2": [
   "{\"lokal\": 21, \"ok\": true}\n",
+  null
+ ],
+ "js-02#3": [
+  "{\"lokal\": 7, \"ok\": false}\n",
+  null
+ ],
+ "js-02#4": [
+  "{\"lokal\": 30, \"ok\": true}\n",
   null
  ],
  "blad-js-01#0": [
@@ -1259,6 +2083,22 @@
   "5.12\n",
   null
  ],
+ "blad-js-01#3": [
+  "",
+  "TypeError"
+ ],
+ "blad-js-01#3#poprawiony": [
+  "4.52\n",
+  null
+ ],
+ "blad-js-01#4": [
+  "",
+  "TypeError"
+ ],
+ "blad-js-01#4#poprawiony": [
+  "0.37\n",
+  null
+ ],
  "blad-js-02#0": [
   "",
   "TypeError"
@@ -1283,6 +2123,22 @@
   "21\n",
   null
  ],
+ "blad-js-02#3": [
+  "",
+  "TypeError"
+ ],
+ "blad-js-02#3#poprawiony": [
+  "7\n",
+  null
+ ],
+ "blad-js-02#4": [
+  "",
+  "TypeError"
+ ],
+ "blad-js-02#4#poprawiony": [
+  "30\n",
+  null
+ ],
  "wyj-js-01#0": [
   "{\"suma\": 60}\n",
   null
@@ -1293,6 +2149,14 @@
  ],
  "wyj-js-01#2": [
   "{\"suma\": 125}\n",
+  null
+ ],
+ "wyj-js-01#3": [
+  "{\"suma\": 6}\n",
+  null
+ ],
+ "wyj-js-01#4": [
+  "{\"suma\": 500}\n",
   null
  ],
  "dt-01#0": [
@@ -1307,6 +2171,14 @@
   "2026-03-02\n",
   null
  ],
+ "dt-01#3": [
+  "2026-04-04\n",
+  null
+ ],
+ "dt-01#4": [
+  "2028-01-01\n",
+  null
+ ],
  "dt-02#0": [
   "29\nTrue\n",
   null
@@ -1317,6 +2189,14 @@
  ],
  "dt-02#2": [
   "31\nTrue\n",
+  null
+ ],
+ "dt-02#3": [
+  "29\nTrue\n",
+  null
+ ],
+ "dt-02#4": [
+  "13\nTrue\n",
   null
  ],
  "blad-dt-01#0": [
@@ -1343,6 +2223,22 @@
   "7\n",
   null
  ],
+ "blad-dt-01#3": [
+  "20 days, 0:00:00\n",
+  null
+ ],
+ "blad-dt-01#3#poprawiony": [
+  "20\n",
+  null
+ ],
+ "blad-dt-01#4": [
+  "1 day, 0:00:00\n",
+  null
+ ],
+ "blad-dt-01#4#poprawiony": [
+  "1\n",
+  null
+ ],
  "blad-dt-02#0": [
   "",
   "ValueError"
@@ -1367,6 +2263,22 @@
   "2026-01-31\n",
   null
  ],
+ "blad-dt-02#3": [
+  "",
+  "ValueError"
+ ],
+ "blad-dt-02#3#poprawiony": [
+  "2026-07-04\n",
+  null
+ ],
+ "blad-dt-02#4": [
+  "",
+  "ValueError"
+ ],
+ "blad-dt-02#4#poprawiony": [
+  "2027-02-28\n",
+  null
+ ],
  "wyj-dt-01#0": [
   "Po terminie o 7 dni\n",
   null
@@ -1377,6 +2289,14 @@
  ],
  "wyj-dt-01#2": [
   "Po terminie o 3 dni\n",
+  null
+ ],
+ "wyj-dt-01#3": [
+  "W terminie\n",
+  null
+ ],
+ "wyj-dt-01#4": [
+  "Po terminie o 8 dni\n",
   null
  ],
  "csv-01#0": [
@@ -1391,6 +2311,14 @@
   "X 7\nY 9\n",
   null
  ],
+ "csv-01#3": [
+  "M1 310\nM2 0.5\n",
+  null
+ ],
+ "csv-01#4": [
+  "A3 99\nB12 100\n",
+  null
+ ],
  "csv-02#0": [
   "['120', '80']\n12080\n",
   null
@@ -1401,6 +2329,14 @@
  ],
  "csv-02#2": [
   "['10', '10']\n1010\n",
+  null
+ ],
+ "csv-02#3": [
+  "['1', '1']\n11\n",
+  null
+ ],
+ "csv-02#4": [
+  "['250', '50']\n25050\n",
   null
  ],
  "blad-csv-01#0": [
@@ -1427,6 +2363,22 @@
   "7\n",
   null
  ],
+ "blad-csv-01#3": [
+  "",
+  "KeyError"
+ ],
+ "blad-csv-01#3#poprawiony": [
+  "300\n",
+  null
+ ],
+ "blad-csv-01#4": [
+  "",
+  "KeyError"
+ ],
+ "blad-csv-01#4#poprawiony": [
+  "0.5\n",
+  null
+ ],
  "blad-csv-02#0": [
   "",
   "KeyError"
@@ -1451,6 +2403,22 @@
   "100\n",
   null
  ],
+ "blad-csv-02#3": [
+  "",
+  "KeyError"
+ ],
+ "blad-csv-02#3#poprawiony": [
+  "3\n",
+  null
+ ],
+ "blad-csv-02#4": [
+  "",
+  "KeyError"
+ ],
+ "blad-csv-02#4#poprawiony": [
+  "325\n",
+  null
+ ],
  "wyj-csv-01#0": [
   "Razem: 20.0\n",
   null
@@ -1461,6 +2429,14 @@
  ],
  "wyj-csv-01#2": [
   "Razem: 7.0\n",
+  null
+ ],
+ "wyj-csv-01#3": [
+  "Razem: 1.75\n",
+  null
+ ],
+ "wyj-csv-01#4": [
+  "Razem: 300.0\n",
   null
  ],
  "api-01#0": [
@@ -1475,6 +2451,14 @@
   "200\n4.52\n",
   null
  ],
+ "api-01#3": [
+  "200\n5.12\n",
+  null
+ ],
+ "api-01#4": [
+  "200\n0.37\n",
+  null
+ ],
  "api-02#0": [
   "Anna\n",
   null
@@ -1485,6 +2469,14 @@
  ],
  "api-02#2": [
   "Jan\n",
+  null
+ ],
+ "api-02#3": [
+  "Ewa\n",
+  null
+ ],
+ "api-02#4": [
+  "Błąd 404\n",
   null
  ],
  "blad-api-01#0": [
@@ -1511,6 +2503,22 @@
   "3.98\n",
   null
  ],
+ "blad-api-01#3": [
+  "",
+  "TypeError"
+ ],
+ "blad-api-01#3#poprawiony": [
+  "4.52\n",
+  null
+ ],
+ "blad-api-01#4": [
+  "",
+  "TypeError"
+ ],
+ "blad-api-01#4#poprawiony": [
+  "0.17\n",
+  null
+ ],
  "blad-api-02#0": [
   "Błąd 200\n",
   null
@@ -1535,6 +2543,22 @@
   "Ola\n",
   null
  ],
+ "blad-api-02#3": [
+  "Błąd 200\n",
+  null
+ ],
+ "blad-api-02#3#poprawiony": [
+  "Ewa\n",
+  null
+ ],
+ "blad-api-02#4": [
+  "Błąd 200\n",
+  null
+ ],
+ "blad-api-02#4#poprawiony": [
+  "Marek\n",
+  null
+ ],
  "wyj-api-01#0": [
   "Wezwanie dla lokalu 12\nWezwanie dla lokalu 15\n",
   null
@@ -1545,6 +2569,14 @@
  ],
  "wyj-api-01#2": [
   "Wezwanie dla lokalu 21\nWezwanie dla lokalu 22\n",
+  null
+ ],
+ "wyj-api-01#3": [
+  "Wezwanie dla lokalu 41\nWezwanie dla lokalu 42\n",
+  null
+ ],
+ "wyj-api-01#4": [
+  "Wezwanie dla lokalu 53\n",
   null
  ],
  "blad-skr-01#0": [
@@ -1571,6 +2603,22 @@
   "Lokal A: 70 zł\nLokal B: 45 zł\nRazem: 115 zł\n",
   null
  ],
+ "blad-skr-01#3": [
+  "Lokal A: 70.0 zł\nLokal B: 52.5 zł\nRazem: 122.5 zł\n",
+  null
+ ],
+ "blad-skr-01#3#poprawiony": [
+  "Lokal A: 103.0 zł\nLokal B: 107.5 zł\nRazem: 210.5 zł\n",
+  null
+ ],
+ "blad-skr-01#4": [
+  "Lokal A: 0.0 zł\nLokal B: 112.0 zł\nRazem: 112.0 zł\n",
+  null
+ ],
+ "blad-skr-01#4#poprawiony": [
+  "Lokal A: 14.0 zł\nLokal B: 196.0 zł\nRazem: 210.0 zł\n",
+  null
+ ],
  "wyj-skr-01#0": [
   "Lokal A: 146.0 zł\nLokal B: 57.0 zł\nRazem: 203.0 zł\n",
   null
@@ -1581,6 +2629,14 @@
  ],
  "wyj-skr-01#2": [
   "Lokal A: 70 zł\nLokal B: 45 zł\nRazem: 115 zł\n",
+  null
+ ],
+ "wyj-skr-01#3": [
+  "Lokal A: 103.0 zł\nLokal B: 107.5 zł\nRazem: 210.5 zł\n",
+  null
+ ],
+ "wyj-skr-01#4": [
+  "Lokal A: 14.0 zł\nLokal B: 196.0 zł\nRazem: 210.0 zł\n",
   null
  ],
  "blad-skr-02#0": [
@@ -1607,6 +2663,22 @@
   "Piotr: przypomnij, 700 zł\n",
   null
  ],
+ "blad-skr-02#3": [
+  "Ewa: po terminie, 900 zł\nMarek: przypomnij, 1300 zł\n",
+  null
+ ],
+ "blad-skr-02#3#poprawiony": [
+  "Ewa: przypomnij, 900 zł\nMarek: po terminie, 1300 zł\n",
+  null
+ ],
+ "blad-skr-02#4": [
+  "Iwona: przypomnij, 650 zł\nAdam: po terminie, 1450 zł\n",
+  null
+ ],
+ "blad-skr-02#4#poprawiony": [
+  "Iwona: po terminie, 650 zł\n",
+  null
+ ],
  "wyj-skr-02#0": [
   "Anna: po terminie, 1200 zł\nJan: przypomnij, 950 zł\n",
   null
@@ -1619,6 +2691,14 @@
   "Piotr: przypomnij, 700 zł\n",
   null
  ],
+ "wyj-skr-02#3": [
+  "Ewa: przypomnij, 900 zł\nMarek: po terminie, 1300 zł\n",
+  null
+ ],
+ "wyj-skr-02#4": [
+  "Iwona: po terminie, 650 zł\n",
+  null
+ ],
  "skr-03#0": [
   "Bud. 1: 70 zł (2)\nBud. 2: 15 zł (1)\n",
   null
@@ -1629,6 +2709,14 @@
  ],
  "skr-03#2": [
   "Bud. 2: 15 zł (1)\nBud. 1: 70 zł (2)\n",
+  null
+ ],
+ "skr-03#3": [
+  "Bud. 4: 70 zł (2)\nBud. 5: 75 zł (1)\n",
+  null
+ ],
+ "skr-03#4": [
+  "Bud. 5: 75 zł (1)\nBud. 9: 0 zł (0)\n",
   null
  ],
  "start-04#0": [

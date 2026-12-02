@@ -16,6 +16,8 @@ DANE = {
     "https://api.test/kurs/USD": (200, {"waluta": "USD", "kurs": 3.98}),
     "https://api.test/kurs/CHF": (200, {"waluta": "CHF", "kurs": 4.52}),
     "https://api.test/kurs/GBP": (200, {"waluta": "GBP", "kurs": 5.12}),
+    "https://api.test/kurs/NOK": (200, {"waluta": "NOK", "kurs": 0.37}),
+    "https://api.test/kurs/CZK": (200, {"waluta": "CZK", "kurs": 0.17}),
     "https://api.test/najemcy/12": (200, {"imie": "Anna", "lokal": 12, "saldo": -50}),
     "https://api.test/najemcy/14": (200, {"imie": "Jan", "lokal": 14, "saldo": 0}),
     "https://api.test/najemcy/21": (200, {"imie": "Ola", "lokal": 21, "saldo": -120}),
@@ -24,6 +26,8 @@ DANE = {
     "https://api.test/lokale/1": (200, [{"nr": 12, "saldo": -50}, {"nr": 14, "saldo": 0}, {"nr": 15, "saldo": -20}]),
     "https://api.test/lokale/2": (200, [{"nr": 3, "saldo": 40}, {"nr": 4, "saldo": -15}]),
     "https://api.test/lokale/3": (200, [{"nr": 21, "saldo": -5}, {"nr": 22, "saldo": -80}, {"nr": 23, "saldo": 10}]),
+    "https://api.test/lokale/4": (200, [{"nr": 41, "saldo": -60}, {"nr": 42, "saldo": -10}]),
+    "https://api.test/lokale/5": (200, [{"nr": 51, "saldo": 0}, {"nr": 52, "saldo": 25}, {"nr": 53, "saldo": -75}]),
     "https://api.test/awaria": (500, {"blad": "Błąd serwera"}),
 }
 
