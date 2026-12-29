@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Testy — Napisz kod</title></head>
+<body><h1>Testy „Napisz kod”</h1><p id="status">Ładowanie…</p><pre id="log"></pre>
+<script src="powtorki.js"></script><script src="storage.js"></script><script src="runner.js"></script>
+<script>
+let zaliczone = 0, oblane = 0;
+async function test(nazwa, fn) {
+  try { await fn(); zaliczone++; log.textContent += "✔ " + nazwa + "\n"; }
+  catch (e) { oblane++; log.textContent += "✘ " + nazwa + " — " + e.message + "\n"; }
+}
+function sprawdz(w, opis) { if (!w) throw new Error(opis); }
+const log = document.getElementById("log");
+(async () => {
+  const zadania = await (await fetch("data/pisanie.json")).json();
+  const runner = new Runner("worker.js");
+  await test("stary plik postępu bez planu dostaje pusty plan", () => {
+    const d = new Magazyn("trener.test").sprawdzDane({ wyniki: [], powtorki: {} });
+    sprawdz(d.plan.odhaczone.length === 0 && Object.keys(d.plan.zadania).length === 0, JSON.stringify(d.plan));
+  });
+  await test("plan przechodzi przez eksport i import", () => {
+    const m = new Magazyn("trener.test");
+    m.dane.plan.odhaczone.push("t1-d1");
+    m.dane.plan.zadania["p1-01"] = { kod: "x", zaliczone: "sam" };
+    const tekst = m.eksportujTekst();
+    m.wyczysc();
+    m.importujTekst(tekst);
+    sprawdz(m.dane.plan.odhaczone[0] === "t1-d1" && m.dane.plan.zadania["p1-01"].kod === "x", "zgubiony plan");
+    m.wyczysc();
+  });
+  await test("biblioteki się wczytują", async () => sprawdz((await runner.pakiety(["numpy", "pandas"])).ok, "brak"));
+  for (const z of zadania) await test(z.id + ": wzorzec przechodzi, kod startowy nie", async () => {
+    const w = await runner.ocen(z.rozwiazanie, z);
+    sprawdz(w.zaliczone, JSON.stringify(w));
+    sprawdz(!(await runner.ocen(z.start, z)).zaliczone, "startowy przeszedł");
+  });
+  await test("nieskończona pętla jest przerywana, a potem Pandas znów działa", async () => {
+    sprawdz((await runner.ocen("while True:\n    pass", zadania[0])).przekroczonoCzas, "nie przerwano");
+    sprawdz((await runner.pakiety(["pandas"])).ok, "brak pandas po restarcie");
+    const z = zadania.find((x) => x.id === "p2-06");
+    sprawdz((await runner.ocen(z.rozwiazanie, z)).zaliczone, "nie działa po restarcie");
+  });
+  document.getElementById("status").textContent = `KONIEC: zaliczone ${zaliczone}, oblane ${oblane}`;
+})();
+</script></body></html>

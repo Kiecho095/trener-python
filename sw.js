@@ -2,10 +2,13 @@
 // Pliki aplikacji: najpierw sieć (żeby dostawać poprawki), gdy brak sieci — kopia z pamięci.
 // Pliki Pythona (Pyodide z CDN): najpierw pamięć — są duże i się nie zmieniają.
 
-const WERSJA = "trener-v14";
+const WERSJA = "trener-v15";
+// Osobna pamięć na Pythona i biblioteki: zostaje po aktualizacji aplikacji, żeby nie pobierać ich od nowa.
+// Przy zmianie wersji Pyodide w worker.js zmień też tę nazwę.
+const PAMIEC_PYTHONA = "pyodide-v0.29.3";
 const PLIKI_APLIKACJI = [
-  "./", "index.html", "styles.css", "app.js", "compare.js", "storage.js", "runner.js", "worker.js", "ai.js", "powtorki.js", "py/warianty.py", "py/sledzenie.py", "py/udawane_api.py",
-  "data/exercises.json", "data/lessons.json", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-512.png",
+  "./", "index.html", "styles.css", "app.js", "compare.js", "storage.js", "runner.js", "worker.js", "ai.js", "powtorki.js", "pisanie.js", "py/ocena_kodu.py", "py/warianty.py", "py/sledzenie.py", "py/udawane_api.py",
+  "data/exercises.json", "data/lessons.json", "data/plan.json", "data/pisanie.json", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-512.png",
 ];
 
 self.addEventListener("install", (e) => {
@@ -15,7 +18,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((klucze) => Promise.all(klucze.filter((k) => k !== WERSJA).map((k) => caches.delete(k))))
+      .then((klucze) => Promise.all(klucze.filter((k) => k !== WERSJA && k !== PAMIEC_PYTHONA).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -28,7 +31,7 @@ self.addEventListener("fetch", (e) => {
     // Pyodide: z pamięci, a jeśli nie ma — pobierz i zapamiętaj.
     e.respondWith(
       caches.match(e.request).then((z) => z || fetch(e.request).then((odp) => {
-        if (odp.ok) { const kopia = odp.clone(); caches.open(WERSJA).then((c) => c.put(e.request, kopia)); }
+        if (odp.ok) { const kopia = odp.clone(); caches.open(PAMIEC_PYTHONA).then((c) => c.put(e.request, kopia)); }
         return odp;
       }))
     );

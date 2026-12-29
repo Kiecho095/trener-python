@@ -2,6 +2,7 @@
 // Pilnuje limitu czasu: jeśli zadanie trwa dłużej niż 5 s, worker jest zamykany i tworzony od nowa.
 
 const LIMIT_MS = 5000;
+const LIMIT_PAKIETOW_MS = 180000; // pobieranie bibliotek (Pandas ok. 8 MB) na wolnym łączu
 
 class Runner {
   constructor(sciezkaWorkera = "worker.js") {
@@ -41,13 +42,23 @@ class Runner {
     return this.wyslij({ rodzaj: "sledz", kod, zmienne });
   }
 
-  wyslij(zadanie) {
-    const wynik = this.kolejka.then(() => this._wyslijTeraz(zadanie));
+  // Wczytuje biblioteki (np. ["pandas"]); gdy już są, trwa to chwilę. Zwraca { ok }.
+  pakiety(nazwy) {
+    return this.wyslij({ rodzaj: "pakiety", nazwy }, LIMIT_PAKIETOW_MS).catch(() => ({ ok: false }));
+  }
+
+  // Sprawdza kod napisany przez użytkownika. Zwraca { zaliczone, testy, blad, wyjscie } albo { przekroczonoCzas: true }.
+  ocen(kod, zadanie) {
+    return this.wyslij({ rodzaj: "ocen", kod, zadanie });
+  }
+
+  wyslij(zadanie, limit = LIMIT_MS) {
+    const wynik = this.kolejka.then(() => this._wyslijTeraz(zadanie, limit));
     this.kolejka = wynik.catch(() => {});
     return wynik;
   }
 
-  async _wyslijTeraz(zadanie) {
+  async _wyslijTeraz(zadanie, limit) {
     await this.gotowy; // czas ładowania Pythona nie wlicza się do limitu
     const id = ++this.licznik;
     return new Promise((ok) => {
@@ -56,7 +67,7 @@ class Runner {
         this.worker.terminate(); // przerywamy zawieszony kod
         this.nowyWorker();
         ok({ przekroczonoCzas: true });
-      }, LIMIT_MS);
+      }, limit);
       const nasluch = (e) => {
         if (e.data.rodzaj === "wynik" && e.data.id === id) {
           clearTimeout(zegar);

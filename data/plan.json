@@ -1,0 +1,389 @@
+{
+ "start": "2027-01-04",
+ "tygodnie": [
+  {
+   "tytul": "Python: pisanie od zera",
+   "gdzie": "aplikacja + Mac",
+   "dni": [
+    {
+     "dzien": "pon.",
+     "tekst": "Zainstaluj na Macu Pythona, VS Code i Jupyter. Napisz pierwszą funkcję.",
+     "zadania": [
+      "p1-01"
+     ],
+     "id": "t1-d1"
+    },
+    {
+     "dzien": "wt.",
+     "tekst": "Zmienne, warunki i pętle.",
+     "zadania": [
+      "p1-02",
+      "p1-03"
+     ],
+     "id": "t1-d2"
+    },
+    {
+     "dzien": "śr.",
+     "tekst": "Listy i słowniki.",
+     "zadania": [
+      "p1-04",
+      "p1-05"
+     ],
+     "id": "t1-d3"
+    },
+    {
+     "dzien": "czw.",
+     "tekst": "Funkcje i obsługa błędów (try/except).",
+     "zadania": [
+      "p1-06"
+     ],
+     "id": "t1-d4"
+    },
+    {
+     "dzien": "sob.",
+     "tekst": "Dane z CSV. Potem to samo na Macu, na prawdziwym pliku.",
+     "zadania": [
+      "p1-07"
+     ],
+     "id": "t1-d5"
+    },
+    {
+     "dzien": "niedz.",
+     "tekst": "Git na Macu: init, add, commit. Potem test tygodnia.",
+     "zadania": [
+      "p1-08"
+     ],
+     "id": "t1-d6"
+    }
+   ],
+   "test": "Zadanie „Średnie zużycie” zaliczone bez AI, w 30 minut.",
+   "nr": 1
+  },
+  {
+   "tytul": "NumPy i Pandas",
+   "gdzie": "aplikacja + Mac",
+   "dni": [
+    {
+     "dzien": "pon.",
+     "tekst": "NumPy: działania na całych tablicach i maski.",
+     "zadania": [
+      "p2-01",
+      "p2-02"
+     ],
+     "id": "t2-d1"
+    },
+    {
+     "dzien": "wt.",
+     "tekst": "Pandas: wczytanie tabeli, wybór kolumn i wierszy.",
+     "zadania": [
+      "p2-03"
+     ],
+     "id": "t2-d2"
+    },
+    {
+     "dzien": "śr.",
+     "tekst": "Filtrowanie, sortowanie i nowe kolumny.",
+     "zadania": [
+      "p2-04",
+      "p2-05"
+     ],
+     "id": "t2-d3"
+    },
+    {
+     "dzien": "czw.",
+     "tekst": "Grupowanie i łączenie tabel.",
+     "zadania": [
+      "p2-06",
+      "p2-07"
+     ],
+     "id": "t2-d4"
+    },
+    {
+     "dzien": "sob.",
+     "tekst": "Na Macu: zużycie na lokal i miesiąc z własnego pliku, wartości odstające.",
+     "zadania": [],
+     "id": "t2-d5"
+    },
+    {
+     "dzien": "niedz.",
+     "tekst": "Na Macu: 3 wykresy w matplotlib. Potem test tygodnia.",
+     "zadania": [
+      "p2-08"
+     ],
+     "id": "t2-d6"
+    }
+   ],
+   "test": "Zadanie „Raport z CSV” zaliczone bez AI, w 45 minut.",
+   "nr": 2
+  },
+  {
+   "tytul": "Dane z baterii",
+   "gdzie": "Mac",
+   "wkrotce": "4 zadania na małej próbce danych",
+   "dni": [
+    {
+     "dzien": "pon.",
+     "tekst": "Teoria: cykl, pojemność, napięcie, SoH (stan zdrowia baterii).",
+     "zadania": [],
+     "id": "t3-d1"
+    },
+    {
+     "dzien": "wt.",
+     "tekst": "Pobierz dane NASA o starzeniu baterii i wczytaj plik .mat (scipy.io.loadmat).",
+     "zadania": [],
+     "id": "t3-d2"
+    },
+    {
+     "dzien": "śr.",
+     "tekst": "Struktura danych: ładowanie, rozładowanie, impedancja.",
+     "zadania": [],
+     "id": "t3-d3"
+    },
+    {
+     "dzien": "czw.",
+     "tekst": "Jedna bateria zamieniona w tabelę Pandas.",
+     "zadania": [],
+     "id": "t3-d4"
+    },
+    {
+     "dzien": "sob.",
+     "tekst": "Funkcja, która wczytuje 4 baterie do jednej tabeli.",
+     "zadania": [],
+     "id": "t3-d5"
+    },
+    {
+     "dzien": "niedz.",
+     "tekst": "Wykres: pojemność a numer cyklu.",
+     "zadania": [],
+     "id": "t3-d6"
+    }
+   ],
+   "test": "Wyjaśniam własnymi słowami, co pokazuje wykres i czemu pojemność czasem chwilowo rośnie.",
+   "nr": 3
+  },
+  {
+   "tytul": "Czyszczenie danych pomiarowych",
+   "gdzie": "aplikacja + Mac",
+   "wkrotce": "8 zadań z szeregów czasowych",
+   "dni": [
+    {
+     "dzien": "pon.",
+     "tekst": "Znaczniki czasu, sortowanie, duplikaty.",
+     "zadania": [],
+     "id": "t4-d1"
+    },
+    {
+     "dzien": "wt.",
+     "tekst": "Braki danych: usunąć czy uzupełnić.",
+     "zadania": [],
+     "id": "t4-d2"
+    },
+    {
+     "dzien": "śr.",
+     "tekst": "Resampling i interpolacja, czyli wspólna siatka czasu.",
+     "zadania": [],
+     "id": "t4-d3"
+    },
+    {
+     "dzien": "czw.",
+     "tekst": "Szum, wartości odstające, średnia krocząca.",
+     "zadania": [],
+     "id": "t4-d4"
+    },
+    {
+     "dzien": "sob.",
+     "tekst": "Cechy każdego cyklu: czas rozładowania, średnie napięcie, maks. temperatura.",
+     "zadania": [],
+     "id": "t4-d5"
+    },
+    {
+     "dzien": "niedz.",
+     "tekst": "Zapis czystej tabeli i opis kroków w README.",
+     "zadania": [],
+     "id": "t4-d6"
+    }
+   ],
+   "test": "Jeden notatnik przechodzi od surowych plików do czystej tabeli bez ręcznych poprawek.",
+   "nr": 4
+  },
+  {
+   "tytul": "scikit-learn: pierwszy model",
+   "gdzie": "aplikacja + Mac",
+   "wkrotce": "6 zadań ze scikit-learn",
+   "dni": [
+    {
+     "dzien": "pon.",
+     "tekst": "Czym jest model, cecha i wynik. Zbiór treningowy i testowy.",
+     "zadania": [],
+     "id": "t5-d1"
+    },
+    {
+     "dzien": "wt.",
+     "tekst": "Regresja liniowa.",
+     "zadania": [],
+     "id": "t5-d2"
+    },
+    {
+     "dzien": "śr.",
+     "tekst": "Metryki: MAE i RMSE, czyli o ile model się myli.",
+     "zadania": [],
+     "id": "t5-d3"
+    },
+    {
+     "dzien": "czw.",
+     "tekst": "Przeuczenie, czyli nauka na pamięć.",
+     "zadania": [],
+     "id": "t5-d4"
+    },
+    {
+     "dzien": "sob.",
+     "tekst": "Model przewidujący pojemność i prosty punkt odniesienia do porównania.",
+     "zadania": [],
+     "id": "t5-d5"
+    },
+    {
+     "dzien": "niedz.",
+     "tekst": "Wykres: prognoza a prawda.",
+     "zadania": [],
+     "id": "t5-d6"
+    }
+   ],
+   "test": "Mówię, o ile Ah myli się model i czy jest lepszy od punktu odniesienia.",
+   "nr": 5
+  },
+  {
+   "tytul": "Uczciwe sprawdzanie modelu",
+   "gdzie": "aplikacja + Mac",
+   "wkrotce": "6 zadań z walidacji",
+   "dni": [
+    {
+     "dzien": "pon.",
+     "tekst": "Wyciek danych: czemu nie wolno mieszać cykli tej samej baterii.",
+     "zadania": [],
+     "id": "t6-d1"
+    },
+    {
+     "dzien": "wt.",
+     "tekst": "Walidacja: jedna bateria do testu (LeaveOneGroupOut).",
+     "zadania": [],
+     "id": "t6-d2"
+    },
+    {
+     "dzien": "śr.",
+     "tekst": "Las losowy (Random Forest).",
+     "zadania": [],
+     "id": "t6-d3"
+    },
+    {
+     "dzien": "czw.",
+     "tekst": "Skalowanie i Pipeline.",
+     "zadania": [],
+     "id": "t6-d4"
+    },
+    {
+     "dzien": "sob.",
+     "tekst": "Porównanie 3 modeli w jednej tabeli.",
+     "zadania": [],
+     "id": "t6-d5"
+    },
+    {
+     "dzien": "niedz.",
+     "tekst": "Wnioski: ważne cechy i miejsca, w których model się myli.",
+     "zadania": [],
+     "id": "t6-d6"
+    }
+   ],
+   "test": "Wyjaśniam w minutę, czym jest wyciek danych.",
+   "nr": 6
+  },
+  {
+   "tytul": "PyTorch: mała sieć",
+   "gdzie": "Mac",
+   "wkrotce": "kod do przepisania z objaśnieniami",
+   "dni": [
+    {
+     "dzien": "pon.",
+     "tekst": "Tensory, czyli tablice jak w NumPy.",
+     "zadania": [],
+     "id": "t7-d1"
+    },
+    {
+     "dzien": "wt.",
+     "tekst": "Dataset i DataLoader.",
+     "zadania": [],
+     "id": "t7-d2"
+    },
+    {
+     "dzien": "śr.",
+     "tekst": "Mała sieć: nn.Module, Linear, ReLU.",
+     "zadania": [],
+     "id": "t7-d3"
+    },
+    {
+     "dzien": "czw.",
+     "tekst": "Pętla treningowa: prognoza → błąd → backward → krok.",
+     "zadania": [],
+     "id": "t7-d4"
+    },
+    {
+     "dzien": "sob.",
+     "tekst": "Sieć na tabeli z tygodnia 4.",
+     "zadania": [],
+     "id": "t7-d5"
+    },
+    {
+     "dzien": "niedz.",
+     "tekst": "Wykres błędu treningowego i walidacyjnego.",
+     "zadania": [],
+     "id": "t7-d6"
+    }
+   ],
+   "test": "Piszę pętlę treningową z pamięci i objaśniam każdą linię.",
+   "nr": 7
+  },
+  {
+   "tytul": "Domknięcie projektu",
+   "gdzie": "Mac",
+   "dni": [
+    {
+     "dzien": "pon.",
+     "tekst": "Ta sama walidacja co w tygodniu 6: sieć kontra las losowy.",
+     "zadania": [],
+     "id": "t8-d1"
+    },
+    {
+     "dzien": "wt.",
+     "tekst": "Zapis i wczytanie modelu. Opcjonalnie eksport do ONNX.",
+     "zadania": [],
+     "id": "t8-d2"
+    },
+    {
+     "dzien": "śr.",
+     "tekst": "Poprawki. Opcjonalnie sieć LSTM.",
+     "zadania": [],
+     "id": "t8-d3"
+    },
+    {
+     "dzien": "czw.",
+     "tekst": "README: problem, dane, metoda, wyniki, ograniczenia.",
+     "zadania": [],
+     "id": "t8-d4"
+    },
+    {
+     "dzien": "sob.",
+     "tekst": "Uruchom wszystko od zera i opublikuj projekt na GitHubie.",
+     "zadania": [],
+     "id": "t8-d5"
+    },
+    {
+     "dzien": "niedz.",
+     "tekst": "Opowiedz o projekcie na głos w 5 minut.",
+     "zadania": [],
+     "id": "t8-d6"
+    }
+   ],
+   "test": "Inna osoba uruchamia projekt według README.",
+   "nr": 8
+  }
+ ]
+}

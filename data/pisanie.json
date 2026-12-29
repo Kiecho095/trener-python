@@ -1,0 +1,504 @@
+[
+ {
+  "id": "p1-01",
+  "tytul": "Pierwsza funkcja: zużycie",
+  "poziom": 1,
+  "funkcja": "zuzycie",
+  "pakiety": [],
+  "wstep": "Funkcja to przepis z nazwą. `def` ją zaczyna, w nawiasie są dane wejściowe, a `return` oddaje wynik. Wnętrze musi być wcięte o 4 spacje.",
+  "przyklad": "def podwoj(liczba):\n    return liczba * 2\n\nprint(podwoj(5))   # 10",
+  "polecenie": "Napisz funkcję zuzycie(stary, nowy), która zwraca różnicę między nowym a starym odczytem licznika.",
+  "start": "def zuzycie(stary, nowy):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "def zuzycie(stary, nowy):\n    return nowy - stary\n",
+  "podpowiedzi": [
+   "Usuń `pass` i komentarz. W ich miejsce wpisz linię zaczynającą się od `return`.",
+   "Od nowego odczytu odejmij stary: `nowy - stary`."
+  ],
+  "wyjasnienie": "`return` oddaje wynik temu, kto wywołał funkcję. `print` tylko pokazuje go na ekranie, więc dalej nie da się go użyć.",
+  "testy": [
+   {
+    "wywolanie": "zuzycie(120, 135)"
+   },
+   {
+    "wywolanie": "zuzycie(0, 48)"
+   },
+   {
+    "wywolanie": "zuzycie(310.5, 322)"
+   }
+  ]
+ },
+ {
+  "id": "p1-02",
+  "tytul": "Ocena zużycia: if / elif / else",
+  "poziom": 1,
+  "funkcja": "ocen_zuzycie",
+  "pakiety": [],
+  "wstep": "Python sprawdza warunki od góry i wchodzi tylko w pierwszy prawdziwy. Dlatego kolejność ma znaczenie.",
+  "przyklad": "def ocena(punkty):\n    if punkty < 50:\n        return \"za mało\"\n    elif punkty < 80:\n        return \"dobrze\"\n    else:\n        return \"super\"",
+  "polecenie": "Napisz funkcję ocen_zuzycie(zuzycie, limit). Ma zwrócić: \"błąd odczytu\" dla liczby ujemnej, \"brak\" dla zera, \"wysokie\" gdy zużycie jest większe od limitu, a w pozostałych przypadkach \"norma\".",
+  "start": "def ocen_zuzycie(zuzycie, limit):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "def ocen_zuzycie(zuzycie, limit):\n    if zuzycie < 0:\n        return \"błąd odczytu\"\n    elif zuzycie == 0:\n        return \"brak\"\n    elif zuzycie > limit:\n        return \"wysokie\"\n    else:\n        return \"norma\"\n",
+  "podpowiedzi": [
+   "Potrzebujesz jednego `if`, dwóch `elif` i jednego `else`. Porównanie „równe” to `==`.",
+   "Zacznij od `if zuzycie < 0:`, potem `elif zuzycie == 0:`, potem `elif zuzycie > limit:`."
+  ],
+  "wyjasnienie": "Zużycie równe limitowi to nadal „norma”, bo warunek brzmi `>`, a nie `>=`. Takie granice warto zawsze sprawdzić.",
+  "testy": [
+   {
+    "wywolanie": "ocen_zuzycie(12, 20)"
+   },
+   {
+    "wywolanie": "ocen_zuzycie(35, 20)"
+   },
+   {
+    "wywolanie": "ocen_zuzycie(0, 20)"
+   },
+   {
+    "wywolanie": "ocen_zuzycie(-4, 20)"
+   },
+   {
+    "wywolanie": "ocen_zuzycie(20, 20)"
+   }
+  ]
+ },
+ {
+  "id": "p1-03",
+  "tytul": "Pętla: ile powyżej limitu",
+  "poziom": 1,
+  "funkcja": "ile_powyzej",
+  "pakiety": [],
+  "wstep": "Typowy wzór: licznik zaczyna od 0, pętla przechodzi po liście, a warunek decyduje, kiedy dodać 1.",
+  "przyklad": "def ile_parzystych(liczby):\n    ile = 0\n    for x in liczby:\n        if x % 2 == 0:\n            ile += 1\n    return ile",
+  "polecenie": "Napisz funkcję ile_powyzej(zuzycia, limit), która zwraca, ile wartości na liście jest większych od limitu.",
+  "start": "def ile_powyzej(zuzycia, limit):\n    ile = 0\n    # tu wpisz pętlę\n    return ile\n",
+  "rozwiazanie": "def ile_powyzej(zuzycia, limit):\n    ile = 0\n    for z in zuzycia:\n        if z > limit:\n            ile += 1\n    return ile\n",
+  "podpowiedzi": [
+   "Pętla: `for z in zuzycia:`, a w niej `if z > limit:`.",
+   "`return ile` musi stać na równi z `for`, a nie wewnątrz pętli."
+  ],
+  "wyjasnienie": "Gdyby `return` był wcięty do środka pętli, funkcja skończyłaby się już po pierwszym elemencie.",
+  "testy": [
+   {
+    "wywolanie": "ile_powyzej([5, 12, 30, 8], 10)"
+   },
+   {
+    "wywolanie": "ile_powyzej([1, 2, 3], 10)"
+   },
+   {
+    "wywolanie": "ile_powyzej([], 10)"
+   },
+   {
+    "wywolanie": "ile_powyzej([10, 11], 10)"
+   }
+  ]
+ },
+ {
+  "id": "p1-04",
+  "tytul": "Lista: zużycie miesiąc po miesiącu",
+  "poziom": 2,
+  "funkcja": "zuzycia",
+  "pakiety": [],
+  "wstep": "Nową listę budujesz tak: zacznij od pustej `[]` i dodawaj `append`. `range(1, len(lista))` daje numery od drugiego elementu do końca.",
+  "przyklad": "imiona = [\"Ala\", \"Olek\", \"Iga\"]\nfor i in range(1, len(imiona)):\n    print(imiona[i - 1], \"→\", imiona[i])",
+  "polecenie": "Lista zawiera kolejne stany licznika. Napisz funkcję zuzycia(odczyty), która zwraca listę różnic między sąsiednimi stanami. Dla [100, 110, 125] ma to być [10, 15].",
+  "start": "def zuzycia(odczyty):\n    wynik = []\n    # tu wpisz pętlę\n    return wynik\n",
+  "rozwiazanie": "def zuzycia(odczyty):\n    wynik = []\n    for i in range(1, len(odczyty)):\n        wynik.append(odczyty[i] - odczyty[i - 1])\n    return wynik\n",
+  "podpowiedzi": [
+   "Zacznij pętlę od 1, bo pierwszy stan nie ma poprzednika: `for i in range(1, len(odczyty)):`",
+   "W pętli dodaj różnicę: `wynik.append(odczyty[i] - odczyty[i - 1])`."
+  ],
+  "wyjasnienie": "Z n odczytów powstaje n − 1 różnic. Dla jednego odczytu pętla nie wykona się ani razu i wynik to pusta lista.",
+  "testy": [
+   {
+    "wywolanie": "zuzycia([100, 110, 125])"
+   },
+   {
+    "wywolanie": "zuzycia([5, 5, 9, 20])"
+   },
+   {
+    "wywolanie": "zuzycia([300])"
+   },
+   {
+    "wywolanie": "zuzycia([])"
+   }
+  ]
+ },
+ {
+  "id": "p1-05",
+  "tytul": "Słowniki: suma nieopłaconych faktur",
+  "poziom": 2,
+  "funkcja": "do_zaplaty",
+  "pakiety": [],
+  "wstep": "Słownik trzyma pary klucz–wartość. Do wartości sięgasz przez klucz: `faktura[\"kwota\"]`. Lista słowników to najczęstszy kształt danych z API.",
+  "przyklad": "osoby = [{\"imie\": \"Ala\", \"wiek\": 30}, {\"imie\": \"Olek\", \"wiek\": 17}]\nfor o in osoby:\n    print(o[\"imie\"], o[\"wiek\"])",
+  "polecenie": "Każda faktura to słownik z kluczami \"nr\", \"kwota\" i \"oplacona\" (True albo False). Napisz funkcję do_zaplaty(faktury), która zwraca sumę kwot faktur nieopłaconych.",
+  "start": "def do_zaplaty(faktury):\n    suma = 0\n    # tu wpisz swój kod\n    return suma\n",
+  "rozwiazanie": "def do_zaplaty(faktury):\n    suma = 0\n    for f in faktury:\n        if not f[\"oplacona\"]:\n            suma += f[\"kwota\"]\n    return suma\n",
+  "podpowiedzi": [
+   "`f[\"oplacona\"]` jest True albo False. Odwrócenie to `not f[\"oplacona\"]`.",
+   "W warunku dodaj kwotę: `suma += f[\"kwota\"]`."
+  ],
+  "wyjasnienie": "`not` odwraca prawdę i fałsz. Nie trzeba pisać `== False`, bo wartość już jest typu bool.",
+  "testy": [
+   {
+    "dane": "faktury = [{\"nr\": \"F1\", \"kwota\": 200, \"oplacona\": True}, {\"nr\": \"F2\", \"kwota\": 150, \"oplacona\": False}, {\"nr\": \"F3\", \"kwota\": 50, \"oplacona\": False}]",
+    "wywolanie": "do_zaplaty(faktury)"
+   },
+   {
+    "dane": "faktury = [{\"nr\": \"F1\", \"kwota\": 99.5, \"oplacona\": True}]",
+    "wywolanie": "do_zaplaty(faktury)"
+   },
+   {
+    "dane": "faktury = [{\"nr\": \"A\", \"kwota\": 10.25, \"oplacona\": False}, {\"nr\": \"B\", \"kwota\": 5, \"oplacona\": False}]",
+    "wywolanie": "do_zaplaty(faktury)"
+   }
+  ]
+ },
+ {
+  "id": "p1-06",
+  "tytul": "try / except: tekst na liczbę",
+  "poziom": 2,
+  "funkcja": "na_liczbe",
+  "pakiety": [],
+  "wstep": "`try` próbuje wykonać kod, a `except ValueError` przejmuje sterowanie, gdy zamiana się nie uda. Program się wtedy nie zatrzymuje.",
+  "przyklad": "try:\n    wiek = int(\"abc\")\nexcept ValueError:\n    wiek = None\nprint(wiek)   # None",
+  "polecenie": "Odczyty przychodzą jako tekst, czasem z przecinkiem („12,5”), a czasem to śmieci („brak”). Napisz funkcję na_liczbe(tekst), która zwraca liczbę (float), a gdy się nie da, zwraca None.",
+  "start": "def na_liczbe(tekst):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "def na_liczbe(tekst):\n    try:\n        return float(tekst.replace(\",\", \".\"))\n    except ValueError:\n        return None\n",
+  "podpowiedzi": [
+   "Python nie zna przecinka w liczbach. Zamień go: `tekst.replace(\",\", \".\")`.",
+   "W `try:` zwróć `float(...)`, a w `except ValueError:` zwróć `None`."
+  ],
+  "wyjasnienie": "Łapiemy tylko `ValueError`, bo tego błędu się spodziewamy. Samo `except:` ukryłoby także prawdziwe pomyłki w kodzie.",
+  "testy": [
+   {
+    "wywolanie": "na_liczbe(\"120\")"
+   },
+   {
+    "wywolanie": "na_liczbe(\"12,5\")"
+   },
+   {
+    "wywolanie": "na_liczbe(\"brak\")"
+   },
+   {
+    "wywolanie": "na_liczbe(\"\")"
+   },
+   {
+    "wywolanie": "na_liczbe(\"7.25\")"
+   }
+  ]
+ },
+ {
+  "id": "p1-07",
+  "tytul": "CSV: tekst na słownik",
+  "poziom": 3,
+  "funkcja": "wczytaj_odczyty",
+  "pakiety": [],
+  "wstep": "`splitlines()` tnie tekst na linie, a `split(\";\")` tnie linię na kawałki. `[1:]` pomija pierwszy element, czyli nagłówek.",
+  "przyklad": "tekst = \"imie;wiek\\nAla;30\\nOlek;17\"\nfor linia in tekst.splitlines()[1:]:\n    imie, wiek = linia.split(\";\")\n    print(imie, int(wiek))",
+  "polecenie": "Tekst ma nagłówek lokal;stan, a pod nim po jednym lokalu w linii. Napisz funkcję wczytaj_odczyty(tekst), która zwraca słownik {lokal: stan}. Stan ma być liczbą całkowitą.",
+  "start": "def wczytaj_odczyty(tekst):\n    odczyty = {}\n    # tu wpisz swój kod\n    return odczyty\n",
+  "rozwiazanie": "def wczytaj_odczyty(tekst):\n    odczyty = {}\n    for linia in tekst.splitlines()[1:]:\n        lokal, stan = linia.split(\";\")\n        odczyty[lokal] = int(stan)\n    return odczyty\n",
+  "podpowiedzi": [
+   "Pętla: `for linia in tekst.splitlines()[1:]:`, a w niej `lokal, stan = linia.split(\";\")`.",
+   "Zapis do słownika: `odczyty[lokal] = int(stan)`."
+  ],
+  "wyjasnienie": "Po `split` wszystko jest tekstem, nawet „120”. Bez `int()` późniejsze odejmowanie zakończyłoby się błędem TypeError.",
+  "testy": [
+   {
+    "dane": "tekst = \"lokal;stan\\nM1;120\\nM2;98\"",
+    "wywolanie": "wczytaj_odczyty(tekst)"
+   },
+   {
+    "dane": "tekst = \"lokal;stan\\nA7;5\"",
+    "wywolanie": "wczytaj_odczyty(tekst)"
+   },
+   {
+    "dane": "tekst = \"lokal;stan\"",
+    "wywolanie": "wczytaj_odczyty(tekst)",
+    "opis": "sam nagłówek, bez danych"
+   }
+  ]
+ },
+ {
+  "id": "p1-08",
+  "tytul": "Test tygodnia: średnie zużycie",
+  "poziom": 3,
+  "funkcja": "srednie_zuzycie",
+  "pakiety": [],
+  "wstep": "To test: bez AI, najlepiej w 30 minut. Łączy pętlę, warunek i listę. Podpowiedzi są, ale spróbuj bez nich.",
+  "przyklad": "def bezpieczne_dzielenie(a, b):\n    if b == 0:\n        return None\n    return a / b",
+  "polecenie": "Lista zużyć zawiera błędne wartości: None (brak odczytu) i liczby ujemne. Napisz funkcję srednie_zuzycie(wartosci), która liczy średnią tylko z poprawnych. Gdy nie ma żadnej poprawnej, zwróć None. Zero jest poprawne.",
+  "start": "def srednie_zuzycie(wartosci):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "def srednie_zuzycie(wartosci):\n    dobre = []\n    for w in wartosci:\n        if w is not None and w >= 0:\n            dobre.append(w)\n    if len(dobre) == 0:\n        return None\n    return sum(dobre) / len(dobre)\n",
+  "podpowiedzi": [
+   "Najpierw zbierz poprawne wartości do osobnej listy. Warunek: `w is not None and w >= 0`.",
+   "Przed dzieleniem sprawdź, czy lista nie jest pusta. Średnia to `sum(dobre) / len(dobre)`."
+  ],
+  "wyjasnienie": "Kolejność w warunku jest ważna: `w is not None` musi być pierwsze. Porównanie `None >= 0` rzuciłoby TypeError.",
+  "testy": [
+   {
+    "wywolanie": "srednie_zuzycie([10, 20, 30])"
+   },
+   {
+    "wywolanie": "srednie_zuzycie([10, None, -5, 20])"
+   },
+   {
+    "wywolanie": "srednie_zuzycie([0, 8])"
+   },
+   {
+    "wywolanie": "srednie_zuzycie([None, -1])"
+   },
+   {
+    "wywolanie": "srednie_zuzycie([])"
+   }
+  ]
+ },
+ {
+  "id": "p2-01",
+  "tytul": "NumPy: działanie na całej tablicy",
+  "poziom": 1,
+  "funkcja": "koszty",
+  "pakiety": [
+   "numpy"
+  ],
+  "wstep": "Tablica NumPy liczy wszystko naraz, bez pętli: `tablica * 2` mnoży każdy element. Zwykła lista razy 2 tylko by się powtórzyła.",
+  "przyklad": "import numpy as np\n\nceny = np.array([10, 20, 30])\nprint(ceny + 5)            # [15 25 35]\nprint(np.round(ceny / 3, 2))",
+  "polecenie": "Napisz funkcję koszty(zuzycia, stawka). Dostaje zwykłą listę, a zwraca tablicę NumPy z kosztami (zużycie razy stawka) zaokrąglonymi do 2 miejsc.",
+  "start": "import numpy as np\n\ndef koszty(zuzycia, stawka):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "import numpy as np\n\ndef koszty(zuzycia, stawka):\n    tablica = np.array(zuzycia)\n    return np.round(tablica * stawka, 2)\n",
+  "podpowiedzi": [
+   "Najpierw zamień listę: `tablica = np.array(zuzycia)`.",
+   "Pomnóż całą tablicę i zaokrąglij: `np.round(tablica * stawka, 2)`."
+  ],
+  "wyjasnienie": "Bez `np.array` mnożenie listy przez ułamek dałoby TypeError. Tablica rozumie mnożenie jako działanie na każdym elemencie.",
+  "testy": [
+   {
+    "wywolanie": "koszty([10, 20, 5], 1.5)"
+   },
+   {
+    "wywolanie": "koszty([3, 7], 0.333)"
+   },
+   {
+    "wywolanie": "koszty([0], 9.99)"
+   }
+  ]
+ },
+ {
+  "id": "p2-02",
+  "tytul": "NumPy: maska, czyli filtr",
+  "poziom": 2,
+  "funkcja": "powyzej_sredniej",
+  "pakiety": [
+   "numpy"
+  ],
+  "wstep": "Porównanie tablicy daje tablicę True/False, zwaną maską. Maska w nawiasie kwadratowym zostawia tylko elementy z True.",
+  "przyklad": "import numpy as np\n\nwiek = np.array([15, 30, 17, 42])\nmaska = wiek >= 18\nprint(maska)         # [False  True False  True]\nprint(wiek[maska])   # [30 42]",
+  "polecenie": "Napisz funkcję powyzej_sredniej(zuzycia). Dostaje listę, a zwraca tablicę NumPy z wartościami większymi od średniej.",
+  "start": "import numpy as np\n\ndef powyzej_sredniej(zuzycia):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "import numpy as np\n\ndef powyzej_sredniej(zuzycia):\n    tablica = np.array(zuzycia)\n    return tablica[tablica > tablica.mean()]\n",
+  "podpowiedzi": [
+   "Średnia tablicy to `tablica.mean()`.",
+   "Maskę wstaw w nawias: `tablica[tablica > tablica.mean()]`."
+  ],
+  "wyjasnienie": "Ten sam pomysł z maską działa w Pandas, więc filtrowanie tabel będzie już znajome.",
+  "testy": [
+   {
+    "wywolanie": "powyzej_sredniej([10, 20, 60])"
+   },
+   {
+    "wywolanie": "powyzej_sredniej([1, 2, 3, 4])"
+   },
+   {
+    "wywolanie": "powyzej_sredniej([5, 5])"
+   }
+  ]
+ },
+ {
+  "id": "p2-03",
+  "tytul": "Pandas: wybór kolumn i wierszy",
+  "poziom": 1,
+  "funkcja": "podglad",
+  "pakiety": [
+   "pandas"
+  ],
+  "wstep": "Tabela Pandas to DataFrame. Jedna kolumna: `df[\"wiek\"]`. Kilka kolumn: `df[[\"imie\", \"wiek\"]]`, czyli lista w nawiasie. Pierwsze wiersze: `head(n)`.",
+  "przyklad": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"imie\": [\"Ala\", \"Olek\", \"Iga\"],\n    \"wiek\": [30, 17, 25],\n    \"miasto\": [\"Tychy\", \"Bytom\", \"Zabrze\"],\n})\nprint(df[[\"imie\", \"miasto\"]].head(2))",
+  "polecenie": "Tabela ma kolumny lokal, miesiac i zuzycie. Napisz funkcję podglad(df, n), która zwraca pierwsze n wierszy, ale tylko z kolumnami lokal i zuzycie (w tej kolejności).",
+  "start": "import pandas as pd\n\ndef podglad(df, n):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "import pandas as pd\n\ndef podglad(df, n):\n    return df[[\"lokal\", \"zuzycie\"]].head(n)\n",
+  "podpowiedzi": [
+   "Kilka kolumn wymaga podwójnych nawiasów kwadratowych.",
+   "Najpierw kolumny, potem wiersze: `df[[\"lokal\", \"zuzycie\"]].head(n)`."
+  ],
+  "wyjasnienie": "Zewnętrzny nawias to „wybierz z tabeli”, a wewnętrzny to zwykła lista nazw kolumn.",
+  "testy": [
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"M1\", \"M2\", \"M3\", \"M4\"], \"miesiac\": [\"01\", \"01\", \"01\", \"01\"], \"zuzycie\": [12, 45, 8, 30]})",
+    "wywolanie": "podglad(df, 2)"
+   },
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"M1\", \"M2\", \"M3\", \"M4\"], \"miesiac\": [\"01\", \"01\", \"01\", \"01\"], \"zuzycie\": [12, 45, 8, 30]})",
+    "wywolanie": "podglad(df, 3)"
+   },
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"A\", \"B\", \"C\"], \"miesiac\": [\"02\", \"02\", \"02\"], \"zuzycie\": [7.5, 3, 19]})",
+    "wywolanie": "podglad(df, 1)"
+   }
+  ]
+ },
+ {
+  "id": "p2-04",
+  "tytul": "Pandas: filtr i sortowanie",
+  "poziom": 2,
+  "funkcja": "wysokie",
+  "pakiety": [
+   "pandas"
+  ],
+  "wstep": "Filtr działa jak maska w NumPy: `df[warunek]`. Sortowanie to `sort_values`, a `ascending=False` oznacza malejąco.",
+  "przyklad": "import pandas as pd\n\ndf = pd.DataFrame({\"imie\": [\"Ala\", \"Olek\", \"Iga\"], \"wiek\": [30, 17, 25]})\ndorosli = df[df[\"wiek\"] >= 18]\nprint(dorosli.sort_values(\"wiek\"))",
+  "polecenie": "Napisz funkcję wysokie(df, limit), która zwraca tylko wiersze ze zużyciem większym od limitu, posortowane od największego zużycia.",
+  "start": "import pandas as pd\n\ndef wysokie(df, limit):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "import pandas as pd\n\ndef wysokie(df, limit):\n    wynik = df[df[\"zuzycie\"] > limit]\n    return wynik.sort_values(\"zuzycie\", ascending=False)\n",
+  "podpowiedzi": [
+   "Filtr: `df[df[\"zuzycie\"] > limit]`. Zapisz go w zmiennej.",
+   "Sortowanie: `.sort_values(\"zuzycie\", ascending=False)`."
+  ],
+  "wyjasnienie": "`sort_values` nie zmienia tabeli, tylko zwraca nową. Dlatego wynik trzeba zwrócić albo zapisać w zmiennej.",
+  "testy": [
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"M1\", \"M2\", \"M3\", \"M4\"], \"miesiac\": [\"01\", \"01\", \"01\", \"01\"], \"zuzycie\": [12, 45, 8, 30]})",
+    "wywolanie": "wysokie(df, 10)"
+   },
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"M1\", \"M2\", \"M3\", \"M4\"], \"miesiac\": [\"01\", \"01\", \"01\", \"01\"], \"zuzycie\": [12, 45, 8, 30]})",
+    "wywolanie": "wysokie(df, 40)"
+   },
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"A\", \"B\", \"C\"], \"miesiac\": [\"02\", \"02\", \"02\"], \"zuzycie\": [7.5, 3, 19]})",
+    "wywolanie": "wysokie(df, 5)"
+   }
+  ]
+ },
+ {
+  "id": "p2-05",
+  "tytul": "Pandas: nowa kolumna",
+  "poziom": 2,
+  "funkcja": "dodaj_koszt",
+  "pakiety": [
+   "pandas"
+  ],
+  "wstep": "Nową kolumnę tworzysz przez przypisanie: `df[\"nowa\"] = ...`. Działa na wszystkich wierszach naraz. `df.copy()` robi kopię, żeby nie zmienić oryginału.",
+  "przyklad": "import pandas as pd\n\ndf = pd.DataFrame({\"towar\": [\"kawa\", \"sok\"], \"netto\": [10, 4]})\nkopia = df.copy()\nkopia[\"brutto\"] = kopia[\"netto\"] * 1.23\nprint(kopia)",
+  "polecenie": "Napisz funkcję dodaj_koszt(df, stawka), która zwraca kopię tabeli z nową kolumną koszt (zużycie razy stawka, zaokrąglone do 2 miejsc). Oryginalna tabela ma zostać bez zmian.",
+  "start": "import pandas as pd\n\ndef dodaj_koszt(df, stawka):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "import pandas as pd\n\ndef dodaj_koszt(df, stawka):\n    wynik = df.copy()\n    wynik[\"koszt\"] = (wynik[\"zuzycie\"] * stawka).round(2)\n    return wynik\n",
+  "podpowiedzi": [
+   "Zacznij od `wynik = df.copy()` i dalej pracuj na `wynik`.",
+   "Zaokrąglenie całej kolumny: `(wynik[\"zuzycie\"] * stawka).round(2)`."
+  ],
+  "wyjasnienie": "Bez `copy()` funkcja po cichu zmieniłaby tabelę, z której korzysta reszta programu. Takie błędy trudno znaleźć.",
+  "testy": [
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"M1\", \"M2\", \"M3\", \"M4\"], \"miesiac\": [\"01\", \"01\", \"01\", \"01\"], \"zuzycie\": [12, 45, 8, 30]})",
+    "wywolanie": "dodaj_koszt(df, 1.5)"
+   },
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"A\", \"B\", \"C\"], \"miesiac\": [\"02\", \"02\", \"02\"], \"zuzycie\": [7.5, 3, 19]})",
+    "wywolanie": "dodaj_koszt(df, 0.777)"
+   },
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"M1\", \"M2\", \"M3\", \"M4\"], \"miesiac\": [\"01\", \"01\", \"01\", \"01\"], \"zuzycie\": [12, 45, 8, 30]})",
+    "wywolanie": "(dodaj_koszt(df, 2), list(df.columns))[1]",
+    "opis": "kolumny oryginalnej tabeli po wywołaniu"
+   }
+  ]
+ },
+ {
+  "id": "p2-06",
+  "tytul": "Pandas: groupby, czyli suma na lokal",
+  "poziom": 2,
+  "funkcja": "suma_na_lokal",
+  "pakiety": [
+   "pandas"
+  ],
+  "wstep": "To odpowiednik tabeli przestawnej w Excelu: `df.groupby(\"kolumna\")[\"liczby\"].sum()` dzieli wiersze na grupy i sumuje każdą osobno.",
+  "przyklad": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"dzial\": [\"IT\", \"HR\", \"IT\"],\n    \"godziny\": [5, 3, 4],\n})\nprint(df.groupby(\"dzial\")[\"godziny\"].sum())",
+  "polecenie": "Tabela ma wiele miesięcy dla każdego lokalu. Napisz funkcję suma_na_lokal(df), która zwraca łączne zużycie każdego lokalu.",
+  "start": "import pandas as pd\n\ndef suma_na_lokal(df):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "import pandas as pd\n\ndef suma_na_lokal(df):\n    return df.groupby(\"lokal\")[\"zuzycie\"].sum()\n",
+  "podpowiedzi": [
+   "Grupujesz po kolumnie `\"lokal\"`.",
+   "Po groupby wybierz kolumnę z liczbami i zsumuj: `[\"zuzycie\"].sum()`."
+  ],
+  "wyjasnienie": "Wynik to Series: po lewej nazwy lokali, po prawej sumy. Zamiast `sum()` można użyć też `mean()`, `max()` albo `count()`.",
+  "testy": [
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"M1\", \"M2\", \"M1\", \"M2\", \"M3\"], \"miesiac\": [\"01\", \"01\", \"02\", \"02\", \"02\"], \"zuzycie\": [10, 20, 14, 25, 9]})",
+    "wywolanie": "suma_na_lokal(df)"
+   },
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"A\", \"B\", \"C\"], \"miesiac\": [\"02\", \"02\", \"02\"], \"zuzycie\": [7.5, 3, 19]})",
+    "wywolanie": "suma_na_lokal(df)"
+   }
+  ]
+ },
+ {
+  "id": "p2-07",
+  "tytul": "Pandas: łączenie tabel (merge)",
+  "poziom": 2,
+  "funkcja": "dodaj_najemce",
+  "pakiety": [
+   "pandas"
+  ],
+  "wstep": "`merge` łączy dwie tabele po wspólnej kolumnie, jak WYSZUKAJ.PIONOWO w Excelu. `how=\"left\"` zostawia wszystkie wiersze z lewej tabeli, nawet bez pary.",
+  "przyklad": "import pandas as pd\n\nzam = pd.DataFrame({\"kod\": [\"A\", \"B\"], \"szt\": [2, 5]})\nceny = pd.DataFrame({\"kod\": [\"A\"], \"cena\": [10]})\nprint(zam.merge(ceny, on=\"kod\", how=\"left\"))",
+  "polecenie": "Napisz funkcję dodaj_najemce(df, lokale), która do tabeli zużycia dołącza kolumnę najemca z tabeli lokale. Mają zostać wszystkie odczyty, także z lokali bez najemcy.",
+  "start": "import pandas as pd\n\ndef dodaj_najemce(df, lokale):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "import pandas as pd\n\ndef dodaj_najemce(df, lokale):\n    return df.merge(lokale, on=\"lokal\", how=\"left\")\n",
+  "podpowiedzi": [
+   "Wspólna kolumna to `\"lokal\"`, czyli `on=\"lokal\"`.",
+   "`df.merge(lokale, on=\"lokal\", how=\"left\")`"
+  ],
+  "wyjasnienie": "Domyślnie merge działa jak `how=\"inner\"` i po cichu wyrzuca wiersze bez pary. Zniknęłyby odczyty M3. Brak pary to NaN.",
+  "testy": [
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"M1\", \"M2\", \"M1\", \"M2\", \"M3\"], \"miesiac\": [\"01\", \"01\", \"02\", \"02\", \"02\"], \"zuzycie\": [10, 20, 14, 25, 9]})\nlokale = pd.DataFrame({\"lokal\": [\"M1\", \"M2\"], \"najemca\": [\"Nowak\", \"Kowalska\"]})",
+    "wywolanie": "dodaj_najemce(df, lokale)"
+   },
+   {
+    "dane": "df = pd.DataFrame({\"lokal\": [\"M1\", \"M2\", \"M3\", \"M4\"], \"miesiac\": [\"01\", \"01\", \"01\", \"01\"], \"zuzycie\": [12, 45, 8, 30]})\nlokale = pd.DataFrame({\"lokal\": [\"M1\", \"M2\"], \"najemca\": [\"Nowak\", \"Kowalska\"]})",
+    "wywolanie": "dodaj_najemce(df, lokale)"
+   }
+  ]
+ },
+ {
+  "id": "p2-08",
+  "tytul": "Test tygodnia: raport z CSV",
+  "poziom": 3,
+  "funkcja": "raport",
+  "pakiety": [
+   "pandas"
+  ],
+  "wstep": "To test: bez AI, najlepiej w 45 minut. `pd.read_csv` czyta plik, a `io.StringIO(tekst)` pozwala mu czytać zwykły tekst. `.agg` liczy kilka rzeczy naraz.",
+  "przyklad": "import io\nimport pandas as pd\n\ntekst = \"dzial;godziny\\nIT;5\\nHR;3\\nIT;4\"\ndf = pd.read_csv(io.StringIO(tekst), sep=\";\")\nrap = df.groupby(\"dzial\")[\"godziny\"].agg([\"min\", \"max\"])\nprint(rap.reset_index())",
+  "polecenie": "Tekst CSV ma kolumny lokal;miesiac;zuzycie, a część wartości zużycia jest pusta. Napisz funkcję raport(tekst): wczytaj tabelę, usuń wiersze bez zużycia i zwróć tabelę z kolumnami lokal, sum i mean, posortowaną malejąco po sum.",
+  "start": "import io\nimport pandas as pd\n\ndef raport(tekst):\n    # tu wpisz swój kod\n    pass\n",
+  "rozwiazanie": "import io\nimport pandas as pd\n\ndef raport(tekst):\n    df = pd.read_csv(io.StringIO(tekst), sep=\";\")\n    df = df.dropna(subset=[\"zuzycie\"])\n    wynik = df.groupby(\"lokal\")[\"zuzycie\"].agg([\"sum\", \"mean\"])\n    return wynik.reset_index().sort_values(\"sum\", ascending=False)\n",
+  "podpowiedzi": [
+   "Puste wiersze usuwa `df.dropna(subset=[\"zuzycie\"])`.",
+   "Dwie statystyki: `.agg([\"sum\", \"mean\"])`. Potem `.reset_index()`, żeby lokal znów był zwykłą kolumną, i `sort_values`."
+  ],
+  "wyjasnienie": "`reset_index()` zamienia nazwy grup z powrotem w kolumnę. Bez tego w wyniku brakowałoby kolumny lokal.",
+  "testy": [
+   {
+    "dane": "tekst = \"lokal;miesiac;zuzycie\\nM1;01;10\\nM2;01;30\\nM1;02;14\\nM2;02;\"",
+    "wywolanie": "raport(tekst)"
+   },
+   {
+    "dane": "tekst = \"lokal;miesiac;zuzycie\\nA;01;5.5\\nB;01;\\nC;01;7\\nC;02;9\"",
+    "wywolanie": "raport(tekst)"
+   }
+  ]
+ }
+]

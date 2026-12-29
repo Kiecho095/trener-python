@@ -17,6 +17,9 @@ postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa off
 | `compare.js` | Ocena odpowiedzi: porównanie wyniku (tryb 1), linia i rodzaj błędu (tryb 2) |
 | `storage.js` | Zapis postępu + eksport/import do pliku |
 | `powtorki.js` | Harmonogram powtórek (5 pudełek: 1, 3, 7, 14, 30 dni), daty w czasie lokalnym |
+| `pisanie.js` | Zakładka „Plan” (8 tygodni) i tryb „Napisz kod” |
+| `py/ocena_kodu.py` | Sprawdza napisany kod: porównuje wyniki z wzorcem na kilku zestawach danych |
+| `narzedzia/plan_i_pisanie.py` | Źródło planu i zadań → `data/plan.json`, `data/pisanie.json` |
 | `ai.js` | Ocena wyjaśnień przez OpenRouter, tekst do darmowego czatu, ustawienia (klucz, model) |
 | `data/exercises.json` | 148 ćwiczeń w 17 tematach (4 tryby), poziomy 1–3, każde w 5 wariantach (`warianty`) — razem 740 |
 | `py/warianty.py` | Wstawia wartości wariantu do ćwiczenia: `{{nazwa}}` i `{{= wyrażenie}}` liczone przez Pythona |
@@ -44,6 +47,7 @@ Potem w przeglądarce: <http://localhost:8765>. Zatrzymanie serwera: `Ctrl+C`.
 python3 tests/test_exercises.py      # treść ćwiczeń — każdy wariant (~30 s)
 ```
 Po KAŻDEJ zmianie ćwiczeń odśwież wzorce: `python3 tests/odswiez_slady.py`.
+Zadania „Napisz kod”: `python3 tests/test_pisanie.py` (wymaga numpy i pandas) oraz <http://localhost:8765/tests_pisanie.html>.
 Testy w przeglądarce: przy działającym serwerze otwórz <http://localhost:8765/tests.html>
 i poczekaj ~30 s — na górze ma się pojawić „KONIEC: zaliczone 42, oblane 0” (~1 min — sprawdza wszystkie 216 wariantów) (AI testowane na udawanym serwerze — bez kosztów).
 

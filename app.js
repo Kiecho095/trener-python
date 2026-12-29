@@ -80,6 +80,7 @@ async function start() {
   const [cw, lek] = await Promise.all([
     fetch("data/exercises.json").then((r) => r.json()),
     fetch("data/lessons.json").then((r) => r.json()),
+    wczytajPlan(),
   ]);
   stan.cwiczenia = cw;
   stan.lekcje = lek;
@@ -94,6 +95,7 @@ async function start() {
   );
 
   podepnijZdarzenia();
+  podepnijPisanie();
   pokazTematy();
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -1091,6 +1093,11 @@ function pokazStatystyki() {
       return `<div class="stat-wiersz"><span>${esc(t.nazwa)}</span><span>${dobre}/${lista.length}</span></div>`;
     }).join("")
   ).join("");
+
+  // Plan nauki: zadania napisane samodzielnie i z pomocą rozwiązania.
+  const napisane = Object.values(stan.magazyn.dane.plan.zadania);
+  $("stat-plan").innerHTML = [["⌨️ Napisane samodzielnie", "sam"], ["👀 Z pomocą rozwiązania", "z_pomoca"]].map(([opis, jak]) =>
+    `<div class="stat-wiersz"><span>${opis}</span><span>${napisane.filter((w) => w.zaliczone === jak).length}/${pis.zadania.length}</span></div>`).join("");
 
   // Powtórki: ile w każdym pudełku, ile opanowanych.
   const pw = Object.values(stan.magazyn.dane.powtorki);

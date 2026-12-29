@@ -230,3 +230,25 @@ details.haslo .tresc-hasla p { margin: 0 0 8px; }
   .pasek-przycisk { padding: 6px 10px; }
   .pasek-przycisk.ikona { padding: 6px 8px; }
 }
+
+/* Plan nauki i „Napisz kod" */
+.widoki { display: flex; gap: 6px; margin: 0 0 14px; border-bottom: 1px solid var(--ramka); }
+.widoki button { flex: 1; padding: 10px 6px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--szary); font-weight: 600; }
+.widoki button.aktywny { color: var(--tekst); border-bottom-color: var(--akcent); }
+details.tydzien { background: var(--karta); border: 1px solid var(--ramka); border-radius: 12px; margin-top: 10px; padding: 0 14px; }
+details.tydzien summary { padding: 14px 0; cursor: pointer; list-style: none; }
+details.tydzien summary::-webkit-details-marker { display: none; }
+details.tydzien summary span { display: block; }
+.plan-blok, .plan-dzien.test { border-top: 1px solid var(--ramka); padding: 10px 0; }
+.plan-dzien { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; }
+.plan-dzien input { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 1px; }
+.poboczny.pelny.plan-zadanie { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
+.plan-zadanie .poziom { flex: 0 0 auto; font-size: 12px; }
+.cel.polecenie { margin-top: 16px; border-color: var(--akcent); }
+#ekran-pisanie code { font: 0.9em var(--mono); background: var(--ramka); border-radius: 4px; padding: 1px 4px; }
+.edytor { background: var(--kod-tlo); color: var(--kod-tekst); caret-color: #fff; white-space: pre; overflow-x: auto; resize: vertical; tab-size: 4; }
+.znaki { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; }
+.znaki button { flex: 0 0 auto; min-width: 40px; height: 40px; border: 1px solid var(--ramka); border-radius: 8px; background: var(--karta); color: var(--tekst); font: 600 17px var(--mono); }
+.test-kodu { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--karta); border-left: 4px solid var(--ok); font-size: 15px; }
+.test-kodu.zle { border-left-color: var(--zle); }
+.test-kodu code { word-break: break-word; }

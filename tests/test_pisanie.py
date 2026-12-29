@@ -1,0 +1,66 @@
+"""Test zadań „Napisz kod" i planu: python3 tests/test_pisanie.py (wymaga numpy i pandas)."""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "py"))
+import numpy, pandas  # noqa: E401,F401  (muszą być wczytane przed oceną, jak w przeglądarce)
+from ocena_kodu import ocen, takie_same
+
+zadania = json.loads((ROOT / "data/pisanie.json").read_text(encoding="utf-8"))
+plan = json.loads((ROOT / "data/plan.json").read_text(encoding="utf-8"))
+problemy = []
+
+
+def sprawdz(warunek, opis):
+    if not warunek:
+        problemy.append(opis)
+
+
+for z in zadania:
+    w = ocen(z["rozwiazanie"], z)
+    sprawdz(w["zaliczone"], f"{z['id']}: wzorzec nie przechodzi: {w}")
+    sprawdz(not ocen(z["start"], z)["zaliczone"], f"{z['id']}: kod startowy przechodzi")
+    sprawdz(len(z["podpowiedzi"]) == 2, f"{z['id']}: muszą być 2 podpowiedzi")
+    # Wpisanie na sztywno wyniku pierwszego testu nie może wystarczyć.
+    ns = {}
+    exec(z["rozwiazanie"], ns)
+    exec(z["testy"][0].get("dane", ""), ns)
+    ns["STALY"] = eval(z["testy"][0]["wywolanie"], ns)
+    trafione = 0
+    for t in z["testy"]:
+        exec(t.get("dane", ""), ns)
+        trafione += takie_same(ns["STALY"], eval(t["wywolanie"], ns))
+    sprawdz(trafione < len(z["testy"]), f"{z['id']}: stały wynik by przeszedł")
+    for pole in ("start", "rozwiazanie"):
+        for linia in z[pole].splitlines():
+            sprawdz(len(linia) <= 70, f"{z['id']}: za długa linia w {pole}: {linia}")
+    # Przykład musi się uruchamiać.
+    from io import StringIO
+    stary, sys.stdout = sys.stdout, StringIO()
+    try:
+        exec(z["przyklad"], {})
+    except Exception as e:
+        problemy.append(f"{z['id']}: przykład nie działa: {e!r}")
+    finally:
+        sys.stdout = stary
+
+ids = [z["id"] for z in zadania]
+w_planie = [i for t in plan["tygodnie"] for d in t["dni"] for i in d["zadania"]]
+sprawdz(len(set(ids)) == len(ids), "powtórzone id")
+sprawdz(sorted(ids) == sorted(w_planie), "zadania w planie ≠ zadania w pliku")
+sprawdz(len(plan["tygodnie"]) == 8 and all(len(t["dni"]) == 6 for t in plan["tygodnie"]), "plan: 8 tygodni po 6 dni")
+
+# Zachowanie oceny przy typowych pomyłkach
+z1 = zadania[0]
+w = ocen("def zuzycie(stary, nowy):\n    print(nowy - stary)", z1)
+sprawdz(not w["zaliczone"] and "return" in w["testy"][0]["uwaga"], "print zamiast return")
+sprawdz(ocen("def zuzycie(a, b)\n    return 1", z1)["blad"]["typ"] == "SyntaxError", "SyntaxError")
+sprawdz(ocen("x = 1", z1)["blad"]["typ"] == "Brak funkcji", "brak funkcji")
+w = ocen("def zuzycie(a, b):\n    return a + c", z1)
+sprawdz(w["testy"][0]["blad"] == {"typ": "NameError", "komunikat": "name 'c' is not defined", "linia": 2}, f"linia błędu: {w}")
+sprawdz(not takie_same(True, 1) and takie_same(1, 1.0) and not takie_same("1", 1), "porównywanie typów")
+
+print("\n".join("✘ " + p for p in problemy) or f"✔ {len(zadania)} zadań i plan: wszystko w porządku")
+sys.exit(bool(problemy))

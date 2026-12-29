@@ -1,14 +1,16 @@
 // worker.js — działa w tle (Web Worker), żeby zawieszony kod nie zablokował strony.
-// Ładuje Pythona (Pyodide) i wykonuje trzy rodzaje zadań:
+// Ładuje Pythona (Pyodide) i wykonuje pięć rodzajów zadań:
 //   uruchom  — wykonaj kod ćwiczenia, odeślij wypisany tekst + ewentualny błąd,
 //   wypelnij — wstaw wartości wariantu do ćwiczenia (py/warianty.py),
-//   sledz    — wykonaj kod linia po linii i zapisz wartości zmiennych (py/sledzenie.py).
+//   sledz    — wykonaj kod linia po linii i zapisz wartości zmiennych (py/sledzenie.py),
+//   pakiety  — wczytaj biblioteki (numpy, pandas) dopiero, gdy są potrzebne,
+//   ocen     — sprawdź kod napisany przez użytkownika (py/ocena_kodu.py).
 
 const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
 importScripts(PYODIDE_URL + "pyodide.js");
 
 // Pliki Pythona z folderu py/ — te same, których używają testy na Macu.
-const PLIKI_PY = ["warianty.py", "sledzenie.py", "udawane_api.py"];
+const PLIKI_PY = ["warianty.py", "sledzenie.py", "udawane_api.py", "ocena_kodu.py"];
 
 // Funkcja w Pythonie, która uruchamia kod ćwiczenia w czystym środowisku
 // i przechwytuje wszystko, co wypisze print().
@@ -35,11 +37,14 @@ def _uruchom(zrodlo):
         sys.stdout = stary_stdout
     return json.dumps({"wyjscie": bufor.getvalue(), "blad": blad})
 
-import warianty, sledzenie, udawane_api
+import warianty, sledzenie, udawane_api, ocena_kodu
 sys.modules["requests"] = udawane_api  # symulowane API do ćwiczeń (bez internetu)
 
 def _wypelnij(cwiczenie_json, nr):
     return json.dumps(warianty.wypelnij_cwiczenie(json.loads(cwiczenie_json), nr), ensure_ascii=False)
+
+def _ocen(zrodlo, zadanie_json):
+    return json.dumps(ocena_kodu.ocen(zrodlo, json.loads(zadanie_json)), ensure_ascii=False)
 
 def _sledz(zrodlo, zmienne_json):
     return json.dumps(sledzenie.sledz(zrodlo, json.loads(zmienne_json)), ensure_ascii=False)
@@ -76,6 +81,13 @@ self.onmessage = async (event) => {
     if (zadanie.rodzaj === "uruchom") wynik = wywolaj(pyodide, "_uruchom", zadanie.kod);
     else if (zadanie.rodzaj === "wypelnij") wynik = { cwiczenie: wywolaj(pyodide, "_wypelnij", JSON.stringify(zadanie.cwiczenie), zadanie.nr) };
     else if (zadanie.rodzaj === "sledz") wynik = wywolaj(pyodide, "_sledz", zadanie.kod, JSON.stringify(zadanie.zmienne));
+    else if (zadanie.rodzaj === "ocen") wynik = wywolaj(pyodide, "_ocen", zadanie.kod, JSON.stringify(zadanie.zadanie));
+    else if (zadanie.rodzaj === "pakiety") {
+      await pyodide.loadPackage(zadanie.nazwy);
+      // Import od razu: pierwszy import Pandas trwa kilka sekund i nie może zjadać limitu 5 s na kod.
+      for (const nazwa of zadanie.nazwy) pyodide.runPython("import " + nazwa);
+      wynik = { ok: true };
+    }
     else throw new Error("Nieznane zadanie: " + zadanie.rodzaj);
     self.postMessage({ rodzaj: "wynik", id, wynik });
   } catch (err) {

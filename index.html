@@ -24,6 +24,10 @@
 <main>
   <!-- EKRAN: lista tematów -->
   <section id="ekran-tematy" class="ekran">
+    <div class="widoki" role="tablist">
+      <button data-widok="cwiczenia" role="tab" class="aktywny">📚 Ćwiczenia</button>
+      <button data-widok="plan" role="tab">🎯 Plan</button>
+    </div>
     <button id="kafel-powtorki" class="kafel" hidden></button>
     <p id="info-powtorki" class="opis maly" hidden></p>
     <div class="tryby" role="tablist">
@@ -40,6 +44,41 @@
       <button class="poziom-wybor" data-poziom="3" role="tab">●●● Zaaw.</button>
     </div>
     <div id="lista-tematow"></div>
+  </section>
+
+  <!-- EKRAN: plan nauki -->
+  <section id="ekran-plan" class="ekran" hidden>
+    <div class="widoki" role="tablist">
+      <button data-widok="cwiczenia" role="tab">📚 Ćwiczenia</button>
+      <button data-widok="plan" role="tab" class="aktywny">🎯 Plan</button>
+    </div>
+    <h1>Plan nauki: 8 tygodni</h1>
+    <p class="opis">Pon.–czw. po 1 h, sobota 3 h, niedziela 2 h, piątek wolny. Kod piszesz sam, AI może tylko tłumaczyć.</p>
+    <div id="plan-postep"></div>
+    <div id="plan-tygodnie"></div>
+  </section>
+
+  <!-- EKRAN: napisz kod -->
+  <section id="ekran-pisanie" class="ekran" hidden>
+    <button id="pis-wroc" class="tekstowy wroc">← Plan</button>
+    <div class="cw-naglowek"><span id="pis-licznik" class="nadtytul"></span><span id="pis-poziom" class="poziom"></span></div>
+    <h1 id="pis-tytul"></h1>
+    <p id="pis-wstep"></p>
+    <p class="etykieta">Przykład</p>
+    <pre id="pis-przyklad" class="kod-prosty"></pre>
+    <div class="cel polecenie"><b>Zadanie:</b> <span id="pis-polecenie"></span></div>
+    <label for="pis-kod" class="etykieta">Twój kod</label>
+    <textarea id="pis-kod" class="edytor" rows="8" wrap="off" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+    <div id="pis-znaki" class="znaki"></div>
+    <p id="pis-stan" class="opis maly"></p>
+    <button id="pis-uruchom" class="glowny">▶️ Uruchom i sprawdź</button>
+    <div id="pis-wynik" aria-live="polite"></div>
+    <div class="rzad">
+      <button id="pis-podpowiedz" class="poboczny"></button>
+      <button id="pis-rozwiazanie" class="poboczny" hidden>👀 Pokaż rozwiązanie</button>
+      <button id="pis-od-nowa" class="poboczny">↺ Od nowa</button>
+    </div>
+    <div id="pis-podpowiedzi"></div>
   </section>
 
   <!-- EKRAN: ściągawka do tematu -->
@@ -139,6 +178,8 @@
   <section id="ekran-statystyki" class="ekran" hidden>
     <h1>Twój postęp</h1>
     <div id="stat-tematy"></div>
+    <h2>Plan nauki</h2>
+    <div id="stat-plan"></div>
     <h2>Powtórki</h2>
     <div id="stat-powtorki"></div>
     <h2>Najczęściej mylone</h2>
@@ -201,6 +242,7 @@
 <script src="storage.js"></script>
 <script src="runner.js"></script>
 <script src="ai.js"></script>
+<script src="pisanie.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

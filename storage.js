@@ -10,7 +10,7 @@ class Magazyn {
   }
 
   pusteDane() {
-    return { wersja: WERSJA_DANYCH, wyniki: [], widziane_sciagawki: [], tryb: "przewidz", poziom: 0, powtorki: {} };
+    return { wersja: WERSJA_DANYCH, wyniki: [], widziane_sciagawki: [], tryb: "przewidz", poziom: 0, powtorki: {}, plan: { odhaczone: [], zadania: {} } };
   }
 
   wczytaj() {
@@ -39,6 +39,11 @@ class Magazyn {
       poziom: [0, 1, 2, 3].includes(obj.poziom) ? obj.poziom : 0, // 0 = wszystkie poziomy
       // Dane sprzed etapu 4 nie mają powtórek — budujemy je z historii wyników.
       powtorki: obj.powtorki && typeof obj.powtorki === "object" ? obj.powtorki : powtorkiZHistorii(obj.wyniki, dzisiaj()),
+      // Plan nauki: odhaczone dni i zadania „Napisz kod" ({ id: { kod, proby, zaliczone } }).
+      plan: {
+        odhaczone: obj.plan && Array.isArray(obj.plan.odhaczone) ? obj.plan.odhaczone : [],
+        zadania: obj.plan && obj.plan.zadania && typeof obj.plan.zadania === "object" ? obj.plan.zadania : {},
+      },
     };
   }
 
