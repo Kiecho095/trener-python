@@ -3338,5 +3338,385 @@
  "blad-skr-03#4#poprawiony": [
   "B3 OK: 9\nC3 duże zużycie: 18\n",
   null
+ ],
+ "zag-01#0": [
+  "Anna\nM4\n",
+  null
+ ],
+ "zag-01#1": [
+  "Jan\nM7\n",
+  null
+ ],
+ "zag-01#2": [
+  "Ola\nA2\n",
+  null
+ ],
+ "zag-01#3": [
+  "Ewa\nB1\n",
+  null
+ ],
+ "zag-01#4": [
+  "Adam\nC9\n",
+  null
+ ],
+ "zag-02#0": [
+  "{'dzien': 120, 'noc': 85}\n85\n",
+  null
+ ],
+ "zag-02#1": [
+  "{'dzien': 300, 'noc': 150}\n150\n",
+  null
+ ],
+ "zag-02#2": [
+  "{'dzien': 47, 'noc': 12}\n12\n",
+  null
+ ],
+ "zag-02#3": [
+  "{'dzien': 9, 'noc': 4}\n4\n",
+  null
+ ],
+ "zag-02#4": [
+  "{'dzien': 610, 'noc': 433}\n433\n",
+  null
+ ],
+ "zag-03#0": [
+  "M4\n",
+  "KeyError"
+ ],
+ "zag-03#1": [
+  "M7\n",
+  "KeyError"
+ ],
+ "zag-03#2": [
+  "A2\n",
+  "KeyError"
+ ],
+ "zag-03#3": [
+  "B1\n",
+  "KeyError"
+ ],
+ "zag-03#4": [
+  "C9\n",
+  "KeyError"
+ ],
+ "zag-04#0": [
+  "M2\n120\n",
+  null
+ ],
+ "zag-04#1": [
+  "A2\n55\n",
+  null
+ ],
+ "zag-04#2": [
+  "B5\n300\n",
+  null
+ ],
+ "zag-04#3": [
+  "C2\n8\n",
+  null
+ ],
+ "zag-04#4": [
+  "D4\n41\n",
+  null
+ ],
+ "blad-zag-01#0": [
+  "F1\n",
+  "KeyError"
+ ],
+ "blad-zag-01#0#poprawiony": [
+  "F1\nTychy\n",
+  null
+ ],
+ "blad-zag-01#1": [
+  "F2\n",
+  "KeyError"
+ ],
+ "blad-zag-01#1#poprawiony": [
+  "F2\nBytom\n",
+  null
+ ],
+ "blad-zag-01#2": [
+  "F7\n",
+  "KeyError"
+ ],
+ "blad-zag-01#2#poprawiony": [
+  "F7\nZabrze\n",
+  null
+ ],
+ "blad-zag-01#3": [
+  "F9\n",
+  "KeyError"
+ ],
+ "blad-zag-01#3#poprawiony": [
+  "F9\nGliwice\n",
+  null
+ ],
+ "blad-zag-01#4": [
+  "F12\n",
+  "KeyError"
+ ],
+ "blad-zag-01#4#poprawiony": [
+  "F12\nKatowice\n",
+  null
+ ],
+ "blad-zag-02#0": [
+  "",
+  "TypeError"
+ ],
+ "blad-zag-02#0#poprawiony": [
+  "218\n",
+  null
+ ],
+ "blad-zag-02#1": [
+  "",
+  "TypeError"
+ ],
+ "blad-zag-02#1#poprawiony": [
+  "120\n",
+  null
+ ],
+ "blad-zag-02#2": [
+  "",
+  "TypeError"
+ ],
+ "blad-zag-02#2#poprawiony": [
+  "515\n",
+  null
+ ],
+ "blad-zag-02#3": [
+  "",
+  "TypeError"
+ ],
+ "blad-zag-02#3#poprawiony": [
+  "23\n",
+  null
+ ],
+ "blad-zag-02#4": [
+  "",
+  "TypeError"
+ ],
+ "blad-zag-02#4#poprawiony": [
+  "105\n",
+  null
+ ],
+ "wyj-zag-01#0": [
+  "M2\n",
+  null
+ ],
+ "wyj-zag-01#1": [
+  "A4\n",
+  null
+ ],
+ "wyj-zag-01#2": [
+  "B2\n",
+  null
+ ],
+ "wyj-zag-01#3": [
+  "C6\n",
+  null
+ ],
+ "wyj-zag-01#4": [
+  "D8\n",
+  null
+ ],
+ "pul-01#0": [
+  "53\n8\n",
+  null
+ ],
+ "pul-01#1": [
+  "1020\n30\n",
+  null
+ ],
+ "pul-01#2": [
+  "77\n14\n",
+  null
+ ],
+ "pul-01#3": [
+  "124\n16\n",
+  null
+ ],
+ "pul-01#4": [
+  "1001\n101\n",
+  null
+ ],
+ "pul-02#0": [
+  "20\n3\n",
+  null
+ ],
+ "pul-02#1": [
+  "8\n3\n",
+  null
+ ],
+ "pul-02#2": [
+  "98\n3\n",
+  null
+ ],
+ "pul-02#3": [
+  "2\n3\n",
+  null
+ ],
+ "pul-02#4": [
+  "60\n3\n",
+  null
+ ],
+ "pul-03#0": [
+  "1\n2\n3\nkoniec\n",
+  null
+ ],
+ "pul-03#1": [
+  "1\n2\nkoniec\n",
+  null
+ ],
+ "pul-03#2": [
+  "1\n2\n3\n4\nkoniec\n",
+  null
+ ],
+ "pul-03#3": [
+  "1\n2\n3\n4\n5\nkoniec\n",
+  null
+ ],
+ "pul-03#4": [
+  "1\nkoniec\n",
+  null
+ ],
+ "pul-04#0": [
+  "30\n",
+  null
+ ],
+ "pul-04#1": [
+  "20\n",
+  null
+ ],
+ "pul-04#2": [
+  "14\n",
+  null
+ ],
+ "pul-04#3": [
+  "60\n",
+  null
+ ],
+ "pul-04#4": [
+  "200\n",
+  null
+ ],
+ "blad-pul-01#0": [
+  "None\n",
+  null
+ ],
+ "blad-pul-01#0#poprawiony": [
+  "[10, 20, 30]\n",
+  null
+ ],
+ "blad-pul-01#1": [
+  "None\n",
+  null
+ ],
+ "blad-pul-01#1#poprawiony": [
+  "[1, 5, 9]\n",
+  null
+ ],
+ "blad-pul-01#2": [
+  "None\n",
+  null
+ ],
+ "blad-pul-01#2#poprawiony": [
+  "[80, 120, 250]\n",
+  null
+ ],
+ "blad-pul-01#3": [
+  "None\n",
+  null
+ ],
+ "blad-pul-01#3#poprawiony": [
+  "[3, 4, 7]\n",
+  null
+ ],
+ "blad-pul-01#4": [
+  "None\n",
+  null
+ ],
+ "blad-pul-01#4#poprawiony": [
+  "[11, 55, 99]\n",
+  null
+ ],
+ "pul-05#0": [
+  "10\nNone\n",
+  null
+ ],
+ "pul-05#1": [
+  "16\nNone\n",
+  null
+ ],
+ "pul-05#2": [
+  "24\nNone\n",
+  null
+ ],
+ "pul-05#3": [
+  "6\nNone\n",
+  null
+ ],
+ "pul-05#4": [
+  "100\nNone\n",
+  null
+ ],
+ "pul-06#0": [
+  "tak\n",
+  null
+ ],
+ "pul-06#1": [
+  "tak\n",
+  null
+ ],
+ "pul-06#2": [
+  "tak\n",
+  null
+ ],
+ "pul-06#3": [
+  "tak\n",
+  null
+ ],
+ "pul-06#4": [
+  "tak\n",
+  null
+ ],
+ "blad-pul-02#0": [
+  "licznik\n",
+  null
+ ],
+ "blad-pul-02#0#poprawiony": [
+  "ryczałt\n",
+  null
+ ],
+ "blad-pul-02#1": [
+  "licznik\n",
+  null
+ ],
+ "blad-pul-02#1#poprawiony": [
+  "ryczałt\n",
+  null
+ ],
+ "blad-pul-02#2": [
+  "licznik\n",
+  null
+ ],
+ "blad-pul-02#2#poprawiony": [
+  "ryczałt\n",
+  null
+ ],
+ "blad-pul-02#3": [
+  "licznik\n",
+  null
+ ],
+ "blad-pul-02#3#poprawiony": [
+  "ryczałt\n",
+  null
+ ],
+ "blad-pul-02#4": [
+  "licznik\n",
+  null
+ ],
+ "blad-pul-02#4#poprawiony": [
+  "ryczałt\n",
+  null
  ]
 }

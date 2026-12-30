@@ -2,7 +2,7 @@
 // Pliki aplikacji: najpierw sieć (żeby dostawać poprawki), gdy brak sieci — kopia z pamięci.
 // Pliki Pythona (Pyodide z CDN): najpierw pamięć — są duże i się nie zmieniają.
 
-const WERSJA = "trener-v16";
+const WERSJA = "trener-v17";
 // Osobna pamięć na Pythona i biblioteki: zostaje po aktualizacji aplikacji, żeby nie pobierać ich od nowa.
 // Przy zmianie wersji Pyodide w worker.js zmień też tę nazwę.
 const PAMIEC_PYTHONA = "pyodide-v0.29.3";

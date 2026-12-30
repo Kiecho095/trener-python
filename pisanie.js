@@ -118,6 +118,7 @@ function zKodem(tekst) {
 function odswiezPomoc() {
   $("pis-podpowiedz").hidden = pis.pokazane >= pis.z.podpowiedzi.length;
   $("pis-podpowiedz").textContent = `💡 Podpowiedź ${pis.pokazane + 1}`;
+  $("pis-sciagawka").hidden = !pis.z.sciagawka;
   $("pis-rozwiazanie").hidden = pis.proby < 2 && !zaliczone(pis.z.id);
 }
 
@@ -283,6 +284,8 @@ function podepnijPisanie() {
     pis.pokazane++;
     odswiezPomoc();
   });
+  $("pis-sciagawka").addEventListener("click", () =>
+    pokazSciagawke(tematLekcji(pis.z.sciagawka), () => pokazEkran("pisanie"), "Wróć do zadania"));
   $("pis-rozwiazanie").addEventListener("click", pokazRozwiazanie);
   $("pis-od-nowa").addEventListener("click", () => {
     if (!confirm("Wyczyścić swój kod i zacząć to zadanie od początku?")) return;

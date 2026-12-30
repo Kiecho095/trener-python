@@ -7144,5 +7144,768 @@
         "k3": "15"
       }
     ]
+  },
+  {
+    "id": "zag-01",
+    "typ": "przewidz",
+    "temat": "zagniezdzone",
+    "poziom": 1,
+    "tytul": "Dwie szuflady",
+    "kod": "lokal = {\"nr\": \"{{nr}}\", \"najemca\": {\"imie\": \"{{im}}\"}}\nprint(lokal[\"najemca\"][\"imie\"])\nprint(lokal[\"nr\"])",
+    "podpowiedzi": [
+      "Ile nawiasów [ ], tyle otwartych szuflad.",
+      "W linii 2 na końcu drogi zostaje {{im}}."
+    ],
+    "linie": {
+      "1": "Szafa z dwiema szufladami: „nr” (tekst) i „najemca” (kolejny [[slownik|słownik]]).",
+      "2": "Otwiera szufladę „najemca”, a w niej „imie”.",
+      "3": "Otwiera jedną szufladę: „nr”."
+    },
+    "wyjasnienie": "Linia 2: najpierw `najemca`, potem `imie` → {{im}}. Linia 3: `nr` leży od razu w głównym słowniku → {{nr}}.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "nr": "M4",
+        "im": "Anna"
+      },
+      {
+        "nr": "M7",
+        "im": "Jan"
+      },
+      {
+        "nr": "A2",
+        "im": "Ola"
+      },
+      {
+        "nr": "B1",
+        "im": "Ewa"
+      },
+      {
+        "nr": "C9",
+        "im": "Adam"
+      }
+    ]
+  },
+  {
+    "id": "zag-02",
+    "typ": "przewidz",
+    "temat": "zagniezdzone",
+    "poziom": 1,
+    "tytul": "Stop w połowie drogi",
+    "kod": "licznik = {\"stan\": {\"dzien\": {{d}}, \"noc\": {{n}}}}\nprint(licznik[\"stan\"])\nprint(licznik[\"stan\"][\"noc\"])",
+    "podpowiedzi": [
+      "W linii 2 zatrzymujesz się po pierwszej szufladzie. Co w niej leży?",
+      "Linia 2 wypisze cały wewnętrzny słownik, z klamrami. Nazwy pokaże w pojedynczych cudzysłowach."
+    ],
+    "linie": {
+      "1": "W szufladzie „stan” leży kolejny [[slownik|słownik]] z dwiema wartościami.",
+      "2": "Otwiera tylko szufladę „stan” i pokazuje całą jej zawartość.",
+      "3": "Idzie krok dalej i wyjmuje „noc”."
+    },
+    "wyjasnienie": "Po `licznik[\"stan\"]` masz w ręku słownik {{= {'dzien': d, 'noc': n} }}. Dopiero drugi nawias wyjmuje z niego {{n}}.",
+    "pulapka": "print pokazuje to, co zostało na końcu drogi. Gdy zatrzymasz się wcześniej, zobaczysz całą zawartość szuflady.",
+    "warianty": [
+      {
+        "d": "120",
+        "n": "85"
+      },
+      {
+        "d": "300",
+        "n": "150"
+      },
+      {
+        "d": "47",
+        "n": "12"
+      },
+      {
+        "d": "9",
+        "n": "4"
+      },
+      {
+        "d": "610",
+        "n": "433"
+      }
+    ]
+  },
+  {
+    "id": "sl-zag-01",
+    "typ": "sledz",
+    "temat": "zagniezdzone",
+    "poziom": 1,
+    "tytul": "Droga krok po kroku",
+    "kod": "odp = {\"dane\": {\"termin\": {{t}}}}\nsrodek = odp[\"dane\"]\ntermin = srodek[\"termin\"]",
+    "podpowiedzi": [
+      "Co leży w szufladzie „dane”? Wpisz to z klamrami.",
+      "srodek to słownik, a termin to już zwykła liczba."
+    ],
+    "linie": {
+      "1": "[[slownik|Słownik]] w słowniku.",
+      "2": "Wyjmuje zawartość szuflady „dane” i nazywa ją srodek.",
+      "3": "Z tego, co wyjęto, bierze „termin”."
+    },
+    "wyjasnienie": "`srodek` to {{= {'termin': t} }}, a `termin` to {{t}}. Zapis `odp[\"dane\"][\"termin\"]` robi te same dwa kroki w jednej linii.",
+    "pulapka": null,
+    "sledz": [
+      "srodek",
+      "termin"
+    ],
+    "warianty": [
+      {
+        "t": "14"
+      },
+      {
+        "t": "30"
+      },
+      {
+        "t": "7"
+      },
+      {
+        "t": "21"
+      },
+      {
+        "t": "60"
+      }
+    ]
+  },
+  {
+    "id": "zag-03",
+    "typ": "przewidz",
+    "temat": "zagniezdzone",
+    "poziom": 2,
+    "tytul": "Nie ten poziom",
+    "kod": "lokal = {\"nr\": \"{{nr}}\", \"najemca\": {\"imie\": \"{{im}}\"}}\nprint(lokal[\"nr\"])\nprint(lokal[\"imie\"])",
+    "podpowiedzi": [
+      "Jakie nazwy są bezpośrednio w `lokal`? Wypisz je.",
+      "`imie` leży dopiero w środku `najemca`. Co robi Python, gdy nie znajdzie [[klucz|klucza]]?"
+    ],
+    "linie": {
+      "1": "Szafa z szufladami „nr” i „najemca”.",
+      "2": "Otwiera szufladę „nr”.",
+      "3": "Szuka szuflady „imie” w głównym słowniku."
+    },
+    "wyjasnienie": "Linia 2 wypisuje {{nr}}. W linii 3 Python szuka tylko wśród `nr` i `najemca`, więc rzuca KeyError. Dobra droga: `lokal[\"najemca\"][\"imie\"]`.",
+    "pulapka": "Python nie przeszukuje wewnętrznych słowników za Ciebie.",
+    "warianty": [
+      {
+        "nr": "M4",
+        "im": "Anna"
+      },
+      {
+        "nr": "M7",
+        "im": "Jan"
+      },
+      {
+        "nr": "A2",
+        "im": "Ola"
+      },
+      {
+        "nr": "B1",
+        "im": "Ewa"
+      },
+      {
+        "nr": "C9",
+        "im": "Adam"
+      }
+    ]
+  },
+  {
+    "id": "zag-04",
+    "typ": "przewidz",
+    "temat": "zagniezdzone",
+    "poziom": 2,
+    "tytul": "Który lokal, która szuflada",
+    "kod": "lokale = [\n    {\"nr\": \"{{a}}\", \"stan\": {{sa}}},\n    {\"nr\": \"{{b}}\", \"stan\": {{sb}}},\n]\nprint(lokale[1][\"nr\"])\nprint(lokale[0][\"stan\"])",
+    "podpowiedzi": [
+      "Lista liczy od 0, więc [1] to drugi lokal.",
+      "Najpierw numer wybiera lokal, potem nazwa wybiera szufladę."
+    ],
+    "linie": {
+      "1": "Początek [[lista|listy]].",
+      "2": "Element numer 0: słownik.",
+      "3": "Element numer 1: słownik.",
+      "4": "Koniec listy.",
+      "5": "Bierze element numer 1, a z niego „nr”.",
+      "6": "Bierze element numer 0, a z niego „stan”."
+    },
+    "wyjasnienie": "`lokale[1]` to drugi lokal, więc linia 5 daje {{b}}. `lokale[0]` to pierwszy, więc linia 6 daje {{sa}}.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "a": "M1",
+        "sa": "120",
+        "b": "M2",
+        "sb": "98"
+      },
+      {
+        "a": "A1",
+        "sa": "55",
+        "b": "A2",
+        "sb": "70"
+      },
+      {
+        "a": "B4",
+        "sa": "300",
+        "b": "B5",
+        "sb": "210"
+      },
+      {
+        "a": "C1",
+        "sa": "8",
+        "b": "C2",
+        "sb": "15"
+      },
+      {
+        "a": "D3",
+        "sa": "41",
+        "b": "D4",
+        "sb": "39"
+      }
+    ]
+  },
+  {
+    "id": "blad-zag-01",
+    "typ": "znajdz_blad",
+    "temat": "zagniezdzone",
+    "poziom": 2,
+    "tytul": "Pominięta szuflada",
+    "kod": "klient = {\"adres\": {\"miasto\": \"{{m}}\"}}\nfaktura = {\"nr\": \"{{nr}}\", \"klient\": klient}\nprint(faktura[\"nr\"])\nprint(faktura[\"klient\"][\"miasto\"])",
+    "podpowiedzi": [
+      "Uruchom kod i przeczytaj błąd. Której nazwy Python nie znalazł?",
+      "Cofaj się od miasta: miasto ← ? ← klient."
+    ],
+    "linie": {
+      "1": "Słownik klienta: w „adres” leży kolejny słownik.",
+      "2": "Faktura: „nr” i „klient”.",
+      "3": "Wypisuje numer faktury.",
+      "4": "Otwiera „klient” i szuka w nim „miasto”."
+    },
+    "wyjasnienie": "W `klient` jest tylko `adres`, a `miasto` leży dopiero w nim. Trzeba otworzyć trzy szuflady: klient, adres, miasto.",
+    "pulapka": null,
+    "cel": "Wypisać numer faktury i miasto klienta.",
+    "linia_bledu": 4,
+    "poprawka": "print(faktura[\"klient\"][\"adres\"][\"miasto\"])",
+    "rodzaj": "klucz",
+    "warianty": [
+      {
+        "nr": "F1",
+        "m": "Tychy"
+      },
+      {
+        "nr": "F2",
+        "m": "Bytom"
+      },
+      {
+        "nr": "F7",
+        "m": "Zabrze"
+      },
+      {
+        "nr": "F9",
+        "m": "Gliwice"
+      },
+      {
+        "nr": "F12",
+        "m": "Katowice"
+      }
+    ]
+  },
+  {
+    "id": "blad-zag-02",
+    "typ": "znajdz_blad",
+    "temat": "zagniezdzone",
+    "poziom": 3,
+    "tytul": "Cała lista czy jeden lokal",
+    "kod": "lokale = [\n    {\"nr\": \"M1\", \"stan\": {{a}}},\n    {\"nr\": \"M2\", \"stan\": {{b}}},\n]\nsuma = 0\nfor lokal in lokale:\n    suma = suma + lokale[\"stan\"]\nprint(suma)",
+    "podpowiedzi": [
+      "Błąd mówi, że lista chce numeru, a dostała tekst. Gdzie sięgasz do listy jak do słownika?",
+      "Porównaj dwie podobne nazwy: `lokale` i `lokal`."
+    ],
+    "linie": {
+      "1": "Początek [[lista|listy]].",
+      "2": "Pierwszy lokal.",
+      "3": "Drugi lokal.",
+      "4": "Koniec listy.",
+      "5": "Suma zaczyna od zera.",
+      "6": "Pętla: w każdym obrocie `lokal` to jeden słownik.",
+      "7": "Dodaje „stan” do sumy.",
+      "8": "Wypisuje sumę."
+    },
+    "wyjasnienie": "`lokale` to cała lista, więc nie ma szuflady „stan”. Pojedynczy słownik to `lokal`. Po poprawce suma to {{= a + b}}.",
+    "pulapka": null,
+    "cel": "Zsumować stany wszystkich lokali.",
+    "linia_bledu": 7,
+    "poprawka": "    suma = suma + lokal[\"stan\"]",
+    "rodzaj": "zmienna",
+    "warianty": [
+      {
+        "a": "120",
+        "b": "98"
+      },
+      {
+        "a": "50",
+        "b": "70"
+      },
+      {
+        "a": "310",
+        "b": "205"
+      },
+      {
+        "a": "8",
+        "b": "15"
+      },
+      {
+        "a": "44",
+        "b": "61"
+      }
+    ]
+  },
+  {
+    "id": "wyj-zag-01",
+    "typ": "wyjasnij",
+    "temat": "zagniezdzone",
+    "poziom": 3,
+    "tytul": "Kto zalega",
+    "kod": "lokale = [\n    {\"nr\": \"{{a}}\", \"najemca\": {\"dlug\": 0}},\n    {\"nr\": \"{{b}}\", \"najemca\": {\"dlug\": {{d}}}},\n]\nfor lokal in lokale:\n    if lokal[\"najemca\"][\"dlug\"] > 0:\n        print(lokal[\"nr\"])",
+    "podpowiedzi": [
+      "Co sprawdza warunek w linii 6?",
+      "Wypisywany jest numer lokalu, a nie kwota."
+    ],
+    "linie": {
+      "1": "Początek [[lista|listy]] lokali.",
+      "2": "Lokal bez długu.",
+      "3": "Lokal z długiem {{d}}.",
+      "4": "Koniec listy.",
+      "5": "Przechodzi po lokalach.",
+      "6": "Otwiera „najemca”, potem „dlug” i sprawdza, czy jest większy od zera.",
+      "7": "Wypisuje numer lokalu."
+    },
+    "wyjasnienie": "Przechodzi po wszystkich lokalach i wypisuje numery tych, których najemca ma dług większy od zera. Tutaj: {{b}}.",
+    "pulapka": null,
+    "punkty": [
+      "przechodzi po wszystkich lokalach",
+      "sprawdza, czy najemca ma dług większy od zera",
+      "wypisuje numery lokali z długiem"
+    ],
+    "warianty": [
+      {
+        "a": "M1",
+        "b": "M2",
+        "d": "250"
+      },
+      {
+        "a": "A3",
+        "b": "A4",
+        "d": "90"
+      },
+      {
+        "a": "B1",
+        "b": "B2",
+        "d": "1200"
+      },
+      {
+        "a": "C5",
+        "b": "C6",
+        "d": "15"
+      },
+      {
+        "a": "D7",
+        "b": "D8",
+        "d": "430"
+      }
+    ]
+  },
+  {
+    "id": "pul-01",
+    "typ": "przewidz",
+    "temat": "pulapki",
+    "poziom": 1,
+    "tytul": "Plus na tekstach",
+    "kod": "a = \"{{a}}\"\nb = \"{{b}}\"\nprint(a + b)\nprint(int(a) + int(b))",
+    "podpowiedzi": [
+      "Cudzysłów w linii 1 i 2 decyduje o wszystkim.",
+      "Linia 3 skleja: {{a}} i {{b}} obok siebie."
+    ],
+    "linie": {
+      "1": "Tekst, bo jest w cudzysłowie.",
+      "2": "Też tekst.",
+      "3": "Plus na dwóch tekstach skleja je.",
+      "4": "Najpierw zamienia teksty na liczby, potem dodaje."
+    },
+    "wyjasnienie": "Linia 3 skleja teksty: {{a}}{{b}}. Linia 4 dodaje liczby: {{= a + b}}.",
+    "pulapka": "Dane z plików, formularzy i arkuszy często są tekstem, nawet gdy wyglądają jak liczby.",
+    "warianty": [
+      {
+        "a": "5",
+        "b": "3"
+      },
+      {
+        "a": "10",
+        "b": "20"
+      },
+      {
+        "a": "7",
+        "b": "7"
+      },
+      {
+        "a": "12",
+        "b": "4"
+      },
+      {
+        "a": "100",
+        "b": "1"
+      }
+    ]
+  },
+  {
+    "id": "pul-02",
+    "typ": "przewidz",
+    "temat": "pulapki",
+    "poziom": 1,
+    "tytul": "Drugi czy pierwszy",
+    "kod": "odczyty = [{{a}}, {{b}}, {{c}}]\nprint(odczyty[1])\nprint(len(odczyty))",
+    "podpowiedzi": [
+      "Numeracja zaczyna się od 0.",
+      "Numer 0 to {{a}}, numer 1 to {{b}}."
+    ],
+    "linie": {
+      "1": "[[lista|Lista]] trzech liczb.",
+      "2": "Element o numerze 1.",
+      "3": "[[len]] liczy, ile jest elementów."
+    },
+    "wyjasnienie": "Numery to 0, 1, 2, więc `[1]` to drugi element: {{b}}. Elementów jest 3, ale ostatni ma numer 2.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "a": "10",
+        "b": "20",
+        "c": "30"
+      },
+      {
+        "a": "5",
+        "b": "8",
+        "c": "13"
+      },
+      {
+        "a": "120",
+        "b": "98",
+        "c": "77"
+      },
+      {
+        "a": "4",
+        "b": "2",
+        "c": "9"
+      },
+      {
+        "a": "61",
+        "b": "60",
+        "c": "59"
+      }
+    ]
+  },
+  {
+    "id": "sl-pul-01",
+    "typ": "sledz",
+    "temat": "pulapki",
+    "poziom": 1,
+    "tytul": "Nieudana zamiana",
+    "kod": "a = {{a}}\nb = {{b}}\na = b\nb = a",
+    "podpowiedzi": [
+      "Po linii 3 obie zmienne mają to samo.",
+      "Linia 4 niczego już nie zmienia, więc nie ma dla niej kroku."
+    ],
+    "linie": {
+      "1": "a pamięta {{a}}.",
+      "2": "b pamięta {{b}}.",
+      "3": "a dostaje wartość b. Stara wartość a przepada.",
+      "4": "b dostaje wartość a, czyli to, co już miało."
+    },
+    "wyjasnienie": "Po linii 3 a = {{b}} i liczby {{a}} już nigdzie nie ma. Zamiana wymaga trzeciej zmiennej albo zapisu `a, b = b, a`.",
+    "pulapka": null,
+    "sledz": [
+      "a",
+      "b"
+    ],
+    "warianty": [
+      {
+        "a": "1",
+        "b": "2"
+      },
+      {
+        "a": "10",
+        "b": "50"
+      },
+      {
+        "a": "7",
+        "b": "3"
+      },
+      {
+        "a": "120",
+        "b": "98"
+      },
+      {
+        "a": "4",
+        "b": "9"
+      }
+    ]
+  },
+  {
+    "id": "pul-03",
+    "typ": "przewidz",
+    "temat": "pulapki",
+    "poziom": 2,
+    "tytul": "Gdzie kończy się range",
+    "kod": "for i in range(1, {{n}}):\n    print(i)\nprint(\"koniec\")",
+    "podpowiedzi": [
+      "Ostatnia liczba w range nie jest brana.",
+      "Ostatnią liczbą będzie {{= n - 1}}."
+    ],
+    "linie": {
+      "1": "[[range]](1, {{n}}) daje liczby od 1, ale BEZ {{n}}.",
+      "2": "Wypisuje bieżącą liczbę.",
+      "3": "Bez wcięcia, więc wykona się raz, po pętli."
+    },
+    "wyjasnienie": "range kończy się przed {{n}}, więc ostatnia liczba to {{= n - 1}}. Potem raz pojawia się „koniec”.",
+    "pulapka": null,
+    "warianty": [
+      {
+        "n": "4"
+      },
+      {
+        "n": "3"
+      },
+      {
+        "n": "5"
+      },
+      {
+        "n": "6"
+      },
+      {
+        "n": "2"
+      }
+    ]
+  },
+  {
+    "id": "pul-04",
+    "typ": "przewidz",
+    "temat": "pulapki",
+    "poziom": 2,
+    "tytul": "Zmienna nie patrzy wstecz",
+    "kod": "cena = {{a}}\nkoszt = cena * {{s}}\ncena = {{b}}\nprint(koszt)",
+    "podpowiedzi": [
+      "Kiedy dokładnie Python liczy koszt?",
+      "W chwili liczenia cena wynosiła {{a}}."
+    ],
+    "linie": {
+      "1": "cena to {{a}}.",
+      "2": "Liczy koszt TERAZ i zapamiętuje sam wynik.",
+      "3": "Zmienia cenę, ale koszt jest już policzony.",
+      "4": "Wypisuje koszt."
+    },
+    "wyjasnienie": "Koszt policzono, gdy cena wynosiła {{a}}: {{a}} × {{s}} = {{= a * s}}. Python to nie Excel, wynik nie przelicza się sam.",
+    "pulapka": "W Excelu komórka przeliczyłaby się sama. W Pythonie trzeba policzyć ją jeszcze raz.",
+    "warianty": [
+      {
+        "a": "10",
+        "s": "3",
+        "b": "20"
+      },
+      {
+        "a": "5",
+        "s": "4",
+        "b": "50"
+      },
+      {
+        "a": "7",
+        "s": "2",
+        "b": "1"
+      },
+      {
+        "a": "12",
+        "s": "5",
+        "b": "15"
+      },
+      {
+        "a": "100",
+        "s": "2",
+        "b": "80"
+      }
+    ]
+  },
+  {
+    "id": "blad-pul-01",
+    "typ": "znajdz_blad",
+    "temat": "pulapki",
+    "poziom": 2,
+    "tytul": "Zniknięta lista",
+    "kod": "kwoty = [{{a}}, {{b}}, {{c}}]\nkwoty = kwoty.sort()\nprint(kwoty)",
+    "podpowiedzi": [
+      "Uruchom kod. Co się stało z listą?",
+      "`sort()` zmienia listę na miejscu i oddaje None."
+    ],
+    "linie": {
+      "1": "[[lista|Lista]] kwot.",
+      "2": "sort układa listę rosnąco, a wynik działania trafia do kwoty.",
+      "3": "Wypisuje kwoty."
+    },
+    "wyjasnienie": "`kwoty.sort()` układa listę, ale oddaje None, a `kwoty = ...` nadpisuje nim listę. Wystarczy samo `kwoty.sort()`. Wynik: {{= sorted([a, b, c])}}.",
+    "pulapka": null,
+    "cel": "Wypisać kwoty od najmniejszej.",
+    "linia_bledu": 2,
+    "poprawka": "kwoty.sort()",
+    "rodzaj": "zmienna",
+    "warianty": [
+      {
+        "a": "30",
+        "b": "10",
+        "c": "20"
+      },
+      {
+        "a": "5",
+        "b": "9",
+        "c": "1"
+      },
+      {
+        "a": "250",
+        "b": "80",
+        "c": "120"
+      },
+      {
+        "a": "7",
+        "b": "3",
+        "c": "4"
+      },
+      {
+        "a": "99",
+        "b": "11",
+        "c": "55"
+      }
+    ]
+  },
+  {
+    "id": "pul-05",
+    "typ": "przewidz",
+    "temat": "pulapki",
+    "poziom": 3,
+    "tytul": "Pokazać to nie oddać",
+    "kod": "def podwoj(x):\n    print(x * 2)\n\nwynik = podwoj({{x}})\nprint(wynik)",
+    "podpowiedzi": [
+      "Czy w funkcji jest [[return]]?",
+      "Funkcja bez return oddaje None."
+    ],
+    "linie": {
+      "1": "Funkcja z jedną daną.",
+      "2": "Tylko pokazuje wynik na ekranie.",
+      "3": "Pusta linia.",
+      "4": "Uruchamia funkcję i zapamiętuje to, co ODDAŁA.",
+      "5": "Wypisuje zapamiętaną wartość."
+    },
+    "wyjasnienie": "Linia 4 uruchamia funkcję, więc na ekranie pojawia się {{= x * 2}}. Funkcja niczego nie oddała, więc `wynik` to None i to wypisuje linia 5.",
+    "pulapka": "None na ekranie to zwykle znak, że zabrakło return.",
+    "warianty": [
+      {
+        "x": "5"
+      },
+      {
+        "x": "8"
+      },
+      {
+        "x": "12"
+      },
+      {
+        "x": "3"
+      },
+      {
+        "x": "50"
+      }
+    ]
+  },
+  {
+    "id": "pul-06",
+    "typ": "przewidz",
+    "temat": "pulapki",
+    "poziom": 3,
+    "tytul": "Czy to prawda?",
+    "kod": "odpowiedz = \"{{t}}\"\nif odpowiedz:\n    print(\"tak\")\nelse:\n    print(\"nie\")",
+    "podpowiedzi": [
+      "Python nie czyta treści, sprawdza tylko, czy tekst jest pusty.",
+      "Fałszywy jest tylko pusty tekst: \"\"."
+    ],
+    "linie": {
+      "1": "Tekst w cudzysłowie.",
+      "2": "Sprawdza, czy tekst jest niepusty. Nie patrzy na jego znaczenie.",
+      "3": "Gdy warunek prawdziwy.",
+      "4": "W przeciwnym razie.",
+      "5": "Gdy tekst jest pusty."
+    },
+    "wyjasnienie": "„{{t}}” to niepusty tekst, więc warunek jest prawdziwy i pojawia się „tak”. Porównuj wprost, np. `odpowiedz == \"tak\"`.",
+    "pulapka": "Liczba 0 jest fałszywa, ale tekst \"0\" jest prawdziwy.",
+    "warianty": [
+      {
+        "t": "False"
+      },
+      {
+        "t": "0"
+      },
+      {
+        "t": "None"
+      },
+      {
+        "t": "nie"
+      },
+      {
+        "t": "brak"
+      }
+    ]
+  },
+  {
+    "id": "blad-pul-02",
+    "typ": "znajdz_blad",
+    "temat": "pulapki",
+    "poziom": 3,
+    "tytul": "Warunek zawsze prawdziwy",
+    "kod": "typ = \"{{t}}\"\nif typ == \"{{a}}\" or \"{{b}}\":\n    print(\"licznik\")\nelse:\n    print(\"ryczałt\")",
+    "podpowiedzi": [
+      "Uruchom kod. Czy {{t}} powinno mieć licznik?",
+      "Po `or` stoi sam tekst. Niepusty tekst jest zawsze prawdziwy."
+    ],
+    "linie": {
+      "1": "Rodzaj medium.",
+      "2": "Sprawdza rodzaj medium.",
+      "3": "Dla mediów z licznikiem.",
+      "4": "W przeciwnym razie.",
+      "5": "Dla pozostałych."
+    },
+    "wyjasnienie": "Python czyta to jako: (typ == \"{{a}}\") albo (\"{{b}}\"). Drugi kawałek jest zawsze prawdziwy. Porównanie trzeba powtórzyć po obu stronach `or`.",
+    "pulapka": null,
+    "cel": "Napisać „licznik” tylko dla: {{a}} i {{b}}. Dla reszty „ryczałt”.",
+    "linia_bledu": 2,
+    "poprawka": "if typ == \"{{a}}\" or typ == \"{{b}}\":",
+    "rodzaj": "warunek",
+    "warianty": [
+      {
+        "t": "smieci",
+        "a": "gaz",
+        "b": "prad"
+      },
+      {
+        "t": "internet",
+        "a": "woda",
+        "b": "gaz"
+      },
+      {
+        "t": "winda",
+        "a": "prad",
+        "b": "woda"
+      },
+      {
+        "t": "smieci",
+        "a": "co",
+        "b": "gaz"
+      },
+      {
+        "t": "ochrona",
+        "a": "gaz",
+        "b": "woda"
+      }
+    ]
   }
 ]

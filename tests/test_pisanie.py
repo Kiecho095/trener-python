@@ -51,12 +51,16 @@ for z in zadania:
     finally:
         sys.stdout = stary
 
+lekcje = {t["id"] for t in json.loads((ROOT / "data/lessons.json").read_text(encoding="utf-8"))["tematy"]}
+for z in zadania:
+    sprawdz(not z.get("sciagawka") or z["sciagawka"] in lekcje, f"{z['id']}: brak ściągawki")
+
 ids = [z["id"] for z in zadania]
 w_planie = [i for t in plan["tygodnie"] for d in t["dni"] for i in d["zadania"]]
 sprawdz(len(set(ids)) == len(ids), "powtórzone id")
 sprawdz(sorted(ids) == sorted(w_planie), "zadania w planie ≠ zadania w pliku")
 sprawdz([t["nr"] for t in plan["tygodnie"]] == list(range(9)), "plan: tydzień 0 i 8 tygodni")
-sprawdz([len(t["dni"]) for t in plan["tygodnie"]] == [5] + [6] * 8, "plan: liczba dni")
+sprawdz([len(t["dni"]) for t in plan["tygodnie"]] == [6] * 9, "plan: liczba dni")
 sprawdz(ids == sorted(ids), "zadania nie po kolei")
 
 # Zachowanie oceny przy typowych pomyłkach

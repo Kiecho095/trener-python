@@ -59,6 +59,21 @@
       "p0-20"
      ],
      "id": "t0-d5"
+    },
+    {
+     "dzien": "Dzień 6.",
+     "tekst": "Podchwytliwe: słowniki w słownikach i inne pułapki.",
+     "zadania": [
+      "p0-21",
+      "p0-22",
+      "p0-23",
+      "p0-24",
+      "p0-25",
+      "p0-26",
+      "p0-27",
+      "p0-28"
+     ],
+     "id": "t0-d6"
     }
    ],
    "test": "Czyszczę zadania „Napisz sam” (↺ Od nowa) i piszę je jeszcze raz bez podpowiedzi.",

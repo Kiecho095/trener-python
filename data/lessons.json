@@ -81,6 +81,40 @@
       "wynik": "0"
     },
     {
+      "id": "zagniezdzone",
+      "nazwa": "Szuflada po szufladzie",
+      "punkty": [
+        "[[slownik|Słownik]] to szafa z szufladami. W szufladzie może leżeć zwykła wartość albo kolejna szafa.",
+        "Każdy nawias [ ] otwiera JEDNĄ szufladę. Czytaj od lewej, krok po kroku.",
+        "print pokazuje tylko to, co zostało na końcu drogi.",
+        "Python szuka tylko na poziomie, na którym stoisz. Nie ma tam nazwy → KeyError.",
+        "{ } to słownik: sięgasz po nazwie. [ ] to [[lista]]: sięgasz po numerze (od 0) albo pętlą for.",
+        "Sposób: znajdź wartość i cofaj się na zewnątrz (Tychy ← miasto ← adres), a potem zapisz to od końca."
+      ],
+      "kroki": {
+        "naglowki": [
+          "Kod",
+          "Co masz w ręku"
+        ],
+        "wiersze": [
+          [
+            "odp",
+            "{'dane': {'termin': 14}}"
+          ],
+          [
+            "odp[\"dane\"]",
+            "{'termin': 14}"
+          ],
+          [
+            "odp[\"dane\"][\"termin\"]",
+            "14"
+          ]
+        ]
+      },
+      "przyklad": "odp = {\"dane\": {\"termin\": 14}}\nprint(odp[\"dane\"])\nprint(odp[\"dane\"][\"termin\"])",
+      "wynik": "{'termin': 14}\n14"
+    },
+    {
       "id": "funkcje",
       "nazwa": "Funkcje",
       "punkty": [
@@ -104,6 +138,49 @@
       ],
       "przyklad": "try:\n    int(\"abc\")\nexcept ValueError:\n    print(\"to nie liczba\")",
       "wynik": "to nie liczba"
+    },
+    {
+      "id": "pulapki",
+      "nazwa": "Podchwytliwe",
+      "punkty": [
+        "\"5\" to tekst, 5 to liczba. Plus na tekstach skleja, na liczbach dodaje.",
+        "Numeracja zaczyna się od 0, a [[range]](1, 4) kończy się na 3.",
+        "= zapamiętuje, == porównuje.",
+        "Zmienna pamięta wynik z chwili obliczenia. Późniejsza zmiana składnika jej nie poprawi.",
+        "print pokazuje, [[return]] oddaje. Funkcja bez return oddaje None.",
+        "lista.sort() zmienia listę i oddaje None. [[sorted]](lista) oddaje nową listę.",
+        "Każdy niepusty tekst jest „prawdziwy” w if, nawet \"0\" i \"False\"."
+      ],
+      "kroki": {
+        "naglowki": [
+          "Kod",
+          "Wynik"
+        ],
+        "wiersze": [
+          [
+            "\"5\" + \"3\"",
+            "'53'"
+          ],
+          [
+            "5 + 3",
+            "8"
+          ],
+          [
+            "int(\"5\") + int(\"3\")",
+            "8"
+          ],
+          [
+            "[10, 20, 30][1]",
+            "20"
+          ],
+          [
+            "bool(\"False\")",
+            "True"
+          ]
+        ]
+      },
+      "przyklad": "cena = 10\nkoszt = cena * 3\ncena = 20\nprint(koszt)",
+      "wynik": "30"
     },
     {
       "id": "fstringi",

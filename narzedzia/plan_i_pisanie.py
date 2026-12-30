@@ -16,11 +16,11 @@ def zadanie(id, tytul, poziom, wstep, przyklad, polecenie, start, rozwiazanie, p
                   testy=[t if isinstance(t, dict) else {"wywolanie": t} for t in testy]))
 
 
-def program(id, tytul, wstep, przyklad, polecenie, start, rozwiazanie, podpowiedzi, wyjasnienie, podmien=(), wymaga=()):
+def program(id, tytul, wstep, przyklad, polecenie, start, rozwiazanie, podpowiedzi, wyjasnienie, podmien=(), wymaga=(), sciagawka=""):
     """Mini-zadanie bez funkcji: liczy się to, co program wypisze (także po podmianie wartości zmiennych)."""
     Z.append(dict(id=id, tytul=tytul, poziom=1, funkcja="", pakiety=[], wstep=wstep, przyklad=przyklad.strip("\n"),
                   polecenie=polecenie, start=start.strip("\n") + "\n", rozwiazanie=rozwiazanie.strip("\n") + "\n",
-                  podpowiedzi=podpowiedzi, wyjasnienie=wyjasnienie, testy=[], podmien=list(podmien), wymaga=list(wymaga)))
+                  podpowiedzi=podpowiedzi, wyjasnienie=wyjasnienie, testy=[], podmien=list(podmien), wymaga=list(wymaga), sciagawka=sciagawka))
 
 
 # ---------------- Tydzień 0: pierwsze kroki ----------------
@@ -190,6 +190,81 @@ zadanie("p0-20", "Napisz sam: pierwsza funkcja", 1,
  ["Pierwsza linia: `def koszt(zuzycie, stawka):`.", "Druga linia, wcięta: `return zuzycie * stawka`."],
  "To dokładnie ten układ, od którego zaczyna się tydzień 1. Możesz iść dalej.",
  ["koszt(10, 5)", "koszt(7, 2.5)", "koszt(0, 9)"])
+
+# Dzień 6: zagnieżdżone słowniki i pułapki (ściągawki z data/lessons.json)
+SZ, PU = "zagniezdzone", "pulapki"
+LOKAL = 'lokal = {"nr": "M4", "najemca": {"imie": "Anna", "tel": "500"}}'
+LOKALE = 'lokale = [\n    {"nr": "M1", "stan": 120},\n    {"nr": "M2", "stan": 98},\n]'
+INNY = {"lokal": {"nr": "A7", "najemca": {"imie": "Jan", "tel": "600"}}}
+INNE = {"lokale": [{"nr": "B1", "stan": 5}, {"nr": "B2", "stan": 7}, {"nr": "B3", "stan": 9}]}
+
+program("p0-21", "Uzupełnij: szuflada w szufladzie",
+ "Słownik to szafa z szufladami. W szufladzie może leżeć kolejna szafa. Każdy nawias `[ ]` otwiera jedną szufladę.",
+ 'auto = {"marka": "Fiat", "silnik": {"moc": 90}}\nprint(auto["silnik"]["moc"])   # 90',
+ "Zastąp ___ nazwą szuflady, żeby program wypisał imię najemcy. Pamiętaj o cudzysłowie.",
+ LOKAL + '\nprint(lokal[___]["imie"])', LOKAL + '\nprint(lokal["najemca"]["imie"])',
+ ["W której szufladzie leży pudełko z imieniem?", '`print(lokal["najemca"]["imie"])`'],
+ "Dwa nawiasy to dwa kroki do jednej wartości, a nie dwie wartości.", [INNY], sciagawka=SZ)
+
+program("p0-22", "Zmień: zła droga",
+ "KeyError znaczy: na tym poziomie nie ma takiej szuflady. Python nie szuka głębiej za Ciebie.",
+ 'auto = {"marka": "Fiat", "silnik": {"moc": 90}}\nprint(auto["marka"])\n# auto["moc"] dałoby KeyError',
+ "Program ma wypisać telefon najemcy, ale rzuca błąd. Uruchom go, a potem popraw drogę.",
+ LOKAL + '\nprint(lokal["tel"])', LOKAL + '\nprint(lokal["najemca"]["tel"])',
+ ["Bezpośrednio w `lokal` są tylko dwie nazwy: nr i najemca.", 'Najpierw otwórz `["najemca"]`, potem `["tel"]`.'],
+ "Gdy widzisz KeyError, wypisz to, co masz o krok wcześniej, np. `print(lokal)`. Od razu widać, jakie są szuflady.", [INNY], sciagawka=SZ)
+
+program("p0-23", "Napisz sam: trzy szuflady",
+ "Znajdź wartość i cofaj się na zewnątrz: 90 ← moc ← silnik. Potem zapisz to od końca. Nawiasy wpisuj parami: najpierw `print()`, potem środek.",
+ 'auto = {"silnik": {"dane": {"moc": 90}}}\nprint(auto["silnik"]["dane"]["moc"])',
+ "Dopisz jedną linię, która wypisze miasto klienta.",
+ 'faktura = {"nr": "F1", "klient": {"adres": {"miasto": "Tychy"}}}',
+ 'faktura = {"nr": "F1", "klient": {"adres": {"miasto": "Tychy"}}}\nprint(faktura["klient"]["adres"]["miasto"])',
+ ["Tychy ← miasto ← adres ← klient.", "Potrzebujesz trzech par nawiasów kwadratowych i zamykającego `)` na końcu."],
+ "Ile klamer `{` po drodze, tyle szuflad do otwarcia.", [{"faktura": {"nr": "F2", "klient": {"adres": {"miasto": "Bytom"}}}}], sciagawka=SZ)
+
+program("p0-24", "Napisz sam: element z listy",
+ "Lista `[ ]` nie ma nazw, tylko numery od 0. Gdy w liście są słowniki, najpierw wybierasz numer, potem nazwę.",
+ 'auta = [{"marka": "Fiat"}, {"marka": "Opel"}]\nprint(auta[0]["marka"])   # Fiat',
+ "Dopisz jedną linię, która wypisze numer (nr) DRUGIEGO lokalu.",
+ LOKALE, LOKALE + '\nprint(lokale[1]["nr"])',
+ ["Drugi element ma numer 1.", '`print(lokale[1]["nr"])`'],
+ '`lokale["nr"]` dałoby TypeError, bo lista chce numeru, a nie nazwy.', [INNE], sciagawka=SZ)
+
+program("p0-25", "Napisz sam: pętla po słownikach",
+ "Pętla sama podaje kolejne słowniki z listy. Lista nazywa się `auta`, a pojedynczy element `auto`.",
+ 'auta = [{"marka": "Fiat", "rok": 2019}, {"marka": "Opel", "rok": 2021}]\nfor auto in auta:\n    print(auto["marka"], auto["rok"])',
+ "Dopisz pętlę, która dla każdego lokalu wypisze w jednej linii numer i stan, np. M1 120.",
+ LOKALE, LOKALE + '\nfor lokal in lokale:\n    print(lokal["nr"], lokal["stan"])',
+ ["Pierwsza linia: `for lokal in lokale:`.", 'W środku używaj `lokal`, bez „e”: `print(lokal["nr"], lokal["stan"])`.'],
+ "Lista słowników i pętla to najczęstszy układ w danych z API i arkuszy.", [INNE], sciagawka=SZ)
+
+DLUGI = 'lokale = [\n    {"nr": "M1", "najemca": {"dlug": 100}},\n    {"nr": "M2", "najemca": {"dlug": 250}},\n]'
+program("p0-26", "Napisz sam: suma długów",
+ "Łączysz trzy rzeczy: sumę od zera, pętlę i dwie szuflady.",
+ 'auta = [{"silnik": {"moc": 90}}, {"silnik": {"moc": 110}}]\nmoc = 0\nfor auto in auta:\n    moc = moc + auto["silnik"]["moc"]\nprint(moc)',
+ "Dopisz kod, który zsumuje długi wszystkich najemców i wypisze jedną liczbę.",
+ DLUGI, DLUGI + '\nsuma = 0\nfor lokal in lokale:\n    suma = suma + lokal["najemca"]["dlug"]\nprint(suma)',
+ ["Cztery linie: `suma = 0`, `for ...:`, wcięte dodawanie, `print(suma)` przy brzegu.", 'Dodawanie: `suma = suma + lokal["najemca"]["dlug"]`.'],
+ "Jeśli to napisałeś, umiesz już wyciągać dane z odpowiedzi API.",
+ [{"lokale": [{"nr": "A", "najemca": {"dlug": 5}}, {"nr": "B", "najemca": {"dlug": 0}}, {"nr": "C", "najemca": {"dlug": 20}}]}], sciagawka=SZ)
+
+program("p0-27", "Zmień: 5 + 3 = 53?",
+ "Plus na tekstach skleja je, zamiast dodawać. `int()` zamienia tekst na liczbę.",
+ 'wiek = "30"\nprint(int(wiek) + 1)   # 31',
+ "Dane przyszły jako tekst i nie wolno ich zmieniać. Popraw ostatnią linię tak, żeby program dodał liczby.",
+ 'a = "5"\nb = "3"\nprint(a + b)', 'a = "5"\nb = "3"\nprint(int(a) + int(b))',
+ ["Każdą zmienną trzeba zamienić osobno.", "`print(int(a) + int(b))`"],
+ '`int(a + b)` też by nie pomogło: najpierw sklei "53", a potem zamieni na liczbę 53.', [{"a": "10", "b": "20"}], sciagawka=PU)
+
+NAJ = 'najemca = {"imie": "Anna"}'
+program("p0-28", "Napisz sam: szuflada, której może nie być",
+ 'Gdy szuflady może brakować, użyj `get`: `d.get("nazwa", "zapas")`. Zamiast błędu dostaniesz zapas.',
+ 'auto = {"marka": "Fiat"}\nprint(auto.get("kolor", "nieznany"))   # nieznany',
+ "Dopisz jedną linię, która wypisze telefon (tel) najemcy, a gdy go nie ma, tekst: brak",
+ NAJ, NAJ + '\nprint(najemca.get("tel", "brak"))',
+ ["Po `get` są nawiasy okrągłe, a w nich dwie rzeczy po przecinku.", '`print(najemca.get("tel", "brak"))`'],
+ "Aplikacja sprawdziła też najemcę z telefonem. `get` działa w obu przypadkach.", [{"najemca": {"imie": "Jan", "tel": "600"}}], sciagawka=SZ)
 
 # ---------------- Tydzień 1: Python ----------------
 zadanie("p1-01", "Pierwsza funkcja: zużycie", 1,
@@ -378,7 +453,8 @@ TYGODNIE = [
   dzien("Dzień 2.", "Zmienne, czyli pudełka z nazwą.", "p0-05", "p0-06", "p0-07", "p0-08"),
   dzien("Dzień 3.", "Warunek if i wcięcia.", "p0-09", "p0-10", "p0-11", "p0-12"),
   dzien("Dzień 4.", "Lista i pętla for.", "p0-13", "p0-14", "p0-15", "p0-16"),
-  dzien("Dzień 5.", "Pierwsza funkcja.", "p0-17", "p0-18", "p0-19", "p0-20")],
+  dzien("Dzień 5.", "Pierwsza funkcja.", "p0-17", "p0-18", "p0-19", "p0-20"),
+  dzien("Dzień 6.", "Podchwytliwe: słowniki w słownikach i inne pułapki.", *[f"p0-{n}" for n in range(21, 29)])],
   test="Czyszczę zadania „Napisz sam” (↺ Od nowa) i piszę je jeszcze raz bez podpowiedzi."),
  dict(tytul="Python: pisanie od zera", gdzie="aplikacja + Mac", dni=[
   dzien("pon.", "Zainstaluj na Macu Pythona, VS Code i Jupyter. Napisz pierwszą funkcję.", "p1-01"),

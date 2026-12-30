@@ -143,6 +143,9 @@ def test_odnosniki_do_slowniczka():
 def test_przyklady_w_sciagawkach_sa_prawdziwe():
     for t in LEKCJE["tematy"]:
         assert uruchom(t["przyklad"]).rstrip("\n") == t["wynik"], f"ściągawka {t['id']}: zły wynik przykładu"
+        for kod, wynik in t.get("kroki", {}).get("wiersze", []):
+            pelny = (t["przyklad"] + "\n" if t["id"] == "zagniezdzone" else "") + f"print('@@', repr({kod}))"
+            assert uruchom(pelny).split("@@ ")[-1].strip() == wynik, f"ściągawka {t['id']}: zły krok {kod}"
 
 
 def test_slowniczek_budowa_i_przyklady():

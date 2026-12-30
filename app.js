@@ -44,10 +44,11 @@ function esc(tekst) {
   return String(tekst).replace(/[&<>"']/g, (z) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));
 }
 
-// Zamienia [[klucz|etykieta]] na klikalne pojęcia ze słowniczka.
+// Zamienia [[klucz|etykieta]] na klikalne pojęcia ze słowniczka, a `kod` na <code>.
 function zPojeciami(tekst) {
   return esc(tekst).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,
-    (_, klucz, etykieta) => `<button class="pojecie" data-pojecie="${klucz}">${etykieta || klucz}</button>`);
+    (_, klucz, etykieta) => `<button class="pojecie" data-pojecie="${klucz}">${etykieta || klucz}</button>`)
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
 }
 
 // Tekst do pokazania jako „co wypisał kod" — łącznie z błędem na końcu.
@@ -332,6 +333,11 @@ function wejdzWTemat(id) {
 function pokazSciagawke(sciagawka, poKliknieciu, etykieta) {
   $("sciagawka-tytul").textContent = sciagawka.nazwa;
   $("sciagawka-punkty").innerHTML = sciagawka.punkty.map((p) => `<li>${zPojeciami(p)}</li>`).join("");
+  // Opcjonalna tabelka „krok po kroku": kod i to, co z niego wynika.
+  const kroki = sciagawka.kroki;
+  $("sciagawka-kroki").hidden = !kroki;
+  if (kroki) $("sciagawka-kroki").innerHTML = `<tr>${kroki.naglowki.map((n) => `<th>${esc(n)}</th>`).join("")}</tr>` +
+    kroki.wiersze.map((w) => `<tr>${w.map((k) => `<td>${esc(k)}</td>`).join("")}</tr>`).join("");
   $("sciagawka-przyklad-blok").hidden = !sciagawka.przyklad;
   if (sciagawka.przyklad) {
     $("sciagawka-przyklad").textContent = sciagawka.przyklad;

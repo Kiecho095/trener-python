@@ -17,7 +17,8 @@
   "wyjasnienie": "To już jest cały program. W nawiasie podajesz to, co ma się pojawić na ekranie.",
   "testy": [],
   "podmien": [],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-02",
@@ -37,7 +38,8 @@
   "wyjasnienie": "`135` to liczba, a `\"135\"` to tekst złożony z cyfr. Na ekranie wyglądają tak samo, ale liczyć można tylko na liczbie.",
   "testy": [],
   "podmien": [],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-03",
@@ -57,7 +59,8 @@
   "wyjasnienie": "Zmienianie działającego kodu to najlepszy sposób nauki: od razu widać, co za co odpowiada.",
   "testy": [],
   "podmien": [],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-04",
@@ -79,7 +82,8 @@
   "podmien": [],
   "wymaga": [
    "dzialanie"
-  ]
+  ],
+  "sciagawka": ""
  },
  {
   "id": "p0-05",
@@ -103,7 +107,8 @@
     "stan": 200
    }
   ],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-06",
@@ -128,7 +133,8 @@
     "nowy": 248
    }
   ],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-07",
@@ -152,7 +158,8 @@
     "stan": 300
    }
   ],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-08",
@@ -177,7 +184,8 @@
     "nowy": 17
    }
   ],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-09",
@@ -201,7 +209,8 @@
     "zuzycie": 10
    }
   ],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-10",
@@ -228,7 +237,8 @@
     "zuzycie": 20
    }
   ],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-11",
@@ -252,7 +262,8 @@
     "temperatura": 40
    }
   ],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-12",
@@ -279,7 +290,8 @@
     "zuzycie": 20
    }
   ],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-13",
@@ -306,7 +318,8 @@
     ]
    }
   ],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-14",
@@ -335,7 +348,8 @@
     ]
    }
   ],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-15",
@@ -357,7 +371,8 @@
   "podmien": [],
   "wymaga": [
    "for"
-  ]
+  ],
+  "sciagawka": ""
  },
  {
   "id": "p0-16",
@@ -391,7 +406,8 @@
     ]
    }
   ],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-17",
@@ -411,7 +427,8 @@
   "wyjasnienie": "Przepis zapisany raz, użyty dwa razy. Bez wywołań program nic by nie wypisał.",
   "testy": [],
   "podmien": [],
-  "wymaga": []
+  "wymaga": [],
+  "sciagawka": ""
  },
  {
   "id": "p0-18",
@@ -493,6 +510,274 @@
     "wywolanie": "koszt(0, 9)"
    }
   ]
+ },
+ {
+  "id": "p0-21",
+  "tytul": "Uzupełnij: szuflada w szufladzie",
+  "poziom": 1,
+  "funkcja": "",
+  "pakiety": [],
+  "wstep": "Słownik to szafa z szufladami. W szufladzie może leżeć kolejna szafa. Każdy nawias `[ ]` otwiera jedną szufladę.",
+  "przyklad": "auto = {\"marka\": \"Fiat\", \"silnik\": {\"moc\": 90}}\nprint(auto[\"silnik\"][\"moc\"])   # 90",
+  "polecenie": "Zastąp ___ nazwą szuflady, żeby program wypisał imię najemcy. Pamiętaj o cudzysłowie.",
+  "start": "lokal = {\"nr\": \"M4\", \"najemca\": {\"imie\": \"Anna\", \"tel\": \"500\"}}\nprint(lokal[___][\"imie\"])\n",
+  "rozwiazanie": "lokal = {\"nr\": \"M4\", \"najemca\": {\"imie\": \"Anna\", \"tel\": \"500\"}}\nprint(lokal[\"najemca\"][\"imie\"])\n",
+  "podpowiedzi": [
+   "W której szufladzie leży pudełko z imieniem?",
+   "`print(lokal[\"najemca\"][\"imie\"])`"
+  ],
+  "wyjasnienie": "Dwa nawiasy to dwa kroki do jednej wartości, a nie dwie wartości.",
+  "testy": [],
+  "podmien": [
+   {
+    "lokal": {
+     "nr": "A7",
+     "najemca": {
+      "imie": "Jan",
+      "tel": "600"
+     }
+    }
+   }
+  ],
+  "wymaga": [],
+  "sciagawka": "zagniezdzone"
+ },
+ {
+  "id": "p0-22",
+  "tytul": "Zmień: zła droga",
+  "poziom": 1,
+  "funkcja": "",
+  "pakiety": [],
+  "wstep": "KeyError znaczy: na tym poziomie nie ma takiej szuflady. Python nie szuka głębiej za Ciebie.",
+  "przyklad": "auto = {\"marka\": \"Fiat\", \"silnik\": {\"moc\": 90}}\nprint(auto[\"marka\"])\n# auto[\"moc\"] dałoby KeyError",
+  "polecenie": "Program ma wypisać telefon najemcy, ale rzuca błąd. Uruchom go, a potem popraw drogę.",
+  "start": "lokal = {\"nr\": \"M4\", \"najemca\": {\"imie\": \"Anna\", \"tel\": \"500\"}}\nprint(lokal[\"tel\"])\n",
+  "rozwiazanie": "lokal = {\"nr\": \"M4\", \"najemca\": {\"imie\": \"Anna\", \"tel\": \"500\"}}\nprint(lokal[\"najemca\"][\"tel\"])\n",
+  "podpowiedzi": [
+   "Bezpośrednio w `lokal` są tylko dwie nazwy: nr i najemca.",
+   "Najpierw otwórz `[\"najemca\"]`, potem `[\"tel\"]`."
+  ],
+  "wyjasnienie": "Gdy widzisz KeyError, wypisz to, co masz o krok wcześniej, np. `print(lokal)`. Od razu widać, jakie są szuflady.",
+  "testy": [],
+  "podmien": [
+   {
+    "lokal": {
+     "nr": "A7",
+     "najemca": {
+      "imie": "Jan",
+      "tel": "600"
+     }
+    }
+   }
+  ],
+  "wymaga": [],
+  "sciagawka": "zagniezdzone"
+ },
+ {
+  "id": "p0-23",
+  "tytul": "Napisz sam: trzy szuflady",
+  "poziom": 1,
+  "funkcja": "",
+  "pakiety": [],
+  "wstep": "Znajdź wartość i cofaj się na zewnątrz: 90 ← moc ← silnik. Potem zapisz to od końca. Nawiasy wpisuj parami: najpierw `print()`, potem środek.",
+  "przyklad": "auto = {\"silnik\": {\"dane\": {\"moc\": 90}}}\nprint(auto[\"silnik\"][\"dane\"][\"moc\"])",
+  "polecenie": "Dopisz jedną linię, która wypisze miasto klienta.",
+  "start": "faktura = {\"nr\": \"F1\", \"klient\": {\"adres\": {\"miasto\": \"Tychy\"}}}\n",
+  "rozwiazanie": "faktura = {\"nr\": \"F1\", \"klient\": {\"adres\": {\"miasto\": \"Tychy\"}}}\nprint(faktura[\"klient\"][\"adres\"][\"miasto\"])\n",
+  "podpowiedzi": [
+   "Tychy ← miasto ← adres ← klient.",
+   "Potrzebujesz trzech par nawiasów kwadratowych i zamykającego `)` na końcu."
+  ],
+  "wyjasnienie": "Ile klamer `{` po drodze, tyle szuflad do otwarcia.",
+  "testy": [],
+  "podmien": [
+   {
+    "faktura": {
+     "nr": "F2",
+     "klient": {
+      "adres": {
+       "miasto": "Bytom"
+      }
+     }
+    }
+   }
+  ],
+  "wymaga": [],
+  "sciagawka": "zagniezdzone"
+ },
+ {
+  "id": "p0-24",
+  "tytul": "Napisz sam: element z listy",
+  "poziom": 1,
+  "funkcja": "",
+  "pakiety": [],
+  "wstep": "Lista `[ ]` nie ma nazw, tylko numery od 0. Gdy w liście są słowniki, najpierw wybierasz numer, potem nazwę.",
+  "przyklad": "auta = [{\"marka\": \"Fiat\"}, {\"marka\": \"Opel\"}]\nprint(auta[0][\"marka\"])   # Fiat",
+  "polecenie": "Dopisz jedną linię, która wypisze numer (nr) DRUGIEGO lokalu.",
+  "start": "lokale = [\n    {\"nr\": \"M1\", \"stan\": 120},\n    {\"nr\": \"M2\", \"stan\": 98},\n]\n",
+  "rozwiazanie": "lokale = [\n    {\"nr\": \"M1\", \"stan\": 120},\n    {\"nr\": \"M2\", \"stan\": 98},\n]\nprint(lokale[1][\"nr\"])\n",
+  "podpowiedzi": [
+   "Drugi element ma numer 1.",
+   "`print(lokale[1][\"nr\"])`"
+  ],
+  "wyjasnienie": "`lokale[\"nr\"]` dałoby TypeError, bo lista chce numeru, a nie nazwy.",
+  "testy": [],
+  "podmien": [
+   {
+    "lokale": [
+     {
+      "nr": "B1",
+      "stan": 5
+     },
+     {
+      "nr": "B2",
+      "stan": 7
+     },
+     {
+      "nr": "B3",
+      "stan": 9
+     }
+    ]
+   }
+  ],
+  "wymaga": [],
+  "sciagawka": "zagniezdzone"
+ },
+ {
+  "id": "p0-25",
+  "tytul": "Napisz sam: pętla po słownikach",
+  "poziom": 1,
+  "funkcja": "",
+  "pakiety": [],
+  "wstep": "Pętla sama podaje kolejne słowniki z listy. Lista nazywa się `auta`, a pojedynczy element `auto`.",
+  "przyklad": "auta = [{\"marka\": \"Fiat\", \"rok\": 2019}, {\"marka\": \"Opel\", \"rok\": 2021}]\nfor auto in auta:\n    print(auto[\"marka\"], auto[\"rok\"])",
+  "polecenie": "Dopisz pętlę, która dla każdego lokalu wypisze w jednej linii numer i stan, np. M1 120.",
+  "start": "lokale = [\n    {\"nr\": \"M1\", \"stan\": 120},\n    {\"nr\": \"M2\", \"stan\": 98},\n]\n",
+  "rozwiazanie": "lokale = [\n    {\"nr\": \"M1\", \"stan\": 120},\n    {\"nr\": \"M2\", \"stan\": 98},\n]\nfor lokal in lokale:\n    print(lokal[\"nr\"], lokal[\"stan\"])\n",
+  "podpowiedzi": [
+   "Pierwsza linia: `for lokal in lokale:`.",
+   "W środku używaj `lokal`, bez „e”: `print(lokal[\"nr\"], lokal[\"stan\"])`."
+  ],
+  "wyjasnienie": "Lista słowników i pętla to najczęstszy układ w danych z API i arkuszy.",
+  "testy": [],
+  "podmien": [
+   {
+    "lokale": [
+     {
+      "nr": "B1",
+      "stan": 5
+     },
+     {
+      "nr": "B2",
+      "stan": 7
+     },
+     {
+      "nr": "B3",
+      "stan": 9
+     }
+    ]
+   }
+  ],
+  "wymaga": [],
+  "sciagawka": "zagniezdzone"
+ },
+ {
+  "id": "p0-26",
+  "tytul": "Napisz sam: suma długów",
+  "poziom": 1,
+  "funkcja": "",
+  "pakiety": [],
+  "wstep": "Łączysz trzy rzeczy: sumę od zera, pętlę i dwie szuflady.",
+  "przyklad": "auta = [{\"silnik\": {\"moc\": 90}}, {\"silnik\": {\"moc\": 110}}]\nmoc = 0\nfor auto in auta:\n    moc = moc + auto[\"silnik\"][\"moc\"]\nprint(moc)",
+  "polecenie": "Dopisz kod, który zsumuje długi wszystkich najemców i wypisze jedną liczbę.",
+  "start": "lokale = [\n    {\"nr\": \"M1\", \"najemca\": {\"dlug\": 100}},\n    {\"nr\": \"M2\", \"najemca\": {\"dlug\": 250}},\n]\n",
+  "rozwiazanie": "lokale = [\n    {\"nr\": \"M1\", \"najemca\": {\"dlug\": 100}},\n    {\"nr\": \"M2\", \"najemca\": {\"dlug\": 250}},\n]\nsuma = 0\nfor lokal in lokale:\n    suma = suma + lokal[\"najemca\"][\"dlug\"]\nprint(suma)\n",
+  "podpowiedzi": [
+   "Cztery linie: `suma = 0`, `for ...:`, wcięte dodawanie, `print(suma)` przy brzegu.",
+   "Dodawanie: `suma = suma + lokal[\"najemca\"][\"dlug\"]`."
+  ],
+  "wyjasnienie": "Jeśli to napisałeś, umiesz już wyciągać dane z odpowiedzi API.",
+  "testy": [],
+  "podmien": [
+   {
+    "lokale": [
+     {
+      "nr": "A",
+      "najemca": {
+       "dlug": 5
+      }
+     },
+     {
+      "nr": "B",
+      "najemca": {
+       "dlug": 0
+      }
+     },
+     {
+      "nr": "C",
+      "najemca": {
+       "dlug": 20
+      }
+     }
+    ]
+   }
+  ],
+  "wymaga": [],
+  "sciagawka": "zagniezdzone"
+ },
+ {
+  "id": "p0-27",
+  "tytul": "Zmień: 5 + 3 = 53?",
+  "poziom": 1,
+  "funkcja": "",
+  "pakiety": [],
+  "wstep": "Plus na tekstach skleja je, zamiast dodawać. `int()` zamienia tekst na liczbę.",
+  "przyklad": "wiek = \"30\"\nprint(int(wiek) + 1)   # 31",
+  "polecenie": "Dane przyszły jako tekst i nie wolno ich zmieniać. Popraw ostatnią linię tak, żeby program dodał liczby.",
+  "start": "a = \"5\"\nb = \"3\"\nprint(a + b)\n",
+  "rozwiazanie": "a = \"5\"\nb = \"3\"\nprint(int(a) + int(b))\n",
+  "podpowiedzi": [
+   "Każdą zmienną trzeba zamienić osobno.",
+   "`print(int(a) + int(b))`"
+  ],
+  "wyjasnienie": "`int(a + b)` też by nie pomogło: najpierw sklei \"53\", a potem zamieni na liczbę 53.",
+  "testy": [],
+  "podmien": [
+   {
+    "a": "10",
+    "b": "20"
+   }
+  ],
+  "wymaga": [],
+  "sciagawka": "pulapki"
+ },
+ {
+  "id": "p0-28",
+  "tytul": "Napisz sam: szuflada, której może nie być",
+  "poziom": 1,
+  "funkcja": "",
+  "pakiety": [],
+  "wstep": "Gdy szuflady może brakować, użyj `get`: `d.get(\"nazwa\", \"zapas\")`. Zamiast błędu dostaniesz zapas.",
+  "przyklad": "auto = {\"marka\": \"Fiat\"}\nprint(auto.get(\"kolor\", \"nieznany\"))   # nieznany",
+  "polecenie": "Dopisz jedną linię, która wypisze telefon (tel) najemcy, a gdy go nie ma, tekst: brak",
+  "start": "najemca = {\"imie\": \"Anna\"}\n",
+  "rozwiazanie": "najemca = {\"imie\": \"Anna\"}\nprint(najemca.get(\"tel\", \"brak\"))\n",
+  "podpowiedzi": [
+   "Po `get` są nawiasy okrągłe, a w nich dwie rzeczy po przecinku.",
+   "`print(najemca.get(\"tel\", \"brak\"))`"
+  ],
+  "wyjasnienie": "Aplikacja sprawdziła też najemcę z telefonem. `get` działa w obu przypadkach.",
+  "testy": [],
+  "podmien": [
+   {
+    "najemca": {
+     "imie": "Jan",
+     "tel": "600"
+    }
+   }
+  ],
+  "wymaga": [],
+  "sciagawka": "zagniezdzone"
  },
  {
   "id": "p1-01",
