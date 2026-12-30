@@ -53,9 +53,13 @@
       <button data-widok="plan" role="tab" class="aktywny">🎯 Plan</button>
     </div>
     <h1>Plan nauki: 8 tygodni</h1>
-    <p class="opis">Pon.–czw. po 1 h, sobota 3 h, niedziela 2 h, piątek wolny. Kod piszesz sam, AI może tylko tłumaczyć.</p>
+    <p class="opis">Pon.–czw. po 1 h, sobota 3 h, niedziela 2 h, piątek wolny. Kod piszesz sam, AI może tylko tłumaczyć. Zaczynasz pisać pierwszy raz? Zrób najpierw tydzień 0.</p>
     <div id="plan-postep"></div>
     <div id="plan-tygodnie"></div>
+    <div class="rzad">
+      <button id="plan-pozniej" class="poboczny">📅 Przesuń plan o tydzień później</button>
+      <button id="plan-cofnij" class="poboczny" hidden>↩︎ Cofnij o tydzień</button>
+    </div>
   </section>
 
   <!-- EKRAN: napisz kod -->
@@ -67,6 +71,19 @@
     <p class="etykieta">Przykład</p>
     <pre id="pis-przyklad" class="kod-prosty"></pre>
     <div class="cel polecenie"><b>Zadanie:</b> <span id="pis-polecenie"></span></div>
+    <details class="haslo od-czego">
+      <summary>🧭 Od czego zacząć?</summary>
+      <div class="tresc-hasla">
+        <ol>
+          <li><b>Powiedz po polsku, co masz, a co chcesz dostać.</b> „Mam dwa odczyty, chcę różnicę”.</li>
+          <li><b>Zapisz dane.</b> Każda rzecz to zmienna: <code>stary = 120</code>. W funkcji dane są już w nawiasie.</li>
+          <li><b>Wybierz narzędzie.</b> Liczę → działanie. Decyduję → <code>if</code>. Powtarzam dla wielu → <code>for</code>.</li>
+          <li><b>Oddaj wynik.</b> W zwykłym programie <code>print(...)</code>, w funkcji <code>return ...</code>.</li>
+          <li><b>Uruchamiaj po każdej linii.</b> Mały błąd łatwiej znaleźć niż duży.</li>
+        </ol>
+        <p>Nadal pusto w głowie? Przepisz przykład, uruchom go i zmieniaj po kawałku na swoje zadanie.</p>
+      </div>
+    </details>
     <label for="pis-kod" class="etykieta">Twój kod</label>
     <textarea id="pis-kod" class="edytor" rows="8" wrap="off" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
     <div id="pis-znaki" class="znaki"></div>

@@ -1,4 +1,4 @@
-// pisanie.js — zakładka „Plan" (8 tygodni) i tryb „Napisz kod".
+// pisanie.js — zakładka „Plan" (tydzień 0 i 8 tygodni) i tryb „Napisz kod".
 // Korzysta z $, esc, kropki, pokazEkran i stan z app.js (wywoływane dopiero po starcie aplikacji).
 
 const pis = { plan: null, zadania: [], z: null, proby: 0, pokazane: 0, zegarZapisu: null, wToku: false };
@@ -28,11 +28,13 @@ function postepTygodnia(t) {
 }
 
 function biezacyTydzien() {
-  return pis.plan.tygodnie.find((t) => { const p = postepTygodnia(t); return p.zrobione < p.wszystkie; }) || pis.plan.tygodnie[7];
+  return pis.plan.tygodnie.find((t) => { const p = postepTygodnia(t); return p.zrobione < p.wszystkie; }) || pis.plan.tygodnie.at(-1);
 }
 
-// „4.01–10.01" — daty tygodnia liczone od początku planu.
+// „4.01–10.01" — daty tygodnia liczone od początku planu (z przesunięciem). Tydzień 0 nie ma dat.
 function datyTygodnia(nr) {
+  if (nr === 0) return "przed tygodniem 1";
+  nr += planDane().przesuniecie;
   const [r, m, d] = pis.plan.start.split("-").map(Number);
   const dzien = (ile) => { const x = new Date(r, m - 1, d + ile); return `${x.getDate()}.${String(x.getMonth() + 1).padStart(2, "0")}`; };
   return `${dzien((nr - 1) * 7)}–${dzien((nr - 1) * 7 + 6)}`;
@@ -46,6 +48,7 @@ function pokazPlan(przewin = true) {
   const suma = pis.plan.tygodnie.map(postepTygodnia).reduce((a, p) => ({ z: a.z + p.zrobione, w: a.w + p.wszystkie }), { z: 0, w: 0 });
   $("plan-postep").innerHTML = `<div class="temat-info">Zrobione ${suma.z} z ${suma.w}</div>
     <div class="pasek-postepu"><div style="width:${Math.round((suma.z / suma.w) * 100)}%"></div></div>`;
+  $("plan-cofnij").hidden = planDane().przesuniecie === 0;
   $("plan-tygodnie").innerHTML = pis.plan.tygodnie.map((t) => {
     const p = postepTygodnia(t);
     return `<details class="tydzien" data-nr="${t.nr}" ${otwarte.has(t.nr) ? "open" : ""}>
@@ -69,6 +72,13 @@ function wierszDnia(d) {
       const znak = w.zaliczone === "sam" ? "✅" : w.zaliczone ? "👀" : "⌨️";
       return `<button class="poboczny pelny plan-zadanie" data-zadanie="${id}">${znak} ${esc(z.tytul)} <span class="poziom">${kropki(z.poziom)}</span></button>`;
     }).join("")}</div>`;
+}
+
+// Start tygodnia 1 (i wszystkich kolejnych) o tydzień później albo z powrotem.
+function przesunPlan(ile) {
+  planDane().przesuniecie = Math.max(0, planDane().przesuniecie + ile);
+  stan.magazyn.zapisz();
+  pokazPlan(false);
 }
 
 function odhacz(id, tak) {
@@ -179,6 +189,7 @@ function wierszTestu(t) {
     ${t.dane ? `<p class="etykieta-mala">Dane</p><pre class="kod-prosty">${esc(t.dane)}</pre>` : ""}
     <p class="etykieta-mala">Powinno być</p><pre class="kod-prosty wynik">${esc(t.oczekiwane)}</pre>
     <p class="etykieta-mala">Twój wynik</p><pre class="kod-prosty wynik">${t.blad ? tekstBledu(t.blad) : esc(t.dostalem)}</pre>
+    ${t.blad && t.blad.po_polsku ? `<p class="maly">💡 ${esc(t.blad.po_polsku)}</p>` : ""}
     ${t.uwaga ? `<p class="maly">💡 ${esc(t.uwaga)}</p>` : ""}</div>`;
 }
 
@@ -202,10 +213,11 @@ function pokazOcene(z, w) {
     // Szczegóły tylko pierwszego błędnego testu, żeby poprawiać po jednej rzeczy.
     const testy = w.testy || [];
     const pierwszyZly = testy.findIndex((t) => !t.ok);
-    html = `<div class="werdykt zle">✘ ${naglowek}</div>` +
+    html = `<div class="werdykt zle">✘ ${naglowek}${w.blad && w.blad.po_polsku ? `<span class="maly">💡 ${esc(w.blad.po_polsku)}</span>` : ""}</div>` +
       testy.filter((t, i) => t.ok || i === pierwszyZly).map(wierszTestu).join("");
   }
-  if (w.wyjscie) html += `<p class="etykieta">Wypisane przez print</p><pre class="kod-prosty wynik">${esc(w.wyjscie)}</pre>`;
+  // W krótkich programach błędny wynik widać już w teście, więc nie powtarzamy go niżej.
+  if (w.wyjscie && (z.funkcja || w.zaliczone || w.blad)) html += `<p class="etykieta">Wypisane przez print</p><pre class="kod-prosty wynik">${esc(w.wyjscie)}</pre>`;
   $("pis-wynik").innerHTML = html;
   odswiezPomoc();
   $("pis-wynik").scrollIntoView({ block: "nearest" });
@@ -249,6 +261,8 @@ function klawiszWEdytorze(e) {
 function podepnijPisanie() {
   document.querySelectorAll("[data-widok]").forEach((b) =>
     b.addEventListener("click", () => (b.dataset.widok === "plan" ? pokazPlan() : pokazTematy())));
+  $("plan-pozniej").addEventListener("click", () => przesunPlan(1));
+  $("plan-cofnij").addEventListener("click", () => przesunPlan(-1));
   $("ekran-plan").addEventListener("change", (e) => { if (e.target.dataset.odhacz) odhacz(e.target.dataset.odhacz, e.target.checked); });
   document.body.addEventListener("click", (e) => {
     const b = e.target.closest("[data-zadanie]");

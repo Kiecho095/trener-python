@@ -16,6 +16,181 @@ def zadanie(id, tytul, poziom, wstep, przyklad, polecenie, start, rozwiazanie, p
                   testy=[t if isinstance(t, dict) else {"wywolanie": t} for t in testy]))
 
 
+def program(id, tytul, wstep, przyklad, polecenie, start, rozwiazanie, podpowiedzi, wyjasnienie, podmien=(), wymaga=()):
+    """Mini-zadanie bez funkcji: liczy się to, co program wypisze (także po podmianie wartości zmiennych)."""
+    Z.append(dict(id=id, tytul=tytul, poziom=1, funkcja="", pakiety=[], wstep=wstep, przyklad=przyklad.strip("\n"),
+                  polecenie=polecenie, start=start.strip("\n") + "\n", rozwiazanie=rozwiazanie.strip("\n") + "\n",
+                  podpowiedzi=podpowiedzi, wyjasnienie=wyjasnienie, testy=[], podmien=list(podmien), wymaga=list(wymaga)))
+
+
+# ---------------- Tydzień 0: pierwsze kroki ----------------
+PUSTO = "# pisz pod tą linią"
+
+program("p0-01", "Przepisz: pierwszy program",
+ "Program to lista poleceń, które Python wykonuje od góry do dołu. `print` znaczy „wypisz na ekranie”. Tekst zawsze bierzemy w cudzysłów.",
+ 'print("Dzień dobry")',
+ "Przepisz linię z przykładu do pola „Twój kod” i kliknij „Uruchom i sprawdź”. Linię z # możesz zostawić, Python ją pomija.",
+ PUSTO, 'print("Dzień dobry")',
+ ["Słowo `print` piszemy małymi literami.", 'Cała linia: `print("Dzień dobry")`. Sprawdź, czy są oba cudzysłowy i oba nawiasy.'],
+ "To już jest cały program. W nawiasie podajesz to, co ma się pojawić na ekranie.")
+
+program("p0-02", "Uzupełnij: liczba",
+ "Liczby piszemy bez cudzysłowu. Dzięki temu Python może na nich liczyć.",
+ "print(50)",
+ "Zastąp ___ liczbą 135, żeby program ją wypisał.",
+ "print(___)", "print(135)",
+ ["Usuń trzy podkreślenia i w ich miejsce wpisz liczbę.", "Cała linia: `print(135)`."],
+ '`135` to liczba, a `"135"` to tekst złożony z cyfr. Na ekranie wyglądają tak samo, ale liczyć można tylko na liczbie.')
+
+program("p0-03", "Zmień: tekst i liczba razem",
+ "W jednym `print` możesz podać kilka rzeczy po przecinku. Python wypisze je obok siebie i sam wstawi spację.",
+ 'print("Wiek:", 30)',
+ "Ten program działa, ale pokazuje złą liczbę. Zmień go tak, żeby wypisał: Zużycie: 15",
+ 'print("Zużycie:", 10)', 'print("Zużycie:", 15)',
+ ["Zmień tylko liczbę, resztę zostaw.", 'Cała linia: `print("Zużycie:", 15)`.'],
+ "Zmienianie działającego kodu to najlepszy sposób nauki: od razu widać, co za co odpowiada.")
+
+program("p0-04", "Napisz sam: działanie",
+ "Python liczy jak kalkulator: `+` dodaje, `-` odejmuje, `*` mnoży, `/` dzieli. Każde polecenie piszemy w osobnej linii.",
+ 'print("Suma")\nprint(2 + 3)',
+ "Napisz dwie linie. Pierwsza wypisuje tekst: Licznik 1. Druga wypisuje wynik działania 135 - 120, ale policzony przez Pythona.",
+ PUSTO, 'print("Licznik 1")\nprint(135 - 120)',
+ ["Pierwsza linia to `print` z tekstem w cudzysłowie, druga to `print` z działaniem bez cudzysłowu.", "Druga linia: `print(135 - 120)`."],
+ 'Bez cudzysłowu Python liczy. `print("135 - 120")` wypisałoby po prostu ten napis.', wymaga=["dzialanie"])
+
+program("p0-05", "Przepisz: zmienna",
+ "Zmienna to pudełko z nazwą. `stan = 120` znaczy: zapamiętaj 120 pod nazwą stan. Potem używasz samej nazwy.",
+ "stan = 120\nprint(stan)",
+ "Przepisz obie linie z przykładu i uruchom.",
+ PUSTO, "stan = 120\nprint(stan)",
+ ["Najpierw linia z `=`, potem linia z `print`.", "W `print(stan)` nie ma cudzysłowu, bo chodzi o zawartość pudełka."],
+ 'Znak `=` nie znaczy „równa się”, tylko „zapamiętaj”. `print("stan")` wypisałoby słowo stan, a nie liczbę.', [{"stan": 200}])
+
+program("p0-06", "Uzupełnij: zużycie z dwóch odczytów",
+ "Na zmiennych liczy się tak samo jak na liczbach. Python sam podstawi ich wartości.",
+ "cena = 10\nsztuk = 3\nprint(cena * sztuk)",
+ "Zastąp obie luki nazwami zmiennych, żeby program wypisał zużycie, czyli nowy odczyt minus stary.",
+ "stary = 120\nnowy = 135\nprint(___ - ___)", "stary = 120\nnowy = 135\nprint(nowy - stary)",
+ ["W luki wpisz nazwy, a nie liczby.", "`print(nowy - stary)`"],
+ "Teraz wystarczy zmienić liczby na górze, a obliczenie zostaje bez zmian. Po to są zmienne.", [{"stary": 200, "nowy": 248}])
+
+program("p0-07", "Zmień: napraw pierwszy błąd",
+ "Błędy są normalne, każdy programista widzi je codziennie. Komunikat mówi, w której linii szukać. Tekstu i liczby nie da się dodać.",
+ 'wiek = 30\nprint(wiek + 1)   # działa, bo wiek to liczba',
+ "Uruchom program i przeczytaj błąd. Potem popraw kod tak, żeby wypisał 125.",
+ 'stan = "120"\nprint(stan + 5)', "stan = 120\nprint(stan + 5)",
+ ["Problem jest w linii 1. Czy 120 jest tam liczbą, czy tekstem?", "Usuń cudzysłowy: `stan = 120`."],
+ "Błąd pojawił się w linii 2, ale przyczyna była w linii 1. To częste, więc zawsze patrz też wyżej.", [{"stan": 300}])
+
+program("p0-08", "Napisz sam: zmienne",
+ "Wynik też można zapamiętać w zmiennej: `suma = a + b`. Potem wypisujesz `suma`.",
+ "a = 2\nb = 3\nsuma = a + b\nprint(suma)",
+ "Napisz program z czterech linii: zapamiętaj stary = 200 i nowy = 248, policz różnicę w zmiennej zuzycie i wypisz ją.",
+ PUSTO, "stary = 200\nnowy = 248\nzuzycie = nowy - stary\nprint(zuzycie)",
+ ["Układ jest taki sam jak w przykładzie, zmieniają się tylko nazwy, liczby i znak działania.", "Trzecia linia: `zuzycie = nowy - stary`. Czwarta: `print(zuzycie)`."],
+ "Dane, obliczenie, wynik. Tak wygląda większość programów, nawet dużych.", [{"stary": 10, "nowy": 17}])
+
+program("p0-09", "Przepisz: pierwszy warunek",
+ "`if` znaczy „jeśli”. Na końcu linii jest dwukropek, a linia pod spodem ma wcięcie: 4 spacje albo przycisk ⇥. Wcięta linia wykona się tylko, gdy warunek jest prawdziwy.",
+ 'zuzycie = 35\nif zuzycie > 20:\n    print("wysokie")',
+ "Przepisz program z przykładu. Po dwukropku naciśnij Enter, a wcięcie zrobi się samo.",
+ PUSTO, 'zuzycie = 35\nif zuzycie > 20:\n    print("wysokie")',
+ ["Sprawdź dwukropek na końcu linii z `if`.", "Trzecia linia musi zaczynać się od 4 spacji."],
+ "Gdy zużycie wynosi 10, program nic nie wypisze, bo warunek jest fałszywy.", [{"zuzycie": 10}])
+
+program("p0-10", "Uzupełnij: znak porównania",
+ "Porównania: `>` większe, `<` mniejsze, `==` równe. `else` znaczy „w przeciwnym razie” i też kończy się dwukropkiem.",
+ 'wiek = 15\nif wiek < 18:\n    print("dziecko")\nelse:\n    print("dorosły")',
+ "Zastąp ___ znakiem porównania. Program ma wypisać „wysokie”, gdy zużycie jest większe niż 20, a w przeciwnym razie „norma”.",
+ 'zuzycie = 35\nif zuzycie ___ 20:\n    print("wysokie")\nelse:\n    print("norma")',
+ 'zuzycie = 35\nif zuzycie > 20:\n    print("wysokie")\nelse:\n    print("norma")',
+ ["Potrzebujesz znaku „większe niż”.", "`if zuzycie > 20:`"],
+ "Zawsze wykona się tylko jedna z dwóch części: albo ta pod `if`, albo ta pod `else`.", [{"zuzycie": 12}, {"zuzycie": 20}])
+
+program("p0-11", "Zmień: brakujące wcięcie",
+ "Wcięcie mówi Pythonowi, co należy do `if`. Bez niego pojawi się IndentationError. To najczęstszy błąd na początku.",
+ 'x = 5\nif x > 3:\n    print("duże")   # 4 spacje na początku',
+ "Uruchom program i zobacz błąd. Potem dodaj to, czego brakuje, żeby wypisał: alarm",
+ 'temperatura = 90\nif temperatura > 60:\nprint("alarm")', 'temperatura = 90\nif temperatura > 60:\n    print("alarm")',
+ ["Ustaw kursor na początku ostatniej linii.", "Naciśnij ⇥ pod polem z kodem, wstawi 4 spacje."],
+ "Zapamiętaj: po linii z dwukropkiem na końcu następna linia zawsze jest wcięta.", [{"temperatura": 40}])
+
+program("p0-12", "Napisz sam: wysokie czy norma",
+ "Składasz to, co już znasz: zmienna, `if`, `else` i dwa razy `print`.",
+ 'punkty = 40\nif punkty > 50:\n    print("zdane")\nelse:\n    print("niezdane")',
+ "Zmienna zuzycie jest już wpisana. Dopisz warunek: gdy jest większa niż 20, wypisz „wysokie”, a w przeciwnym razie „norma”.",
+ "zuzycie = 12", 'zuzycie = 12\nif zuzycie > 20:\n    print("wysokie")\nelse:\n    print("norma")',
+ ["Potrzebujesz 4 linii: `if ...:`, wcięty `print`, `else:`, wcięty `print`.", "Zacznij od `if zuzycie > 20:`. Słowo `else:` stoi przy samym brzegu, na równi z `if`."],
+ "Aplikacja sprawdziła Twój program także dla innych liczb. Dobry warunek działa dla każdej.", [{"zuzycie": 35}, {"zuzycie": 20}])
+
+program("p0-13", "Przepisz: lista i pętla",
+ "Lista to kilka wartości w nawiasie kwadratowym. `for o in odczyty:` znaczy: weź po kolei każdy element, nazwij go o i wykonaj wciętą linię.",
+ "odczyty = [10, 20, 30]\nfor o in odczyty:\n    print(o)",
+ "Przepisz program z przykładu i zobacz, ile razy zadziała print.",
+ PUSTO, "odczyty = [10, 20, 30]\nfor o in odczyty:\n    print(o)",
+ ["Lista ma nawiasy kwadratowe `[ ]`, a elementy oddziela przecinek.", "Na końcu linii z `for` jest dwukropek, a `print(o)` jest wcięty."],
+ "Jeden `print`, a trzy linie na ekranie. Dla 300 odczytów kod byłby taki sam.", [{"odczyty": [5, 7]}])
+
+program("p0-14", "Uzupełnij: suma",
+ "Żeby coś zsumować, zacznij od zera i w pętli dokładaj kolejne wartości. `suma = suma + 5` znaczy: weź starą sumę, dodaj 5 i zapamiętaj.",
+ "ile = 0\nfor x in [7, 8, 9]:\n    ile = ile + 1\nprint(ile)   # 3",
+ "Zastąp ___ tak, żeby program zsumował wszystkie zużycia.",
+ "zuzycia = [10, 20, 5]\nsuma = 0\nfor z in zuzycia:\n    suma = suma + ___\nprint(suma)",
+ "zuzycia = [10, 20, 5]\nsuma = 0\nfor z in zuzycia:\n    suma = suma + z\nprint(suma)",
+ ["Jak nazywa się bieżący element listy? Spójrz na linię z `for`.", "`suma = suma + z`"],
+ "Suma rośnie krok po kroku: 0, 10, 30, 35. Ten wzór wraca prawie w każdym programie.", [{"zuzycia": [1, 2, 3, 4]}])
+
+program("p0-15", "Zmień: print za głęboko",
+ "Wszystko, co wcięte pod `for`, powtarza się dla każdego elementu. To, co przy brzegu, wykona się raz, po zakończeniu pętli.",
+ 'for x in [1, 2]:\n    print(x)\nprint("koniec")   # tylko raz',
+ "Program wypisuje sumę po każdym kroku. Zmień go tak, żeby wypisał tylko wynik końcowy: 60",
+ "suma = 0\nfor z in [10, 20, 30]:\n    suma = suma + z\n    print(suma)", "suma = 0\nfor z in [10, 20, 30]:\n    suma = suma + z\nprint(suma)",
+ ["Która linia nie powinna się powtarzać?", "Usuń 4 spacje sprzed `print(suma)`."],
+ "Jedno wcięcie zmienia działanie programu. Gdy wynik się powtarza, sprawdź je w pierwszej kolejności.", wymaga=["for"])
+
+program("p0-16", "Napisz sam: pętla z warunkiem",
+ "`if` może być w środku pętli. Wtedy to, co pod nim, ma podwójne wcięcie: 8 spacji. Enter po dwukropku zrobi je za Ciebie.",
+ "for wiek in [15, 30, 17]:\n    if wiek > 18:\n        print(wiek)",
+ "Lista jest już wpisana. Dopisz pętlę, która wypisze tylko zużycia większe niż 10.",
+ "zuzycia = [5, 12, 30, 8]", "zuzycia = [5, 12, 30, 8]\nfor z in zuzycia:\n    if z > 10:\n        print(z)",
+ ["Trzy linie: `for`, wcięty `if`, podwójnie wcięty `print`.", "Zacznij od `for z in zuzycia:`, potem `if z > 10:`."],
+ "Tak działa każdy filtr: przejdź po wszystkim i zostaw to, co spełnia warunek.", [{"zuzycia": [11, 3, 40]}, {"zuzycia": [10, 1]}])
+
+program("p0-17", "Przepisz: pierwsza funkcja",
+ "Funkcja to przepis z nazwą. `def` go zapisuje, ale jeszcze nic nie robi. Dopiero wywołanie, czyli nazwa z nawiasami, go uruchamia.",
+ 'def powitaj():\n    print("Cześć")\n\npowitaj()\npowitaj()',
+ "Przepisz program z przykładu, z dwoma wywołaniami na końcu.",
+ PUSTO, 'def powitaj():\n    print("Cześć")\n\npowitaj()\npowitaj()',
+ ["Wywołania stoją przy brzegu, bez wcięcia.", "Po `def powitaj()` musi być dwukropek. W wywołaniu `powitaj()` go nie ma."],
+ "Przepis zapisany raz, użyty dwa razy. Bez wywołań program nic by nie wypisał.")
+
+zadanie("p0-18", "Uzupełnij: funkcja oddaje wynik", 1,
+ "W nawiasie funkcji podajesz dane, na których ma pracować. `return` oddaje wynik temu, kto ją wywołał.",
+ "def dodaj_piec(liczba):\n    return liczba + 5\n\nprint(dodaj_piec(10))   # 15",
+ "Zastąp ___ tak, żeby funkcja oddawała podaną liczbę pomnożoną przez 2.",
+ "def podwoj(liczba):\n    return ___ * 2", "def podwoj(liczba):\n    return liczba * 2",
+ ["W lukę wpisz nazwę z nawiasu funkcji.", "`return liczba * 2`"],
+ "Nazwa w nawiasie to zmienna, która dostaje wartość przy wywołaniu. Dla `podwoj(5)` liczba to 5.",
+ ["podwoj(5)", "podwoj(12)", "podwoj(0)"])
+
+zadanie("p0-19", "Zmień: return zamiast print", 1,
+ "`print` pokazuje wynik człowiekowi, a `return` oddaje go programowi. W kolejnych zadaniach funkcje mają prawie zawsze oddawać wynik.",
+ "def dodaj(a, b):\n    return a + b\n\nwynik = dodaj(2, 3)\nprint(wynik * 10)   # 50",
+ "Ta funkcja tylko pokazuje różnicę. Zmień ją tak, żeby ją oddawała.",
+ "def roznica(a, b):\n    print(a - b)", "def roznica(a, b):\n    return a - b",
+ ["Zmieniasz tylko drugą linię.", "Zamiast `print(a - b)` napisz `return a - b`."],
+ "Po `return` nie potrzeba nawiasów. Aplikacja sprawdza to, co funkcja oddaje, a nie to, co widać na ekranie.",
+ ["roznica(10, 3)", "roznica(5, 8)"])
+
+zadanie("p0-20", "Napisz sam: pierwsza funkcja", 1,
+ "Trzy kroki: 1. `def`, nazwa i dane w nawiasie, dwukropek. 2. Enter, wcięcie zrobi się samo. 3. `return` i działanie.",
+ "def pole(dlugosc, szerokosc):\n    return dlugosc * szerokosc",
+ "Napisz funkcję koszt(zuzycie, stawka), która oddaje zużycie pomnożone przez stawkę. Nie musisz jej wywoływać, aplikacja zrobi to sama.",
+ PUSTO, "def koszt(zuzycie, stawka):\n    return zuzycie * stawka",
+ ["Pierwsza linia: `def koszt(zuzycie, stawka):`.", "Druga linia, wcięta: `return zuzycie * stawka`."],
+ "To dokładnie ten układ, od którego zaczyna się tydzień 1. Możesz iść dalej.",
+ ["koszt(10, 5)", "koszt(7, 2.5)", "koszt(0, 9)"])
+
 # ---------------- Tydzień 1: Python ----------------
 zadanie("p1-01", "Pierwsza funkcja: zużycie", 1,
  "Funkcja to przepis z nazwą. `def` ją zaczyna, w nawiasie są dane wejściowe, a `return` oddaje wynik. Wnętrze musi być wcięte o 4 spacje.",
@@ -198,6 +373,13 @@ def dzien(nazwa, tekst, *zadania):
 
 
 TYGODNIE = [
+ dict(tytul="Pierwsze kroki", gdzie="telefon albo Mac", dni=[
+  dzien("Dzień 1.", "Wypisywanie tekstu i liczb.", "p0-01", "p0-02", "p0-03", "p0-04"),
+  dzien("Dzień 2.", "Zmienne, czyli pudełka z nazwą.", "p0-05", "p0-06", "p0-07", "p0-08"),
+  dzien("Dzień 3.", "Warunek if i wcięcia.", "p0-09", "p0-10", "p0-11", "p0-12"),
+  dzien("Dzień 4.", "Lista i pętla for.", "p0-13", "p0-14", "p0-15", "p0-16"),
+  dzien("Dzień 5.", "Pierwsza funkcja.", "p0-17", "p0-18", "p0-19", "p0-20")],
+  test="Czyszczę zadania „Napisz sam” (↺ Od nowa) i piszę je jeszcze raz bez podpowiedzi."),
  dict(tytul="Python: pisanie od zera", gdzie="aplikacja + Mac", dni=[
   dzien("pon.", "Zainstaluj na Macu Pythona, VS Code i Jupyter. Napisz pierwszą funkcję.", "p1-01"),
   dzien("wt.", "Zmienne, warunki i pętle.", "p1-02", "p1-03"),
@@ -265,7 +447,7 @@ TYGODNIE = [
 ]
 
 if __name__ == "__main__":
-    for nr, t in enumerate(TYGODNIE, 1):
+    for nr, t in enumerate(TYGODNIE):
         t["nr"] = nr
         for i, d in enumerate(t["dni"], 1):
             d["id"] = f"t{nr}-d{i}"

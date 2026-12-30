@@ -10,7 +10,7 @@ class Magazyn {
   }
 
   pusteDane() {
-    return { wersja: WERSJA_DANYCH, wyniki: [], widziane_sciagawki: [], tryb: "przewidz", poziom: 0, powtorki: {}, plan: { odhaczone: [], zadania: {} } };
+    return { wersja: WERSJA_DANYCH, wyniki: [], widziane_sciagawki: [], tryb: "przewidz", poziom: 0, powtorki: {}, plan: { odhaczone: [], zadania: {}, przesuniecie: 0 } };
   }
 
   wczytaj() {
@@ -43,6 +43,7 @@ class Magazyn {
       plan: {
         odhaczone: obj.plan && Array.isArray(obj.plan.odhaczone) ? obj.plan.odhaczone : [],
         zadania: obj.plan && obj.plan.zadania && typeof obj.plan.zadania === "object" ? obj.plan.zadania : {},
+        przesuniecie: obj.plan && obj.plan.przesuniecie > 0 ? Math.floor(obj.plan.przesuniecie) : 0, // o ile tygodni później
       },
     };
   }

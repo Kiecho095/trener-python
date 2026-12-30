@@ -17,7 +17,7 @@ postęp zapisuje się w telefonie/komputerze, po pierwszym wczytaniu działa off
 | `compare.js` | Ocena odpowiedzi: porównanie wyniku (tryb 1), linia i rodzaj błędu (tryb 2) |
 | `storage.js` | Zapis postępu + eksport/import do pliku |
 | `powtorki.js` | Harmonogram powtórek (5 pudełek: 1, 3, 7, 14, 30 dni), daty w czasie lokalnym |
-| `pisanie.js` | Zakładka „Plan” (8 tygodni) i tryb „Napisz kod” |
+| `pisanie.js` | Zakładka „Plan” (tydzień 0 + 8 tygodni) i tryb „Napisz kod” |
 | `py/ocena_kodu.py` | Sprawdza napisany kod: porównuje wyniki z wzorcem na kilku zestawach danych |
 | `narzedzia/plan_i_pisanie.py` | Źródło planu i zadań → `data/plan.json`, `data/pisanie.json` |
 | `ai.js` | Ocena wyjaśnień przez OpenRouter, tekst do darmowego czatu, ustawienia (klucz, model) |

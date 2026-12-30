@@ -2,6 +2,69 @@
  "start": "2027-01-04",
  "tygodnie": [
   {
+   "tytul": "Pierwsze kroki",
+   "gdzie": "telefon albo Mac",
+   "dni": [
+    {
+     "dzien": "Dzień 1.",
+     "tekst": "Wypisywanie tekstu i liczb.",
+     "zadania": [
+      "p0-01",
+      "p0-02",
+      "p0-03",
+      "p0-04"
+     ],
+     "id": "t0-d1"
+    },
+    {
+     "dzien": "Dzień 2.",
+     "tekst": "Zmienne, czyli pudełka z nazwą.",
+     "zadania": [
+      "p0-05",
+      "p0-06",
+      "p0-07",
+      "p0-08"
+     ],
+     "id": "t0-d2"
+    },
+    {
+     "dzien": "Dzień 3.",
+     "tekst": "Warunek if i wcięcia.",
+     "zadania": [
+      "p0-09",
+      "p0-10",
+      "p0-11",
+      "p0-12"
+     ],
+     "id": "t0-d3"
+    },
+    {
+     "dzien": "Dzień 4.",
+     "tekst": "Lista i pętla for.",
+     "zadania": [
+      "p0-13",
+      "p0-14",
+      "p0-15",
+      "p0-16"
+     ],
+     "id": "t0-d4"
+    },
+    {
+     "dzien": "Dzień 5.",
+     "tekst": "Pierwsza funkcja.",
+     "zadania": [
+      "p0-17",
+      "p0-18",
+      "p0-19",
+      "p0-20"
+     ],
+     "id": "t0-d5"
+    }
+   ],
+   "test": "Czyszczę zadania „Napisz sam” (↺ Od nowa) i piszę je jeszcze raz bez podpowiedzi.",
+   "nr": 0
+  },
+  {
    "tytul": "Python: pisanie od zera",
    "gdzie": "aplikacja + Mac",
    "dni": [
